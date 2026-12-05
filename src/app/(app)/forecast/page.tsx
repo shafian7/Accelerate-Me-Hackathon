@@ -35,7 +35,7 @@ async function ForecastView({ searchParams }: { searchParams: PageProps<"/foreca
       <div className="card space-y-3">
         <h1 className="text-xl font-semibold">Forecast & staffing</h1>
         <p className="text-stone-600">{f.reason ?? "Import your till sales to get a demand forecast."}</p>
-        <div className="flex gap-2"><Link className="btn" href="/upload">Import a CSV</Link><Link className="btn-ghost" href="/">Load the curry house demo</Link></div>
+        <div className="flex gap-2"><Link className="btn" href="/upload">Import a CSV</Link><Link className="btn-ghost" href="/try/curry" prefetch={false}>Load the curry house demo</Link></div>
       </div>
     );
   }

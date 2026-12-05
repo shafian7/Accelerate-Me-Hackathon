@@ -27,5 +27,15 @@ export const PLANS = {
 } as const;
 
 export type PlanId = keyof typeof PLANS;
+export type Interval = "month" | "year";
+
+/** Yearly billing: pay for 10 months, get 12. */
+export const YEARLY_MONTHS = 10;
+
+/** Price in pence for one site (or the one-off report) for the chosen billing period. */
+export function unitPrice(plan: PlanId, interval: Interval) {
+  const p = PLANS[plan];
+  return p.mode === "subscription" && interval === "year" ? p.price * YEARLY_MONTHS : p.price;
+}
 export const isPlan = (s: string): s is PlanId => s in PLANS;
 export const priceLabel = (pence: number) => `£${(pence / 100).toFixed(pence % 100 ? 2 : 0)}`;

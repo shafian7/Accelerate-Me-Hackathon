@@ -11,7 +11,7 @@ export default function LoginPage() {
       <div className="card mx-auto my-16 max-w-md space-y-3">
         <h1 className="text-xl font-semibold">Accounts aren&apos;t switched on</h1>
         <p className="text-sm text-stone-600">This copy is running in local mode: one workspace, stored on this computer. Add the Supabase settings to <code>.env.local</code> to turn on accounts.</p>
-        <Link href="/" className="btn">Go to the workspace</Link>
+        <Link href="/workspace" className="btn">Go to the workspace</Link>
       </div>
     );
   }

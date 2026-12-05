@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ActiveMobileLinks, ActiveSidebarLinks, Icon, MobileLinks, SidebarLinks } from "@/components/AppNav";
+import { DemoBanner } from "@/components/DemoBanner";
 import { Logo } from "@/components/Logo";
 import { UserMenu } from "@/components/UserMenu";
 
@@ -10,7 +11,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="min-h-screen md:flex">
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col bg-ink md:flex">
-        <div className="px-5 pt-5 pb-7"><Logo dark /></div>
+        <div className="px-5 pt-5 pb-7"><Logo dark href="/workspace" /></div>
         <nav className="flex-1 space-y-0.5 px-3 text-sm" aria-label="Main">
           <Suspense fallback={<SidebarLinks />}><ActiveSidebarLinks /></Suspense>
         </nav>
@@ -23,7 +24,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
 
       <header className="sticky top-0 z-30 bg-ink md:hidden">
         <div className="flex items-center justify-between px-4 py-3 text-stone-300 [&_button]:text-stone-300">
-          <Logo dark />
+          <Logo dark href="/workspace" />
           <div className="text-xs">{user}</div>
         </div>
         <nav className="grid grid-cols-5 gap-1 px-2 pb-2 text-[11px]" aria-label="Main">
@@ -32,6 +33,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       </header>
 
       <div className="flex min-w-0 flex-1 flex-col">
+        <Suspense fallback={null}><DemoBanner /></Suspense>
         <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 md:px-8">{children}</main>
         <footer className="mx-auto w-full max-w-6xl px-5 py-6 text-xs text-stone-500 md:px-8">
           Benchmarks are rules of thumb for UK independents — tune them for your venue. Staff names are stored only as anonymous codes.

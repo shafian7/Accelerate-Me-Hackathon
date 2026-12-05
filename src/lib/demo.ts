@@ -10,7 +10,9 @@ import { execute } from "./mapping";
 import { compareLatestWeek, todayUk, weeklyFigures, type WeekComparison } from "./status";
 import { suggestAll } from "./suggest";
 import { BUILT_IN_TEMPLATES, matchTemplate } from "./templates";
-import { fromTemplate } from "./importer";
+import { fromTemplate } from "./fromTemplate";
+import { seriesKeyFor } from "./history";
+import type { Dataset, Workspace } from "./store";
 import { getWeather } from "./weather";
 
 /**
@@ -46,7 +48,9 @@ export const DEMOS = {
 } as const;
 
 export type DemoId = keyof typeof DEMOS;
-export const isDemo = (s: string): s is DemoId => s in DEMOS;
+/** Cookie that puts a visitor in a read-only demo workspace (see /try/[id]). */
+export const DEMO_COOKIE = "pl_demo";
+export const isDemo = (s: string): s is DemoId => Object.hasOwn(DEMOS, s);
 
 export interface DemoFile {
   filename: string;
@@ -60,6 +64,9 @@ export interface DemoFile {
 
 export interface DemoResult {
   id: DemoId;
+  /** The demo as a read-only workspace, so the real app pages can run on it. */
+  workspace: Workspace;
+  records: Map<string, AnyRecord[]>;
   files: DemoFile[];
   insights: Insights;
   cmp: WeekComparison | null;
@@ -82,13 +89,36 @@ async function build(id: DemoId): Promise<DemoResult> {
   const demo = DEMOS[id];
   const data: RecordsByEntity = { sale: [], shift: [], cost: [], marketing: [], purchase: [] };
   const files: DemoFile[] = [];
-  for (const f of demo.files) {
+  const datasets: Dataset[] = [];
+  const records = new Map<string, AnyRecord[]>();
+  for (const [i, f] of demo.files.entries()) {
     const csv = parseCsv(await readSample(f));
     const { best, byEntity } = suggestAll(csv);
     const t = matchTemplate(csv.headers, BUILT_IN_TEMPLATES);
     const s = t ? fromTemplate(t.template, csv.dateOrderAmbiguous ? undefined : csv.dateOrder) : byEntity[best];
     const res = execute(s.spec, csv.rows);
     (data[s.entity] as AnyRecord[]).push(...res.records);
+    const dsId = `demo-${id}-${i}`;
+    records.set(dsId, res.records);
+    const days = res.records.map((r) => ("occurredAt" in r ? r.occurredAt.slice(0, 10) : "start" in r ? r.start.slice(0, 10) : "date" in r ? r.date : null)).filter((x): x is string => !!x).sort();
+    datasets.push({
+      id: dsId,
+      uploadId: dsId,
+      filename: f,
+      entity: s.entity,
+      spec: s.spec,
+      importedAt: "2026-11-30T09:00:00.000Z",
+      recordCount: res.records.length,
+      errorCount: res.errors.length,
+      errorsSample: res.errors.slice(0, 20),
+      skippedDuplicates: res.skippedDuplicates,
+      method: s.method,
+      templateName: s.templateName ?? `${f.replace(/\.[^.]+$/, "")} layout`,
+      seriesKey: seriesKeyFor(s.entity, csv.headers),
+      site: null,
+      from: days[0] ?? null,
+      to: days.at(-1) ?? null,
+    });
     files.push({
       filename: f,
       entity: s.entity,
@@ -110,7 +140,14 @@ async function build(id: DemoId): Promise<DemoResult> {
   const forecast = forecastDemand(data.sale, weather.data, [], weather.note, start);
   const bench = resolveBenchmarks(demo.businessType);
   const staffing = forecast.ok ? planStaffing(forecast.days, data.shift, bench.targetSplh, bench.minStaff) : null;
-  return { id, files, insights, cmp, forecast, staffing };
+  const workspace: Workspace = {
+    settings: { businessType: demo.businessType, businessName: demo.name, benchmarkOverrides: {}, ownerEvents: [] },
+    uploads: [],
+    datasets,
+    templates: [],
+    billing: null,
+  };
+  return { id, workspace, records, files, insights, cmp, forecast, staffing };
 }
 
 // Samples never change, so each demo is computed once per server instance.

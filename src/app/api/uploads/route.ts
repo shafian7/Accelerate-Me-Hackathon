@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
+import { LOCKED_MESSAGE, uploadAccess } from "@/lib/entitlements";
 import { uploadAndMaybeImport } from "@/lib/importer";
 
 // Hosting platforms cap request bodies (Vercel: 4.5 MB), so stay under that.
 const MAX_BYTES = 4 * 1024 * 1024;
 
 export async function POST(req: Request) {
+  const access = await uploadAccess();
+  if (!access.allowed) return NextResponse.json({ error: LOCKED_MESSAGE[access.reason!], locked: access.reason }, { status: 402 });
   const form = await req.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return NextResponse.json({ error: "Choose a CSV file" }, { status: 400 });

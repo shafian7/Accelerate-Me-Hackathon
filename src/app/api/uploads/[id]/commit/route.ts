@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
+import { LOCKED_MESSAGE, uploadAccess } from "@/lib/entitlements";
 import { commitUpload } from "@/lib/importer";
 import { specSchema } from "@/lib/specSchema";
 
 export async function POST(req: Request, ctx: RouteContext<"/api/uploads/[id]/commit">) {
+  const access = await uploadAccess();
+  if (!access.allowed) return NextResponse.json({ error: LOCKED_MESSAGE[access.reason!], locked: access.reason }, { status: 402 });
   const { id } = await ctx.params;
   const body = await req.json();
   const parsed = specSchema.safeParse(body.spec);

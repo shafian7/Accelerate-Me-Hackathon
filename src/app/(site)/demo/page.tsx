@@ -23,7 +23,7 @@ export default function DemoPicker() {
 
       <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-20 md:grid-cols-3">
         {(Object.keys(DEMOS) as DemoId[]).map((id) => (
-          <Link key={id} href={`/demo/${id}`} className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:-translate-y-1 hover:border-ink hover:shadow-xl">
+          <Link key={id} href={`/try/${id}`} prefetch={false} className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:-translate-y-1 hover:border-ink hover:shadow-xl">
             <div className="bg-[#f3efe6] p-5">
               <Suspense fallback={<div className="h-44 animate-pulse rounded-xl bg-stone-200/70" />}>
                 <Thumb id={id} />

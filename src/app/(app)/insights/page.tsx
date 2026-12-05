@@ -33,7 +33,7 @@ async function InsightsView({ searchParams }: { searchParams: PageProps<"/insigh
       <div className="card space-y-3">
         <h1 className="text-xl font-semibold">No data yet</h1>
         <p className="text-stone-600">Import a till export (and ideally your rota) to see profit by hour.</p>
-        <div className="flex gap-2"><Link className="btn" href="/upload">Import a CSV</Link><Link className="btn-ghost" href="/">Load the demo</Link></div>
+        <div className="flex gap-2"><Link className="btn" href="/upload">Import a CSV</Link><Link className="btn-ghost" href="/try/cafe" prefetch={false}>Load the demo</Link></div>
       </div>
     );
   }

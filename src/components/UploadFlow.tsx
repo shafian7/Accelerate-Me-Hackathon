@@ -115,7 +115,7 @@ export default function UploadFlow() {
       const q = new URLSearchParams({ imported: entity, n: String(json.dataset.recordCount), skipped: String(json.dataset.errorCount) });
       q.set("saved", "1");
       if (json.dataset.updatedDays?.length) q.set("updated", String(json.dataset.updatedDays.length));
-      router.push(`/?${q}`);
+      router.push(`/workspace?${q}`);
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Import failed");

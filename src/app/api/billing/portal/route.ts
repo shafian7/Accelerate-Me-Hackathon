@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { paymentsEnabled, portalUrl } from "@/lib/billing";
-import { readWorkspace } from "@/lib/store";
+import { readOwnWorkspace } from "@/lib/store";
 
 /** Sends a subscriber to Stripe's billing portal (change card or sites, download invoices, cancel). */
 export async function POST(req: Request) {
   const origin = new URL(req.url).origin;
-  const ws = await readWorkspace();
+  const ws = await readOwnWorkspace();
   const customer = ws.billing?.customerId;
   if (!paymentsEnabled() || !customer) return NextResponse.redirect(new URL("/billing?portal=unavailable", origin), 303);
   try {

@@ -5,8 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 /** Landing point for the sign-up email link (PKCE code or token hash). */
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const raw = url.searchParams.get("next") ?? "/";
-  const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/";
+  const raw = url.searchParams.get("next") ?? "/workspace";
+  const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/workspace";
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type") as EmailOtpType | null;

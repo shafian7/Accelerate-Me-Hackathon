@@ -2,12 +2,26 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { cloudMode, SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
-// The marketing site, demos and pricing are open to everyone; checkout needs an account so the plan is linked to it.
-const PUBLIC = [/^\/login$/, /^\/auth\//, /^\/samples\//, /^\/welcome$/, /^\/demo(\/.*)?$/, /^\/pricing$/];
+const DEMO_COOKIE = "pl_demo";
+const DEMOS = new Set(["cafe", "curry", "restaurant"]);
 
-/** Keeps the Supabase session fresh and sends signed-out visitors to the public site or /login (cloud mode only). */
+// The marketing site, demos and pricing are open to everyone; checkout needs an account so the plan is linked to it.
+const PUBLIC = [/^\/$/, /^\/login$/, /^\/auth\//, /^\/samples\//, /^\/demo(\/.*)?$/, /^\/try\//, /^\/pricing$/];
+// What a signed-out visitor exploring a demo may open: the app's pages (read-only) and its read APIs.
+const DEMO_OK = [/^\/(workspace|insights|forecast|upload|billing)(\/.*)?$/, /^\/api\/(summary|forecast)$/];
+// Signing in or paying always happens on the real account, so leaving the demo first.
+const ENDS_DEMO = [/^\/login$/, /^\/auth\//, /^\/checkout(\/.*)?$/];
+
+/** Keeps the Supabase session fresh and decides who may see what. */
 export async function proxy(request: NextRequest) {
-  if (!cloudMode()) return NextResponse.next();
+  const { pathname, search } = request.nextUrl;
+  const endDemo = ENDS_DEMO.some((re) => re.test(pathname)) && request.cookies.has(DEMO_COOKIE);
+  const finish = (res: NextResponse) => {
+    if (endDemo) res.cookies.delete(DEMO_COOKIE);
+    return res;
+  };
+  if (endDemo) request.cookies.delete(DEMO_COOKIE);
+  if (!cloudMode()) return finish(NextResponse.next({ request }));
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -23,18 +37,18 @@ export async function proxy(request: NextRequest) {
   });
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims?.sub);
-  const { pathname, search } = request.nextUrl;
+  const inDemo = !endDemo && DEMOS.has(request.cookies.get(DEMO_COOKIE)?.value ?? "");
 
-  if (!signedIn && !PUBLIC.some((re) => re.test(pathname))) {
-    if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Please sign in again." }, { status: 401 });
+  if (!signedIn && !PUBLIC.some((re) => re.test(pathname)) && !(inDemo && DEMO_OK.some((re) => re.test(pathname)))) {
+    if (pathname.startsWith("/api/")) return NextResponse.json({ error: inDemo ? "This is a demo, so nothing can be saved." : "Please sign in again." }, { status: 401 });
     const url = request.nextUrl.clone();
-    // Visitors landing on the app's front door see the public site; deep links go to sign-in and back.
-    url.pathname = pathname === "/" ? "/welcome" : "/login";
-    url.search = pathname === "/" ? "" : `?next=${encodeURIComponent(pathname + search)}`;
-    return NextResponse.redirect(url);
+    url.pathname = "/login";
+    url.search = `?next=${encodeURIComponent(pathname + search)}`;
+    return finish(NextResponse.redirect(url));
   }
-  if (signedIn && pathname === "/login") return NextResponse.redirect(new URL("/", request.url));
-  return response;
+  // Signed-in owners go straight to their workspace.
+  if (signedIn && (pathname === "/login" || (pathname === "/" && !inDemo))) return finish(NextResponse.redirect(new URL("/workspace", request.url)));
+  return finish(response);
 }
 
 export const config = {

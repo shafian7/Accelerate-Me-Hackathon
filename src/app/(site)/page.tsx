@@ -94,7 +94,7 @@ export default function Welcome() {
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {(Object.keys(DEMOS) as DemoId[]).map((id) => (
-            <Link key={id} href={`/demo/${id}`} className="group rounded-2xl border border-stone-200 p-6 transition hover:-translate-y-0.5 hover:border-ink hover:shadow-lg">
+            <Link key={id} href={`/try/${id}`} prefetch={false} className="group rounded-2xl border border-stone-200 p-6 transition hover:-translate-y-0.5 hover:border-ink hover:shadow-lg">
               <div className="text-xs font-semibold tracking-wide text-stone-500 uppercase">{DEMOS[id].kind}</div>
               <div className="mt-2 text-xl font-semibold">{DEMOS[id].name}</div>
               <p className="mt-2 text-sm text-stone-600">{DEMOS[id].blurb}</p>

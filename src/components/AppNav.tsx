@@ -15,7 +15,7 @@ const ICONS: Record<string, ReactNode> = {
 };
 
 const NAV = [
-  { href: "/", label: "Workspace", short: "Home", icon: "home" },
+  { href: "/workspace", label: "Workspace", short: "Home", icon: "home" },
   { href: "/insights", label: "Insights", short: "Insights", icon: "chart" },
   { href: "/forecast", label: "Forecast & staffing", short: "Forecast", icon: "forecast" },
   { href: "/upload", label: "Import data", short: "Import", icon: "upload" },
@@ -30,7 +30,7 @@ export function Icon({ name, className = "h-[18px] w-[18px]" }: { name: string; 
   );
 }
 
-const isActive = (path: string | null, href: string) => path !== null && (href === "/" ? path === "/" : path.startsWith(href));
+const isActive = (path: string | null, href: string) => path !== null && path.startsWith(href);
 
 /** Sidebar links. Without `path` (while the URL streams in) nothing is highlighted. */
 export function SidebarLinks({ path = null }: { path?: string | null }) {

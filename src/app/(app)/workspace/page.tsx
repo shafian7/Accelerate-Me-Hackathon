@@ -9,6 +9,7 @@ import type { SeriesInfo } from "@/lib/history";
 import { compareLatestWeek, freshness, progressSince, todayUk, weeklyFigures, type Freshness, type Progress, type Week, type WeekComparison } from "@/lib/status";
 import BenchmarksPanel from "@/components/BenchmarksPanel";
 import { DeleteDatasetButton, DemoButtons, SettingsForm } from "@/components/WorkspaceActions";
+import { uploadAccess } from "@/lib/entitlements";
 
 const SAMPLES = [
   ["square-item-sales.csv", "Till: Square item sales (2 sites, 6 weeks)"],
@@ -26,7 +27,7 @@ const SAMPLES = [
 const gbp = (n: number) => `${n < 0 ? "−" : ""}£${Math.abs(Math.round(n)).toLocaleString("en-GB")}`;
 const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%`);
 
-export default function Home(props: PageProps<"/">) {
+export default function Home(props: PageProps<"/workspace">) {
   return (
     <div className="space-y-8">
       <Suspense fallback={<WorkspaceSkeleton />}>
@@ -56,10 +57,12 @@ function Hero() {
   );
 }
 
-async function Workspace({ searchParams }: { searchParams: PageProps<"/">["searchParams"] }) {
+async function Workspace({ searchParams }: { searchParams: PageProps<"/workspace">["searchParams"] }) {
   await connection();
   const sp = await searchParams;
   const ws = await readWorkspace();
+  const access = await uploadAccess();
+  const inDemo = access.reason === "demo";
   const { data, series } = await loadHistory(ws.datasets);
   const insights = computeInsights(data, ws.settings.businessType, overridesFor(ws));
   const counts = Object.fromEntries(ENTITY_IDS.map((e) => [e, data[e].length]));
@@ -78,7 +81,7 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/">["searc
               <h1 className="text-2xl font-semibold tracking-tight">{ws.settings.businessName || "Your venue"}</h1>
               <p className="text-sm text-stone-500">{cmp ? `Last full week: ${fmtDay(cmp.latest.start)} – ${fmtDay(cmp.latest.end)}` : "Waiting for a full Monday–Sunday week of sales"} · today {fmtDay(today)}</p>
             </div>
-            <Link href="/upload" className="btn">Upload this week&apos;s files</Link>
+            <UploadButton locked={access.reason} />
           </section>
           <KpiStrip cmp={cmp} />
         </>
@@ -89,7 +92,7 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/">["searc
       <section className="card space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <SettingsForm businessType={ws.settings.businessType} businessName={ws.settings.businessName} />
-          <DemoButtons hasData={ws.datasets.length > 0} />
+          <DemoButtons hasData={ws.datasets.length > 0} inDemo={inDemo} />
         </div>
         <p className="text-xs text-stone-500">
           Judging against: wages ≈ {Math.round(insights.profile.targetLabourPct * 100)}% of sales, stock ≈ {Math.round(insights.profile.cogsPct * 100)}%, £{insights.profile.targetSplh} sales per staff hour. <a href="#benchmarks" className="underline">Where these come from / change them ↓</a>
@@ -97,7 +100,7 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/">["searc
       </section>
 
       <ImportedBanner sp={sp} />
-      {fresh.length > 0 && <StatusPanel fresh={fresh} today={today} />}
+      {fresh.length > 0 && <StatusPanel fresh={fresh} today={today} locked={access.reason} />}
 
       <section className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {ENTITY_IDS.map((e) => {
@@ -127,13 +130,13 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/">["searc
         <div className="card">
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">Your data</h2>
-            <Link href="/upload" className="btn">Upload this week&apos;s files</Link>
+            <UploadButton locked={access.reason} />
           </div>
           {series.length === 0 ? (
             <p className="mt-4 text-sm text-stone-500">Nothing yet. Import a file or load a demo.</p>
           ) : (
             <ul className="mt-3 divide-y divide-stone-100">
-              {series.map((sr) => <SeriesRow key={sr.key} sr={sr} />)}
+              {series.map((sr) => <SeriesRow key={sr.key} sr={sr} readOnly={inDemo} />)}
             </ul>
           )}
           <p className="mt-3 text-xs text-stone-500">Each weekly upload joins the history above. Where uploads cover the same day and site, the newest one counts, so nothing is double-counted.{ws.templates.length > 0 && ` Remembered layouts (import without review): ${ws.templates.map((t) => t.name).join(", ")}.`}</p>
@@ -214,7 +217,7 @@ function ImportedBanner({ sp }: { sp: Record<string, string | string[] | undefin
 
 const fmtDay = (d: string | null) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "—");
 
-function SeriesRow({ sr }: { sr: SeriesInfo }) {
+function SeriesRow({ sr, readOnly }: { sr: SeriesInfo; readOnly: boolean }) {
   const dated = sr.from && sr.to;
   return (
     <li className="py-3 text-sm">
@@ -243,7 +246,7 @@ function SeriesRow({ sr }: { sr: SeriesInfo }) {
                   {u.kept.toLocaleString("en-GB")} rows{u.kept < u.rows && <span className="text-stone-500" title="Newer uploads replaced some of these days"> (of {u.rows.toLocaleString("en-GB")})</span>}
                   {u.errorCount > 0 && <span className="ml-1 text-amber-700">({u.errorCount} skipped)</span>}
                 </td>
-                <td><DeleteDatasetButton id={u.datasetId} /></td>
+                <td>{!readOnly && <DeleteDatasetButton id={u.datasetId} />}</td>
               </tr>
             ))}
           </tbody>
@@ -255,7 +258,7 @@ function SeriesRow({ sr }: { sr: SeriesInfo }) {
 
 const pts = (n: number) => `${Math.abs(Math.round(n * 1000) / 10)} pts`;
 
-function StatusPanel({ fresh, today }: { fresh: Freshness[]; today: string }) {
+function StatusPanel({ fresh, today, locked }: { fresh: Freshness[]; today: string; locked: LockReason }) {
   const due = fresh.filter((f) => f.due);
   return (
     <section className={`card ${due.length ? "border-amber-200" : ""}`}>
@@ -271,7 +274,7 @@ function StatusPanel({ fresh, today }: { fresh: Freshness[]; today: string }) {
           </li>
         ))}
       </ul>
-      {due.length > 0 && <Link href="/upload" className="btn mt-3">Upload the missing week</Link>}
+      {due.length > 0 && <div className="mt-3"><UploadButton locked={locked} label="Upload the missing week" /></div>}
     </section>
   );
 }
@@ -457,5 +460,19 @@ function ProgressPanel({ p }: { p: Progress }) {
       )}
       <p className="mt-2 text-xs text-stone-500">Same checks run on your data as it stood on {fmtDay(p.since)}, compared with today&apos;s.</p>
     </section>
+  );
+}
+
+type LockReason = "demo" | "unpaid" | null;
+
+/** "Upload this week's files" — or, before a plan is paid, the same button locked and pointing to the plans. */
+function UploadButton({ locked, label = "Upload this week's files" }: { locked: LockReason; label?: string }) {
+  if (!locked) return <Link href="/upload" className="btn">{label}</Link>;
+  return (
+    <a href={locked === "demo" ? "/try/exit?to=/pricing" : "/pricing"} className="group inline-flex items-center gap-2 rounded-lg border border-dashed border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-500 hover:border-ink hover:text-ink" title="Uploading your own files unlocks with a plan">
+      <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden><rect x="4" y="9" width="12" height="8" rx="2" /><path d="M7 9V6a3 3 0 0 1 6 0v3" /></svg>
+      {label}
+      <span className="rounded bg-brand px-1.5 py-0.5 text-[10px] font-bold text-ink">Unlock</span>
+    </a>
   );
 }

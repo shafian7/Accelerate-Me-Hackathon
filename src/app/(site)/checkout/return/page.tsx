@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { confirmCheckout } from "@/lib/billing";
 import { gbp } from "@/lib/format";
 import { PLANS } from "@/lib/plans";
-import { currentUser, updateWorkspace } from "@/lib/store";
+import { currentUser, updateOwnWorkspace } from "@/lib/store";
 
 export const metadata = { title: "Payment — ProfitLens" };
 
@@ -33,7 +33,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/checkout/ret
   if (!r.billing) return <Problem text="Your payment is still being processed. We'll email you when it's done." />;
 
   const b = r.billing;
-  await updateWorkspace((ws) => {
+  await updateOwnWorkspace((ws) => {
     ws.billing = b;
   });
   const p = PLANS[b.plan];
@@ -51,7 +51,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/checkout/ret
       {pending && <p className="mt-2 text-sm text-stone-500">Bank payments like Direct Debit can take a few days to clear; you can start using ProfitLens now.</p>}
       <div className="mt-10 flex flex-wrap justify-center gap-3">
         <Link href="/upload" className="btn-accent px-6 py-3 text-base">Upload your first exports →</Link>
-        <Link href="/" className="btn-ghost px-6 py-3 text-base">Go to your workspace</Link>
+        <Link href="/workspace" className="btn-ghost px-6 py-3 text-base">Go to your workspace</Link>
       </div>
     </div>
   );

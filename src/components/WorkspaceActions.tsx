@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
@@ -9,28 +10,29 @@ async function call(url: string, method: string, body?: unknown) {
   return res.json();
 }
 
-export function DemoButtons({ hasData }: { hasData: boolean }) {
+/** Demos open the real app on a sample venue; "Clear everything" wipes the owner's own data. */
+export function DemoButtons({ hasData, inDemo }: { hasData: boolean; inDemo: boolean }) {
   const router = useRouter();
-  const [busy, setBusy] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const run = async (what: "cafe" | "curry" | "reset") => {
-    if (what === "reset" && !confirm("Remove all imported data, uploads and saved mappings?")) return;
-    setBusy(what);
+  const reset = async () => {
+    if (!confirm("Remove all imported data, uploads and saved mappings?")) return;
+    setBusy(true);
     setErr(null);
     try {
-      await call(what === "reset" ? "/api/reset" : `/api/demo?set=${what}`, "POST");
+      await call("/api/reset", "POST");
       router.refresh();
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Failed");
     } finally {
-      setBusy(null);
+      setBusy(false);
     }
   };
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <button className="btn" disabled={!!busy} onClick={() => run("cafe")}>{busy === "cafe" ? "Loading…" : "Demo: café (2 sites, 6 weeks)"}</button>
-      <button className="btn" disabled={!!busy} onClick={() => run("curry")}>{busy === "curry" ? "Loading 2 years of sales…" : "Demo: curry house (2 years)"}</button>
-      {hasData && <button className="btn-ghost" disabled={!!busy} onClick={() => run("reset")}>{busy === "reset" ? "Clearing…" : "Clear everything"}</button>}
+      <Link className="btn-ghost" href="/try/cafe" prefetch={false}>Demo: café (2 sites, 6 weeks)</Link>
+      <Link className="btn-ghost" href="/try/curry" prefetch={false}>Demo: curry house (2 years)</Link>
+      {hasData && !inDemo && <button className="btn-ghost" disabled={busy} onClick={reset}>{busy ? "Clearing…" : "Clear everything"}</button>}
       {err && <span className="text-sm text-red-700">{err}</span>}
     </div>
   );

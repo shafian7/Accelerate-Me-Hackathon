@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { paymentsEnabled, stripe } from "@/lib/billing";
 import { day } from "@/lib/format";
 import { PLANS, priceLabel } from "@/lib/plans";
-import { readWorkspace } from "@/lib/store";
+import { readOwnWorkspace } from "@/lib/store";
 
 export const metadata = { title: "Plan & billing — ProfitLens" };
 
@@ -24,7 +24,7 @@ export default function Billing(props: PageProps<"/billing">) {
 async function Current({ searchParams }: { searchParams: PageProps<"/billing">["searchParams"] }) {
   await connection();
   const sp = await searchParams;
-  const b = (await readWorkspace()).billing;
+  const b = (await readOwnWorkspace()).billing;
   if (!b) {
     return (
       <section className="card flex flex-wrap items-center justify-between gap-4">

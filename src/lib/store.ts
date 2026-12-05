@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
+import { cookies } from "next/headers";
 import { cache as perRequest } from "react";
 import { gunzipSync, gzipSync } from "zlib";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -8,6 +9,7 @@ import { BUCKET, cloudMode } from "./supabase/config";
 import type { Billing } from "./billing";
 import { createClient } from "./supabase/server";
 import { mergeHistory } from "./history";
+import { DEMO_COOKIE, isDemo, loadDemo, type DemoId } from "./demo";
 import type { AnyRecord, EntityId, RecordsByEntity } from "./canonical";
 import type { MappingSpec, RowError } from "./mapping";
 import type { Suggestion } from "./suggest";
@@ -96,10 +98,20 @@ export class NotSignedInError extends Error {
   }
 }
 
-type Ctx = { cloud: false } | { cloud: true; db: SupabaseClient; uid: string };
+type Ctx = { cloud: false; demo?: undefined } | { cloud: true; db: SupabaseClient; uid: string; demo?: undefined } | { cloud: false; demo: DemoId };
 
-/** Who is asking — resolved once per request. */
-const context = perRequest(async (): Promise<Ctx> => {
+/** The demo the visitor is exploring (set by /try/<id>), if any. It takes over every read. */
+export const activeDemo = perRequest(async (): Promise<DemoId | null> => {
+  try {
+    const v = (await cookies()).get(DEMO_COOKIE)?.value ?? "";
+    return isDemo(v) ? v : null;
+  } catch {
+    return null; // outside a request
+  }
+});
+
+/** The signed-in account, ignoring any demo. */
+const accountContext = perRequest(async (): Promise<Exclude<Ctx, { demo: DemoId }>> => {
   if (!cloudMode()) return { cloud: false };
   const db = await createClient();
   const { data } = await db.auth.getClaims();
@@ -108,11 +120,17 @@ const context = perRequest(async (): Promise<Ctx> => {
   return { cloud: true, db, uid };
 });
 
+/** Who is asking — resolved once per request. A demo cookie wins over the account. */
+const context = perRequest(async (): Promise<Ctx> => {
+  const demo = await activeDemo();
+  return demo ? { cloud: false, demo } : accountContext();
+});
+
 /** The signed-in user's email (cloud mode), for the header. */
 export async function currentUser(): Promise<{ id: string; email: string } | null> {
   if (!cloudMode()) return null;
   try {
-    const c = await context();
+    const c = await accountContext();
     if (!c.cloud) return null;
     const { data } = await c.db.auth.getClaims();
     if (!data?.claims?.sub) return null;
@@ -192,11 +210,36 @@ async function removeFolder(db: SupabaseClient, folder: string) {
 // ---------- public API ----------
 export async function readWorkspace(): Promise<Workspace> {
   const c = await context();
+  if (c.demo) return structuredClone((await loadDemo(c.demo)).workspace);
   return c.cloud ? (await readCloud(c.db, c.uid)).ws : readLocal();
+}
+
+/** The account's own workspace, ignoring any open demo (billing, checkout). */
+export async function readOwnWorkspace(): Promise<Workspace> {
+  const c = await accountContext();
+  return c.cloud ? (await readCloud(c.db, c.uid)).ws : readLocal();
+}
+
+/** The account's own workspace even while a demo is open (billing must never land in a demo). */
+export async function updateOwnWorkspace<T>(fn: (ws: Workspace) => T): Promise<T> {
+  return updateWith(await accountContext(), fn);
+}
+
+/** Thrown for writes that make no sense in a demo (uploads, deletes). */
+export class DemoReadOnlyError extends Error {
+  constructor() {
+    super("This is a demo, so nothing can be saved. Start a plan to use your own data.");
+  }
 }
 
 export async function updateWorkspace<T>(fn: (ws: Workspace) => T): Promise<T> {
   const c = await context();
+  // Demos are read-only and shared: apply the change to a throwaway copy.
+  if (c.demo) return fn(structuredClone((await loadDemo(c.demo)).workspace));
+  return updateWith(c, fn);
+}
+
+async function updateWith<T>(c: Exclude<Ctx, { demo: DemoId }>, fn: (ws: Workspace) => T): Promise<T> {
   if (!c.cloud) {
     return locked(async () => {
       const ws = await readLocal();
@@ -218,6 +261,7 @@ export const newId = () => randomUUID().slice(0, 8);
 
 export async function saveRaw(id: string, text: string) {
   const c = await context();
+  if (c.demo) throw new DemoReadOnlyError();
   if (c.cloud) return putFile(c.db, filePath(c.uid, "raw", id), text, "text/csv; charset=utf-8");
   await fs.mkdir(path.join(DIR, "raw"), { recursive: true });
   await fs.writeFile(path.join(DIR, "raw", `${id}.csv`), text);
@@ -225,6 +269,7 @@ export async function saveRaw(id: string, text: string) {
 
 export async function readRaw(id: string): Promise<string> {
   const c = await context();
+  if (c.demo) throw new DemoReadOnlyError();
   if (c.cloud) {
     const buf = await getFile(c.db, filePath(c.uid, "raw", id));
     if (!buf) throw new Error("Upload not found");
@@ -235,6 +280,7 @@ export async function readRaw(id: string): Promise<string> {
 
 export async function saveRecords(datasetId: string, records: AnyRecord[]) {
   const c = await context();
+  if (c.demo) throw new DemoReadOnlyError();
   if (c.cloud) return putFile(c.db, filePath(c.uid, "records", datasetId), gzipSync(JSON.stringify(records)), "application/gzip");
   await fs.mkdir(path.join(DIR, "records"), { recursive: true });
   await fs.writeFile(path.join(DIR, "records", `${datasetId}.json`), JSON.stringify(records));
@@ -250,6 +296,7 @@ function remember(key: string, recs: AnyRecord[]) {
 
 async function readRecords(id: string): Promise<AnyRecord[]> {
   const c = await context();
+  if (c.demo) return (await loadDemo(c.demo)).records.get(id) ?? [];
   const key = c.cloud ? filePath(c.uid, "records", id) : `local/${id}`;
   const hit = recordCache.get(key);
   if (hit) return hit;
@@ -265,6 +312,7 @@ async function readRecords(id: string): Promise<AnyRecord[]> {
 }
 
 export async function deleteDataset(id: string) {
+  if (await activeDemo()) throw new DemoReadOnlyError();
   await updateWorkspace((ws) => {
     ws.datasets = ws.datasets.filter((d) => d.id !== id);
   });
@@ -281,6 +329,7 @@ export async function deleteDataset(id: string) {
 /** Removes every upload, dataset and saved mapping (keeps the account). */
 export async function resetWorkspace() {
   const c = await context();
+  if (c.demo) throw new DemoReadOnlyError();
   if (c.cloud) {
     for (const k of [...recordCache.keys()]) if (k.startsWith(`${c.uid}/`)) recordCache.delete(k);
     await removeFolder(c.db, `${c.uid}/raw`);

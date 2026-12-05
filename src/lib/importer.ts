@@ -5,8 +5,9 @@ import { suggestWithAi } from "./ai";
 import { checkRequired, execute, type MappingSpec } from "./mapping";
 import { OVERLAP_ASK_DAYS, overlapWith, seriesKeyFor, seriesOf } from "./history";
 import { deleteDataset, loadRecordsOf, readRaw, newId, readWorkspace, saveRaw, saveRecords, updateWorkspace, type Dataset, type Upload } from "./store";
-import { suggestAll, type FieldSuggestion, type Suggestion } from "./suggest";
+import { suggestAll } from "./suggest";
 import { BUILT_IN_TEMPLATES, matchTemplate, normHeader, sameColumns, type Template } from "./templates";
+import { fromTemplate } from "./fromTemplate";
 
 /** Auto-import only when almost every row reads cleanly with the remembered mapping. */
 const AUTO_MAX_ERROR_SHARE = 0.02;
@@ -64,19 +65,6 @@ export async function uploadAndMaybeImport(filename: string, text: string, opts:
   return { upload, dataset, reviewReason: null };
 }
 
-export function fromTemplate(t: Template, dateOrder?: MappingSpec["dateOrder"]): Suggestion {
-  const fields: FieldSuggestion[] = t.spec.fields.map((f) => ({ ...f, confidence: f.source ? 1 : 0, reason: f.source ? `Saved template “${t.name}”` : "Not used by this template" }));
-  return {
-    entity: t.entity,
-    spec: { ...t.spec, dateOrder: dateOrder ?? t.spec.dateOrder },
-    fields,
-    fit: 1,
-    method: "template",
-    templateId: t.id,
-    templateName: t.name,
-    notes: [`Recognised as “${t.name}”${t.builtIn ? "" : " (a mapping you saved)"} — no AI needed.`],
-  };
-}
 
 export async function getUpload(id: string) {
   const ws = await readWorkspace();

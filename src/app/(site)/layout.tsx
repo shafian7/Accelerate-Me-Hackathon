@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 
 const LINKS = [
-  { href: "/welcome#product", label: "Product" },
-  { href: "/welcome#how", label: "How it works" },
+  { href: "/#product", label: "Product" },
+  { href: "/#how", label: "How it works" },
   { href: "/demo", label: "Demos" },
   { href: "/pricing", label: "Pricing" },
 ];
@@ -14,7 +14,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
     <div className="flex min-h-screen flex-col bg-white">
       <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-5">
-          <Logo href="/welcome" />
+          <Logo href="/" />
           <nav className="hidden flex-1 items-center justify-center gap-8 text-[15px] font-medium text-stone-700 md:flex" aria-label="Site">
             {LINKS.map((l) => <Link key={l.href} href={l.href} className="transition-colors hover:text-ink">{l.label}</Link>)}
           </nav>
@@ -28,7 +28,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <footer className="bg-ink text-stone-400">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-[2fr_1fr_1fr]">
           <div className="space-y-3">
-            <Logo dark href="/welcome" />
+            <Logo dark href="/" />
             <p className="max-w-sm text-sm">Profit analytics for UK cafés, restaurants and bars — from the exports you already have.</p>
           </div>
           <div className="space-y-2 text-sm">
