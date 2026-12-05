@@ -41,6 +41,7 @@ The website is the front door for everyone, signed in or not (`src/proxy.ts` onl
 
 ### App (black sidebar; signed in, or inside a demo)
 - **`/workspace`**:
+  - Header: venue name, then a **card-sized upload button** (`BigUploadButton` in `src/app/(app)/workspace/page.tsx`). It is one KPI column wide and about as tall as a KPI card. When locked it is a dashed card with a lock and "Unlocks with a plan · Unlock", linking to `/pricing`; in a demo the link first leaves the demo. Once paid it is a yellow card linking to `/upload`. The smaller `UploadButton` is still used in "Your data" and "Upload the missing week".
   - KPI cards for last week, then **"Do this week"**: the top three actions.
   - Freshness status, data-type tiles, weekly trend, leaks then vs now, "Your data", settings, benchmarks and sample downloads.
 - **`/actions`**: the action plan.

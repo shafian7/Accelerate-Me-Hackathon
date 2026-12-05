@@ -92,7 +92,7 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/workspace
               <h1 className="text-2xl font-semibold tracking-tight">{ws.settings.businessName || "Your venue"}</h1>
               <p className="text-sm text-stone-500">{cmp ? `Last full week: ${fmtDay(cmp.latest.start)} – ${fmtDay(cmp.latest.end)}` : "Waiting for a full Monday–Sunday week of sales"} · today {fmtDay(today)}</p>
             </div>
-            <UploadButton locked={access.reason} />
+            <BigUploadButton locked={access.reason} />
           </section>
           <KpiStrip cmp={cmp} />
           <Suspense fallback={<div className="card h-40 animate-pulse" />}>
@@ -482,6 +482,37 @@ function ProgressPanel({ p }: { p: Progress }) {
 type LockReason = "demo" | "unpaid" | null;
 
 /** "Upload this week's files" — or, before a plan is paid, the same button locked and pointing to the plans. */
+const LOCK_ICON = <><rect x="4" y="9" width="12" height="8" rx="2" /><path d="M7 9V6a3 3 0 0 1 6 0v3" /></>;
+const UPLOAD_ICON = <><path d="M10 13V3" /><path d="m6 7 4-4 4 4" /><path d="M4 13v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2" /></>;
+
+/** Card-sized upload button for the workspace header: one KPI column wide, as tall as a KPI box. */
+function BigUploadButton({ locked }: { locked: LockReason }) {
+  const size = "min-h-40 w-full sm:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-3rem)/4)]";
+  if (!locked) {
+    return (
+      <Link href="/upload" className={`${size} group flex items-center gap-4 rounded-2xl border border-ink bg-brand p-5 text-ink shadow-sm transition hover:-translate-y-0.5 hover:shadow-md`}>
+        <svg viewBox="0 0 20 20" className="h-10 w-10 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden>{UPLOAD_ICON}</svg>
+        <span>
+          <span className="block text-lg font-semibold leading-tight">Upload this week&apos;s files</span>
+          <span className="mt-1 block text-xs">Till, rota, invoices — CSV or Excel</span>
+        </span>
+      </Link>
+    );
+  }
+  return (
+    <a href={locked === "demo" ? "/try/exit?to=/pricing" : "/pricing"} className={`${size} group flex items-center gap-4 rounded-2xl border-2 border-dashed border-stone-300 bg-white p-5 text-stone-600 transition hover:border-ink hover:text-ink`} title="Uploading your own files unlocks with a plan">
+      <svg viewBox="0 0 20 20" className="h-10 w-10 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden>{LOCK_ICON}</svg>
+      <span className="min-w-0">
+        <span className="block text-lg font-semibold leading-tight">Upload this week&apos;s files</span>
+        <span className="mt-1.5 flex items-center gap-2 text-xs text-stone-500">
+          Unlocks with a plan
+          <span className="rounded bg-brand px-2 py-0.5 text-[11px] font-bold text-ink">Unlock</span>
+        </span>
+      </span>
+    </a>
+  );
+}
+
 function UploadButton({ locked, label = "Upload this week's files" }: { locked: LockReason; label?: string }) {
   if (!locked) return <Link href="/upload" className="btn">{label}</Link>;
   return (
