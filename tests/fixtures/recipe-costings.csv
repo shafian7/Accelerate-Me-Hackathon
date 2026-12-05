@@ -1,0 +1,9 @@
+Dish,Section,Menu Price,Ingredient,Qty,Unit,Line Cost
+Lamb Bhuna,Mains,13.95,Lamb shoulder,180,g,2.88
+Lamb Bhuna,Mains,13.95,Bhuna sauce base,150,ml,0.61
+Lamb Bhuna,Mains,13.95,Coriander,5,g,0.06
+Chicken Tikka Masala,Mains,12.50,Chicken thigh,170,g,1.53
+Chicken Tikka Masala,Mains,12.50,Masala sauce,160,ml,0.72
+Pilau Rice,Sides,3.95,Basmati rice,120,g,0.24
+Garlic Naan,Breads,3.50,Naan dough,1,each,0.31
+Garlic Naan,Breads,3.50,Garlic butter,15,g,0.12

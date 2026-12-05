@@ -1,6 +1,7 @@
 import { ENTITIES, ENTITY_IDS, type EntityId, type FieldDef } from "./canonical";
 import type { ColumnKind, ColumnProfile, ParsedCsv } from "./csv";
 import { checkRequired, defaultSpec, type FieldMapping, type MappingSpec } from "./mapping";
+import { parseMoney, parseNumber } from "./parse";
 import { normHeader } from "./templates";
 
 export interface FieldSuggestion extends FieldMapping {
@@ -144,10 +145,139 @@ export function suggestForEntity(entity: EntityId, csv: ParsedCsv): Suggestion {
   return { entity, spec: s, fields, fit, method: "rules", notes };
 }
 
-export function suggestAll(csv: ParsedCsv): { best: EntityId; byEntity: Record<EntityId, Suggestion> } {
+export function suggestAll(csv: ParsedCsv, filename = "", layoutHint?: EntityId): { best: EntityId; byEntity: Record<EntityId, Suggestion> } {
   const byEntity = Object.fromEntries(ENTITY_IDS.map((e) => [e, suggestForEntity(e, csv)])) as Record<EntityId, Suggestion>;
-  const best = ENTITY_IDS.reduce((a, b) => (byEntity[b].fit > byEntity[a].fit ? b : a));
+  const sig = signatures(csv, filename);
+  if (layoutHint) {
+    const cur = sig[layoutHint] ?? { score: 0, why: [] };
+    sig[layoutHint] = { score: cur.score + 0.25, why: [...cur.why, layoutHint === "ledger" ? "accounts laid out by month" : "a grid of shift times"] };
+  }
+  // Ranking uses the unclamped score so two layouts that both fit fully can still be told apart.
+  const raw = {} as Record<EntityId, number>;
+  for (const e of ENTITY_IDS) {
+    const bonus = sig[e] ?? { score: 0, why: [] };
+    // Content and filename evidence only break ties between layouts that both fit; they never make a
+    // file importable on their own (required fields still decide that).
+    raw[e] = byEntity[e].fit + bonus.score;
+    byEntity[e].fit = round(Math.max(0, Math.min(1, raw[e])));
+    if (bonus.why.length && bonus.score > 0) byEntity[e].notes.push(`Also recognised by: ${bonus.why.join("; ")}.`);
+  }
+  // Rota (planned) vs timesheet (worked), and the sign convention of bank exports.
+  byEntity.shift.spec.shiftKind = /rota|schedule|planned|forecast/i.test(`${filename} ${csv.headers.join(" ")}`) && !/clock|actual|timesheet|worked|punch/i.test(`${filename} ${csv.headers.join(" ")}`) ? "planned" : "actual";
+  if (byEntity.shift.spec.shiftKind === "planned") byEntity.shift.notes.push("Looks like a planned rota (not clocked hours). If you also upload timesheets, worked hours win for those days.");
+  const amountCol = byEntity.ledger.fields.find((f) => f.field === "amount")?.source;
+  if (amountCol) {
+    const vals = csv.rows.slice(0, 500).map((r) => parseMoney(r[amountCol])).filter((v): v is number => v !== null);
+    const neg = vals.filter((v) => v < 0).length;
+    byEntity.ledger.spec.ledgerSign = neg === 0 && vals.length > 0 ? "positive-out" : "negative-out";
+    if (neg === 0 && vals.length) byEntity.ledger.notes.push(`“${amountCol}” has no negative amounts, so every row is read as money out (apart from sales/income accounts).`);
+  }
+  const ranked = [...ENTITY_IDS].sort((a, b) => raw[b] - raw[a]);
+  const best = ranked[0];
+  const runner = ranked[1];
+  if (raw[best] - raw[runner] < 0.05 && raw[runner] > 0.6) {
+    byEntity[best].notes.push(`This could also be ${ENTITIES[runner].plural.toLowerCase()} — switch the type if so.`);
+  }
   return { best, byEntity };
+}
+
+/* ---------- content & filename evidence ---------- */
+
+const FILENAME_HINTS: [EntityId, RegExp][] = [
+  ["sale", /sales|till|epos|pos\b|transactions|items?[-_ ]sold|takings|z[-_ ]?read|orders/i],
+  ["shift", /rota|timesheet|shifts?|clock|hours|labou?r|deputy|planday|rotacloud|7shifts|bizimply/i],
+  ["cost", /overheads?|bills|expenses|outgoings|fixed[-_ ]costs/i],
+  ["purchase", /purchases?|invoices?|deliver(y|ies)[-_ ]notes?|suppliers?|waste|wastage|orders?[-_ ]to/i],
+  ["marketing", /marketing|campaigns?|ads?\b|adverts?|meta|facebook|instagram|google[-_ ]ads/i],
+  ["recipe", /recipes?|costings?|dish[-_ ]costs?|menu[-_ ]costs?|gp[-_ ]sheet|spec[-_ ]sheets?/i],
+  ["stockcount", /stock[-_ ]?take|stock[-_ ]?count|inventory|stock[-_ ]levels|closing[-_ ]stock/i],
+  ["booking", /bookings?|reservations?|opentable|resdiary|sevenrooms|resy|covers/i],
+  ["payout", /payouts?|statements?|settlements?|deliveroo|uber|just[-_ ]?eat|stripe|sumup|dojo|zettle|remittance|invoice[-_ ]?statement/i],
+  ["payroll", /payroll|payslips?|p32|pay[-_ ]run|wages[-_ ]report|brightpay|sage[-_ ]payroll|moneysoft/i],
+  ["cashup", /cash[-_ ]?ups?|cashing[-_ ]up|end[-_ ]of[-_ ]day|eod|banking|reconciliation|till[-_ ]?count/i],
+  ["ledger", /bank|statement|transactions|xero|quickbooks|qbo|sage|ledger|nominal|account[-_ ]transactions|p&l|profit[-_ ]and[-_ ]loss|pnl|p[-_ ]?and[-_ ]?l|management[-_ ]accounts/i],
+  ["review", /reviews?|ratings?|feedback|tripadvisor|google[-_ ]reviews/i],
+];
+
+const PROVIDER_RE = /deliveroo|uber\s*eats|just\s*eat|stripe|sumup|dojo|square|zettle|worldpay|opentable|resdiary/i;
+const STATUS_RE = /seated|no.?show|cancel|confirmed|completed|walk.?in|arrived|left/i;
+const BANK_WORDS = /direct debit|\bdd\b|standing order|\bfpi\b|\bfpo\b|card payment|faster payment|\bbacs\b|transfer|\bpos\b|contactless|chaps/i;
+
+function signatures(csv: ParsedCsv, filename: string): Partial<Record<EntityId, { score: number; why: string[] }>> {
+  const out: Partial<Record<EntityId, { score: number; why: string[] }>> = {};
+  const add = (e: EntityId, score: number, why: string) => {
+    const cur = out[e] ?? { score: 0, why: [] };
+    cur.score += score;
+    cur.why.push(why);
+    out[e] = cur;
+  };
+  const base = filename.replace(/\.[a-z0-9]+$/i, "");
+  for (const [e, re] of FILENAME_HINTS) if (re.test(base)) add(e, 0.06, "the file name");
+
+  const rows = csv.rows.slice(0, 400);
+  const cols = csv.profiles.filter((p) => p.kind !== "empty");
+  const vals = (name: string) => rows.map((r) => (r[name] ?? "").trim()).filter(Boolean);
+  const nums = (name: string) => vals(name).map((v) => parseMoney(v) ?? parseNumber(v)).filter((v): v is number => v !== null);
+  const textCols = cols.filter((c) => c.kind === "text");
+  const numCols = cols.filter((c) => c.kind === "number" || c.kind === "money");
+  const dateCols = cols.filter((c) => c.kind === "date" || c.kind === "datetime");
+  const hasTimes = cols.some((c) => c.kind === "time" || c.kind === "datetime");
+
+  // Reviews: a 1–5 (or 1–10) score next to long free text.
+  const longText = textCols.find((c) => {
+    const v = vals(c.name);
+    return v.length && v.reduce((a, x) => a + x.length, 0) / v.length > 45;
+  });
+  const starCol = numCols.find((c) => {
+    const n = nums(c.name);
+    return n.length > 3 && n.every((x) => x >= 0 && x <= 10) && new Set(n).size <= 11;
+  });
+  if (longText && starCol) add("review", 0.15, `scores in “${starCol.name}” next to written comments`);
+
+  // Bank / accounts: signed amounts and bank-style narratives.
+  for (const c of numCols) {
+    const n = nums(c.name);
+    if (n.length > 5 && n.some((x) => x < 0) && n.some((x) => x > 0) && textCols.some((t) => vals(t.name).some((v) => BANK_WORDS.test(v)))) {
+      add("ledger", 0.15, "money in and out with bank-style descriptions");
+      break;
+    }
+  }
+  if (textCols.some((t) => vals(t.name).filter((v) => BANK_WORDS.test(v)).length > rows.length * 0.2)) add("ledger", 0.05, "bank payment types");
+
+  // Bookings: party sizes (1–30) and booking statuses.
+  if (textCols.some((t) => vals(t.name).filter((v) => STATUS_RE.test(v)).length > rows.length * 0.5) && numCols.some((c) => {
+    const n = nums(c.name);
+    return n.length > 3 && n.every((x) => Number.isInteger(x) && x >= 1 && x <= 40);
+  })) add("booking", 0.15, "party sizes and booking statuses");
+
+  // Payout statements: provider names in the rows.
+  if (textCols.some((t) => vals(t.name).filter((v) => PROVIDER_RE.test(v)).length > rows.length * 0.5)) add("payout", 0.05, "payment or delivery provider names");
+
+  // Recipes: no dates, a dish name column and small money values (portion costs).
+  if (!dateCols.length && textCols.length && numCols.some((c) => {
+    const n = nums(c.name);
+    return n.length > 2 && n.every((x) => x >= 0 && x < 60);
+  })) add("recipe", 0.05, "dish names with small costs and no date column");
+
+  // Stock takes: very few distinct dates, many items.
+  if (dateCols.length && textCols.length) {
+    const d = new Set(vals(dateCols[0].name));
+    if (d.size <= 6 && rows.length > 15) add("stockcount", 0.08, "many items counted on a few dates");
+  }
+
+  // Cash-ups: one row per day with cash amounts.
+  if (dateCols.length && !hasTimes && rows.length > 3) {
+    const d = vals(dateCols[0].name);
+    if (new Set(d).size === d.length && /cash|float|bank|count|declared|over|short/i.test(csv.headers.join(" "))) add("cashup", 0.08, "one row per day with cash figures");
+  }
+
+  // Shifts: plausible hourly rates (£8–£60) with times or hours.
+  if ((hasTimes || cols.some((c) => c.kind === "duration")) && numCols.some((c) => {
+    const n = nums(c.name);
+    return n.length > 3 && n.every((x) => x >= 8 && x <= 60) && /rate|wage|pay/i.test(c.name);
+  })) add("shift", 0.06, "hourly pay rates with times or hours");
+
+  return out;
 }
 
 const round = (n: number) => Math.round(n * 100) / 100;

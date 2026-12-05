@@ -46,7 +46,7 @@ export function parseCsv(text: string): ParsedCsv {
   });
 
   const { order, ambiguous } = detectDateOrder(allDateSamples);
-  return { headers, rows, profiles, dateOrder: order, dateOrderAmbiguous: ambiguous };
+  return { headers, rows, profiles, dateOrder: order, dateOrderAmbiguous: allDateSamples.length > 0 && ambiguous };
 }
 
 function share(values: string[], test: (v: string) => boolean) {
@@ -60,7 +60,7 @@ function inferKind(name: string, values: string[]): ColumnKind {
   const dateLike = share(values, (v) => parseDate(v) !== null && /\d/.test(v) && !/^\d+(\.\d+)?$/.test(v));
   if (dateLike > 0.8) return share(values, hasTime) > 0.8 ? "datetime" : "date";
   // "9.50" is usually a price, not 09:50 — only treat dotted values as times when the header says so.
-  const timeHeader = /time|start|end|clock|finish|slot|in|out|from|until/.test(n);
+  const timeHeader = /time|start|end|clock|finish|slot|\bin\b|\bout\b|from|until/.test(n);
   const looksTime = (v: string) => /^\d{1,2}:\d{2}(:\d{2})?\s*(am|pm)?$/i.test(v) || /^\d{1,2}\s*(am|pm)$/i.test(v) || (timeHeader && /^\d{1,2}\.\d{2}\s*(am|pm)?$/i.test(v));
   if (share(values, looksTime) > 0.8) {
     // "7:30" could be a duration; let the header decide

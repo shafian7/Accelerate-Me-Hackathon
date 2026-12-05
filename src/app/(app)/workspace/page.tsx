@@ -10,6 +10,8 @@ import { compareLatestWeek, freshness, progressSince, todayUk, weeklyFigures, ty
 import BenchmarksPanel from "@/components/BenchmarksPanel";
 import { DeleteDatasetButton, DemoButtons, SettingsForm } from "@/components/WorkspaceActions";
 import { uploadAccess } from "@/lib/entitlements";
+import { ActionList } from "@/components/ActionList";
+import { loadActions } from "@/lib/foundry";
 
 const SAMPLES = [
   ["square-item-sales.csv", "Till: Square item sales (2 sites, 6 weeks)"],
@@ -22,6 +24,15 @@ const SAMPLES = [
   ["curry-house-overheads.csv", "Curry house overheads"],
   ["curry-house-purchases.csv", "Curry house supplier invoices + waste"],
   ["messy-restaurant-till.csv", "Unknown restaurant till export (try the AI mapper)"],
+  ["curry-house-deliveroo-statement.csv", "Curry house: Deliveroo order statement"],
+  ["curry-house-card-settlements.csv", "Curry house: card settlements (Dojo)"],
+  ["curry-house-bookings.csv", "Curry house: OpenTable bookings"],
+  ["curry-house-cash-up.csv", "Curry house: daily cash-ups"],
+  ["curry-house-bank-statement.csv", "Curry house: bank statement (every bill)"],
+  ["curry-house-reviews.csv", "Curry house: Google & TripAdvisor reviews"],
+  ["curry-house-stock-take.csv", "Curry house: month-end stock takes"],
+  ["cafe-recipe-costings.csv", "Café: dish costings"],
+  ["trattoria-recipe-costings.csv", "Restaurant: recipe costings by ingredient"],
 ];
 
 const gbp = (n: number) => `${n < 0 ? "−" : ""}£${Math.abs(Math.round(n)).toLocaleString("en-GB")}`;
@@ -84,6 +95,9 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/workspace
             <UploadButton locked={access.reason} />
           </section>
           <KpiStrip cmp={cmp} />
+          <Suspense fallback={<div className="card h-40 animate-pulse" />}>
+            <TopActions readOnly={inDemo} />
+          </Suspense>
         </>
       ) : (
         <Hero />
@@ -196,6 +210,8 @@ function tileFor(e: (typeof ENTITY_IDS)[number], n: number, ins: Ins): { value: 
       const ret = measured.reduce((a, c) => a + (c.netReturn ?? 0), 0);
       return { value: `${gbp(ins.monthly.marketing)}/mo`, sub: measured.length ? `spend · campaigns returned ${gbp(ret)}` : "spend · no campaigns measurable yet", tone: measured.length ? (ret < 0 ? "bad" : "good") : undefined };
     }
+    default:
+      return { value: n.toLocaleString("en-GB"), sub: `${ENTITIES[e].plural.toLowerCase()} rows · see Profit & loss` };
   }
 }
 
@@ -474,5 +490,20 @@ function UploadButton({ locked, label = "Upload this week's files" }: { locked: 
       {label}
       <span className="rounded bg-brand px-1.5 py-0.5 text-[10px] font-bold text-ink">Unlock</span>
     </a>
+  );
+}
+
+/** The three most valuable things to do this week, first thing on the workspace. */
+async function TopActions({ readOnly }: { readOnly: boolean }) {
+  const { actions, state } = await loadActions();
+  if (!actions.length) return null;
+  return (
+    <section className="space-y-3">
+      <div className="flex items-baseline justify-between">
+        <h2 className="text-lg font-semibold">Do this week</h2>
+        <Link href="/actions" className="link text-sm">Full action plan →</Link>
+      </div>
+      <ActionList actions={actions} initial={state} readOnly={readOnly} limit={3} />
+    </section>
   );
 }

@@ -14,13 +14,17 @@ export interface DayWeather {
 
 export const MANCHESTER = { lat: 53.48, lon: -2.24 };
 const DIR = process.env.DATA_DIR ? path.resolve(/*turbopackIgnore: true*/ process.env.DATA_DIR) : path.join(process.cwd(), "data");
-const FILE = path.join(DIR, "weather.json");
+/** One cache per location (rounded to ~1 km), so two venues never share weather. */
+const fileFor = (loc: { lat: number; lon: number }) => {
+  const same = Math.abs(loc.lat - MANCHESTER.lat) < 0.01 && Math.abs(loc.lon - MANCHESTER.lon) < 0.01;
+  return path.join(DIR, same ? "weather.json" : `weather-${loc.lat.toFixed(2)}_${loc.lon.toFixed(2)}.json`);
+};
 
 type Cache = Record<string, DayWeather>;
 
-async function readCache(): Promise<Cache> {
+async function readCache(file: string): Promise<Cache> {
   try {
-    return JSON.parse(await fs.readFile(FILE, "utf8"));
+    return JSON.parse(await fs.readFile(file, "utf8"));
   } catch {
     return {};
   }
@@ -40,8 +44,9 @@ async function fetchDaily(url: string): Promise<Cache> {
 }
 
 /** Returns weather for every date in [from, to] that the APIs can supply. Never throws. */
-export async function getWeather(from: string, to: string, loc = MANCHESTER): Promise<{ data: Cache; note: string | null }> {
-  const cache = await readCache();
+export async function getWeather(from: string, to: string, loc: { lat: number; lon: number } = MANCHESTER): Promise<{ data: Cache; note: string | null }> {
+  const file = fileFor(loc);
+  const cache = await readCache(file);
   const q = `latitude=${loc.lat}&longitude=${loc.lon}&daily=temperature_2m_max,precipitation_sum&timezone=Europe%2FLondon`;
   const missing = (a: string, b: string) => {
     for (let d = new Date(a); d.toISOString().slice(0, 10) <= b; d.setUTCDate(d.getUTCDate() + 1)) if (!cache[d.toISOString().slice(0, 10)]) return true;
@@ -56,11 +61,14 @@ export async function getWeather(from: string, to: string, loc = MANCHESTER): Pr
     if (to > archiveEnd && missing(archiveEnd > from ? archiveEnd : from, to)) {
       Object.assign(cache, await fetchDaily(`https://api.open-meteo.com/v1/forecast?${q}&past_days=10&forecast_days=16`));
     }
-    await fs.mkdir(DIR, { recursive: true });
-    await fs.writeFile(FILE, JSON.stringify(cache));
   } catch (e) {
     note = `Weather unavailable (${e instanceof Error ? e.message : "error"}) — forecasting without it.`;
   }
+  // Caching is a nicety: on read-only hosting the write fails quietly and the fetched data is still used.
+  await fs
+    .mkdir(DIR, { recursive: true })
+    .then(() => fs.writeFile(file, JSON.stringify(cache)))
+    .catch(() => {});
   const data: Cache = {};
   for (const [d, w] of Object.entries(cache)) if (d >= from && d <= to) data[d] = w;
   return { data, note };

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import UploadFlow from "@/components/UploadFlow";
+import UploadQueue from "@/components/UploadQueue";
 import { LOCKED_MESSAGE, uploadAccess } from "@/lib/entitlements";
 import { PLANS, priceLabel } from "@/lib/plans";
 
@@ -11,9 +11,9 @@ export default function UploadPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Import a CSV</h1>
+        <h1 className="text-2xl font-semibold">Import your data</h1>
         <p className="mt-1 max-w-2xl text-stone-600">
-          Any layout works: till (EPOS) sales, rota or timesheets, an overheads sheet, or marketing spend. We suggest how the columns match, you confirm, and we check the totals with you before anything is saved.
+          Drop every export you have, in any layout: CSV or Excel, report titles, totals rows and weekly grids included. We recognise each file, import the ones we are sure about straight away, and ask you to check the rest before anything is saved.
         </p>
       </div>
       <Suspense fallback={<div className="card h-48 animate-pulse" />}>
@@ -26,7 +26,7 @@ export default function UploadPage() {
 async function Gate() {
   await connection();
   const access = await uploadAccess();
-  if (access.allowed) return <UploadFlow />;
+  if (access.allowed) return <UploadQueue />;
   const to = access.reason === "demo" ? "/try/exit?to=/pricing" : "/pricing";
   return (
     <section className="overflow-hidden rounded-3xl bg-ink text-white">

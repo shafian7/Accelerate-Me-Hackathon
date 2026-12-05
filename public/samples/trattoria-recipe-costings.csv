@@ -1,0 +1,29 @@
+Dish,Section,Menu Price,Ingredient,Qty,Unit,Line Cost
+Burrata,Starter,9.50,Burrata 125g,1,each,2.20
+Burrata,Starter,9.50,Heritage tomatoes,80,g,0.48
+Burrata,Starter,9.50,Sourdough,1,slice,0.20
+Burrata,Starter,9.50,Olive oil,10,ml,0.12
+Calamari,Starter,8.75,Squid,150,g,1.65
+Calamari,Starter,8.75,Flour & semolina,40,g,0.06
+Calamari,Starter,8.75,Aioli,30,g,0.18
+Calamari,Starter,8.75,Lemon,0.25,each,0.08
+Margherita,Main,12.50,Pizza dough,250,g,0.38
+Margherita,Main,12.50,San Marzano tomato,90,g,0.32
+Margherita,Main,12.50,Fior di latte,110,g,1.05
+Margherita,Main,12.50,Basil,3,g,0.09
+Rigatoni Ragu,Main,16.50,Rigatoni,120,g,0.30
+Rigatoni Ragu,Main,16.50,Beef & pork ragu,220,g,2.95
+Rigatoni Ragu,Main,16.50,Parmesan,15,g,0.36
+Seabass,Main,21.00,Seabass fillets,2,each,6.40
+Seabass,Main,21.00,New potatoes,180,g,0.32
+Seabass,Main,21.00,Salsa verde,30,g,0.42
+Seabass,Main,21.00,Tenderstem,80,g,0.78
+Tiramisu,Dessert,7.50,Mascarpone,80,g,0.62
+Tiramisu,Dessert,7.50,Savoiardi,4,each,0.32
+Tiramisu,Dessert,7.50,Espresso & marsala,30,ml,0.22
+Negroni,Drinks,10.50,Gin,25,ml,0.78
+Negroni,Drinks,10.50,Campari,25,ml,0.62
+Negroni,Drinks,10.50,Vermouth,25,ml,0.40
+Negroni,Drinks,10.50,Orange,0.1,each,0.05
+House Red 175ml,Drinks,7.20,House red,175,ml,1.95
+Peroni,Drinks,5.80,Peroni 330ml,1,bottle,1.18

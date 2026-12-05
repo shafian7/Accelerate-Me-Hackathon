@@ -2,7 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { computeInsights, type Insights } from "./analytics";
 import { resolveBenchmarks, type BusinessType } from "./benchmarks";
-import { ENTITIES, type AnyRecord, type EntityId, type RecordsByEntity } from "./canonical";
+import { emptyRecords, ENTITIES, type AnyRecord, type EntityId, type RecordsByEntity } from "./canonical";
 import { parseCsv } from "./csv";
 import { forecastDemand, type ForecastResult } from "./forecast/engine";
 import { planStaffing, type StaffingPlan } from "./forecast/staffing";
@@ -11,7 +11,9 @@ import { compareLatestWeek, todayUk, weeklyFigures, type WeekComparison } from "
 import { suggestAll } from "./suggest";
 import { BUILT_IN_TEMPLATES, matchTemplate } from "./templates";
 import { fromTemplate } from "./fromTemplate";
-import { seriesKeyFor } from "./history";
+import { dayOf, seriesKeyFor } from "./history";
+import { normaliseLayout } from "./layout";
+import type { VenueProfile } from "./venue";
 import type { Dataset, Workspace } from "./store";
 import { getWeather } from "./weather";
 
@@ -27,23 +29,26 @@ export const DEMOS = {
     businessType: "cafe" as BusinessType,
     blurb: "A two-site Manchester café with a Square till, Deputy rota, supplier invoices, bills and a few marketing campaigns.",
     shows: ["Profit by hour and by site", "Overstaffed shifts", "Discounts and campaigns that don't pay"],
-    files: ["square-item-sales.csv", "deputy-timesheets.csv", "overheads.csv", "marketing.csv", "cafe-purchases.csv"],
+    files: ["square-item-sales.csv", "deputy-timesheets.csv", "overheads.csv", "marketing.csv", "cafe-purchases.csv", "cafe-recipe-costings.csv"],
+    venue: { postcode: "M4 1HQ", lat: 53.4839, lon: -2.2365, nation: "england", district: "Manchester", seats: 38, ownerHoursWeekly: 45, employmentAllowance: true, studentArea: true, hours: [0, 1, 2, 3, 4, 5, 6].map((d) => (d < 5 ? { open: "07:00", close: "17:00" } : { open: "08:00", close: "17:00" })) } as VenueProfile,
   },
   curry: {
     name: "Rusholme Curry House",
     kind: "Restaurant · 23 months of sales",
     businessType: "restaurant" as BusinessType,
-    blurb: "A busy curry house selling in-house and through delivery apps, with almost two years of hourly sales.",
-    shows: ["14-day demand forecast with weather and events", "A rota built from the forecast", "Delivery-app commission"],
-    files: ["curry-house-sales-by-hour.csv", "curry-house-rota.csv", "curry-house-overheads.csv", "curry-house-purchases.csv"],
+    blurb: "A busy curry house selling in-house and through delivery apps: two years of hourly sales plus its rota, invoices, Deliveroo and card statements, bookings, cash-ups, bank statement, reviews and stock takes.",
+    shows: ["A full profit & loss with every hidden cost", "This week's action plan, ranked by £", "14-day forecast with weather, holidays and events"],
+    files: ["curry-house-sales-by-hour.csv", "curry-house-rota.csv", "curry-house-overheads.csv", "curry-house-purchases.csv", "curry-house-deliveroo-statement.csv", "curry-house-card-settlements.csv", "curry-house-bookings.csv", "curry-house-cash-up.csv", "curry-house-bank-statement.csv", "curry-house-reviews.csv", "curry-house-stock-take.csv"],
+    venue: { postcode: "M14 5TQ", lat: 53.4532, lon: -2.2241, nation: "england", district: "Manchester", seats: 70, ownerHoursWeekly: 55, employmentAllowance: true, studentArea: true, hours: [0, 1, 2, 3, 4, 5, 6].map(() => ({ open: "12:00", close: "23:00" })) } as VenueProfile,
   },
   restaurant: {
     name: "Unknown restaurant till",
     kind: "Messy export · unfamiliar layout",
     businessType: "restaurant" as BusinessType,
     blurb: "A till export with odd column names and mixed formats — the kind of file most tools reject.",
-    shows: ["Reading an unfamiliar layout automatically", "Headline figures from one file", "What to upload next"],
-    files: ["messy-restaurant-till.csv"],
+    shows: ["Reading an unfamiliar layout automatically", "Menu engineering from a recipe sheet", "What to upload next"],
+    files: ["messy-restaurant-till.csv", "trattoria-recipe-costings.csv"],
+    venue: { postcode: "M3 3AQ", lat: 53.4808, lon: -2.2509, nation: "england", district: "Manchester", seats: 54, employmentAllowance: true, studentArea: false, hours: [null, 1, 2, 3, 4, 5, 6].map((d) => (d === null ? null : { open: "17:00", close: "23:00" })) } as VenueProfile,
   },
 } as const;
 
@@ -87,20 +92,21 @@ async function readSample(f: string) {
 
 async function build(id: DemoId): Promise<DemoResult> {
   const demo = DEMOS[id];
-  const data: RecordsByEntity = { sale: [], shift: [], cost: [], marketing: [], purchase: [] };
+  const data: RecordsByEntity = emptyRecords();
   const files: DemoFile[] = [];
   const datasets: Dataset[] = [];
   const records = new Map<string, AnyRecord[]>();
   for (const [i, f] of demo.files.entries()) {
-    const csv = parseCsv(await readSample(f));
-    const { best, byEntity } = suggestAll(csv);
+    const layout = normaliseLayout(await readSample(f));
+    const csv = parseCsv(layout.text);
+    const { best, byEntity } = suggestAll(csv, f, layout.hint);
     const t = matchTemplate(csv.headers, BUILT_IN_TEMPLATES);
     const s = t ? fromTemplate(t.template, csv.dateOrderAmbiguous ? undefined : csv.dateOrder) : byEntity[best];
     const res = execute(s.spec, csv.rows);
     (data[s.entity] as AnyRecord[]).push(...res.records);
     const dsId = `demo-${id}-${i}`;
     records.set(dsId, res.records);
-    const days = res.records.map((r) => ("occurredAt" in r ? r.occurredAt.slice(0, 10) : "start" in r ? r.start.slice(0, 10) : "date" in r ? r.date : null)).filter((x): x is string => !!x).sort();
+    const days = res.records.map((r) => dayOf(s.entity, r)).filter((x): x is string => !!x).sort();
     datasets.push({
       id: dsId,
       uploadId: dsId,
@@ -141,7 +147,7 @@ async function build(id: DemoId): Promise<DemoResult> {
   const bench = resolveBenchmarks(demo.businessType);
   const staffing = forecast.ok ? planStaffing(forecast.days, data.shift, bench.targetSplh, bench.minStaff) : null;
   const workspace: Workspace = {
-    settings: { businessType: demo.businessType, businessName: demo.name, benchmarkOverrides: {}, ownerEvents: [] },
+    settings: { businessType: demo.businessType, businessName: demo.name, benchmarkOverrides: {}, ownerEvents: [], venue: demo.venue },
     uploads: [],
     datasets,
     templates: [],

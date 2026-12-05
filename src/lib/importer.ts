@@ -1,6 +1,7 @@
 import { createHash } from "crypto";
 import { ENTITIES, type AnyRecord, type SaleRecord, type ShiftRecord } from "./canonical";
 import { parseCsv } from "./csv";
+import { normaliseLayout } from "./layout";
 import { suggestWithAi } from "./ai";
 import { checkRequired, execute, type MappingSpec } from "./mapping";
 import { OVERLAP_ASK_DAYS, overlapWith, seriesKeyFor, seriesOf } from "./history";
@@ -13,10 +14,14 @@ import { fromTemplate } from "./fromTemplate";
 const AUTO_MAX_ERROR_SHARE = 0.02;
 
 /** Step 1: store the raw file, then suggest a mapping: template → AI → rules. */
-export async function createUpload(filename: string, text: string, opts: { useAi: boolean }): Promise<{ upload: Upload; remembered: Template | null }> {
+export async function createUpload(filename: string, rawText: string, opts: { useAi: boolean }): Promise<{ upload: Upload; remembered: Template | null }> {
+  // Report titles, totals, two-line headers and wide day/month layouts are straightened out first;
+  // the cleaned table is what gets stored, so preview and import read exactly the same thing.
+  const layout = normaliseLayout(rawText);
+  const text = layout.text;
   const csv = parseCsv(text);
   if (!csv.headers.length || !csv.rows.length) throw new Error("That file has no header row or no data rows.");
-  const { best, byEntity } = suggestAll(csv);
+  const { best, byEntity } = suggestAll(csv, filename, layout.hint);
   let chosen = best;
 
   const ws = await readWorkspace();
@@ -35,7 +40,7 @@ export async function createUpload(filename: string, text: string, opts: { useAi
     }
   }
 
-  const upload: Upload = { id: newId(), filename, uploadedAt: new Date().toISOString(), rowCount: csv.rows.length, headers: csv.headers, profiles: csv.profiles, dateOrderAmbiguous: csv.dateOrderAmbiguous, best: chosen, suggestions: byEntity };
+  const upload: Upload = { id: newId(), filename, uploadedAt: new Date().toISOString(), rowCount: csv.rows.length, headers: csv.headers, profiles: csv.profiles, dateOrderAmbiguous: csv.dateOrderAmbiguous, best: chosen, suggestions: byEntity, layoutNotes: layout.notes };
   // The owner already confirmed a file with exactly these columns: it can import without review.
   const remembered = tmatch && !tmatch.template.builtIn && sameColumns(csv.headers, tmatch.template.headers) ? tmatch.template : null;
   await saveRaw(upload.id, text);
@@ -45,17 +50,29 @@ export async function createUpload(filename: string, text: string, opts: { useAi
   return { upload, remembered };
 }
 
+/** A rules/AI suggestion this sure of itself, on a file that reads this cleanly, can import without a check. */
+const AUTO_MIN_FIT = 0.9;
+
 /**
- * Upload + import in one go when the layout was confirmed before and the rows read cleanly.
- * Otherwise returns the upload for review.
+ * Upload + import in one go when the layout was confirmed before (or, with `auto`, when the
+ * detection is confident and the rows read cleanly). Otherwise returns the upload for review.
  */
-export async function uploadAndMaybeImport(filename: string, text: string, opts: { useAi: boolean }) {
+export async function uploadAndMaybeImport(filename: string, text: string, opts: { useAi: boolean; auto?: boolean }) {
   const { upload, remembered } = await createUpload(filename, text, opts);
-  if (!remembered) return { upload, dataset: null, reviewReason: null };
-  const spec = upload.suggestions[remembered.entity].spec;
-  const res = execute(spec, parseCsv(text).rows);
+  const sugg = upload.suggestions[upload.best];
+  // UK venues write day/month, so "every day ≤ 12" alone doesn't stop an automatic import
+  // (the queue shows the assumption and every import can be undone).
+  const confident =
+    !!opts.auto &&
+    sugg.fit >= AUTO_MIN_FIT &&
+    !checkRequired(sugg.spec).length &&
+    !sugg.notes.some((n) => /could also be|please check|columns have no (dates|year)/i.test(n)) &&
+    !(upload.layoutNotes ?? []).some((n) => /columns have no (dates|year)/i.test(n));
+  if (!remembered && !confident) return { upload, dataset: null, reviewReason: null };
+  const spec = remembered ? upload.suggestions[remembered.entity].spec : sugg.spec;
+  const res = execute(spec, parseCsv(await readRaw(upload.id)).rows);
   if (!res.records.length || res.errors.length > res.records.length * AUTO_MAX_ERROR_SHARE) {
-    return { upload, dataset: null, reviewReason: `Your saved matching for this layout couldn't read ${res.errors.length} rows, so please check it.` };
+    return { upload, dataset: null, reviewReason: remembered ? `Your saved matching for this layout couldn't read ${res.errors.length} rows, so please check it.` : null };
   }
   const ov = await seriesOverlap(spec, upload.headers, res.records);
   if (ov.askSite) {
@@ -64,7 +81,6 @@ export async function uploadAndMaybeImport(filename: string, text: string, opts:
   const dataset = await commitUpload(upload.id, spec);
   return { upload, dataset, reviewReason: null };
 }
-
 
 export async function getUpload(id: string) {
   const ws = await readWorkspace();
@@ -137,6 +153,56 @@ function sanity(spec: MappingSpec, records: AnyRecord[]): string[] {
       `${gbp(bought.reduce((a, r) => a + r.amount, 0))} of stock bought from ${new Set(bought.map((r) => r.supplier).filter(Boolean)).size} suppliers, ${ds[0]} to ${ds[ds.length - 1]}.`,
       waste.length ? `${waste.length} waste entries worth ${gbp(waste.reduce((a, r) => a + r.amount, 0))}.` : "No waste rows found — mark them with a type like “Waste” to track waste.",
     ];
+  }
+  const sumOf = <T,>(xs: T[], f: (x: T) => number) => xs.reduce((a, x) => a + f(x), 0);
+  const span = (ds: string[]) => {
+    const s2 = [...ds].sort();
+    return s2.length ? `${s2[0]} to ${s2[s2.length - 1]}` : "no dates";
+  };
+  if (spec.entity === "recipe") {
+    const rs = records as import("./canonical").RecipeRecord[];
+    const dishes = new Set(rs.map((r) => r.item)).size;
+    const withPrice = rs.filter((r) => r.price !== null);
+    const gp = withPrice.length ? 1 - sumOf(withPrice, (r) => r.cost) / sumOf(withPrice, (r) => r.price ?? 0) : null;
+    return [
+      `${dishes} dishes${rs.some((r) => r.ingredient) ? ` built from ${rs.length} ingredient lines` : ""}.`,
+      gp !== null ? `Average gross profit on menu price (ex VAT): ${Math.round(gp * 100)}%.` : "No selling prices mapped — add them to see GP per dish.",
+    ];
+  }
+  if (spec.entity === "stockcount") {
+    const rs = records as import("./canonical").StockCountRecord[];
+    const dates = [...new Set(rs.map((r) => r.date))].sort();
+    return [`${dates.length} stock take${dates.length > 1 ? "s" : ""} (${dates.join(", ").slice(0, 80)}), ${rs.length} lines.`, `Latest count is worth ${gbp(sumOf(rs.filter((r) => r.date === dates[dates.length - 1]), (r) => r.value))}.`];
+  }
+  if (spec.entity === "booking") {
+    const rs = records as import("./canonical").BookingRecord[];
+    const covers = sumOf(rs, (r) => r.covers);
+    const noShow = sumOf(rs.filter((r) => r.status === "no-show"), (r) => r.covers);
+    return [`${rs.length} bookings, ${covers.toLocaleString("en-GB")} covers, ${span(rs.map((r) => r.at.slice(0, 10)))}.`, `No-shows: ${noShow} covers (${covers ? Math.round((noShow / covers) * 100) : 0}%).`];
+  }
+  if (spec.entity === "payout") {
+    const rs = records as import("./canonical").PayoutRecord[];
+    const gross = sumOf(rs, (r) => r.gross ?? 0);
+    const fees = sumOf(rs, (r) => r.fees);
+    return [`${rs.length} statement lines, ${span(rs.map((r) => r.date))}: ${gbp(gross)} gross, ${gbp(fees)} kept in fees/commission${gross ? ` (${((fees / gross) * 100).toFixed(1)}%)` : ""}.`];
+  }
+  if (spec.entity === "payroll") {
+    const rs = records as import("./canonical").PayrollRecord[];
+    const on = sumOf(rs, (r) => (r.employerNi ?? 0) + (r.pension ?? 0));
+    return [`${rs.length} payslip lines, ${span(rs.map((r) => r.periodEnd))}: ${gbp(sumOf(rs, (r) => r.gross))} gross pay${on ? ` + ${gbp(on)} employer NI & pension` : ""}.`];
+  }
+  if (spec.entity === "cashup") {
+    const rs = records as import("./canonical").CashupRecord[];
+    const short = sumOf(rs.filter((r) => r.variance < 0), (r) => -r.variance);
+    return [`${rs.length} cash-ups, ${span(rs.map((r) => r.date))}. Cash short on ${rs.filter((r) => r.variance < -0.5).length} days, ${gbp(short)} in total.`];
+  }
+  if (spec.entity === "ledger") {
+    const rs = records as import("./canonical").LedgerRecord[];
+    return [`${rs.length} transactions, ${span(rs.map((r) => r.date))}: ${gbp(sumOf(rs.filter((r) => r.amount > 0), (r) => r.amount))} out, ${gbp(Math.abs(sumOf(rs.filter((r) => r.amount < 0), (r) => r.amount)))} in. We'll sort the payments into cost lines.`];
+  }
+  if (spec.entity === "review") {
+    const rs = records as import("./canonical").ReviewRecord[];
+    return [`${rs.length} reviews, ${span(rs.map((r) => r.date))}, average ${(sumOf(rs, (r) => r.rating) / rs.length).toFixed(2)}★.`];
   }
   const spend = records.reduce((a, r) => a + (r as { spend: number }).spend, 0);
   const withCode = records.filter((r) => (r as { promoCode: string | null }).promoCode).length;

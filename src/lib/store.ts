@@ -25,6 +25,8 @@ import type { ColumnProfile } from "./csv";
 
 import type { Benchmarks, BusinessType } from "./benchmarks";
 import type { OwnerEvent } from "./forecast/engine";
+import type { VenueProfile } from "./venue";
+import type { ActionState } from "./actions";
 export type { BusinessType };
 
 export interface Upload {
@@ -37,6 +39,8 @@ export interface Upload {
   dateOrderAmbiguous: boolean;
   best: EntityId;
   suggestions: Record<EntityId, Suggestion>;
+  /** What the layout clean-up did (skipped title lines, totals, unpivoted day columns…). */
+  layoutNotes?: string[];
 }
 
 export interface Dataset {
@@ -71,12 +75,16 @@ export interface Workspace {
     benchmarkOverrides?: Partial<Record<BusinessType, Partial<Benchmarks>>>;
     /** Owner-entered events that adjust the forecast (e.g. "Eid next week, +80% evenings"). */
     ownerEvents?: OwnerEvent[];
+    /** Where the venue is, how many seats, opening hours… (drives weather, holidays and per-seat figures). */
+    venue?: VenueProfile;
   };
   uploads: Upload[];
   datasets: Dataset[];
   templates: Template[];
   /** Forecasts as they were shown, so later weeks can be checked against what actually happened. */
   forecastLog?: ForecastSnapshot[];
+  /** Actions the owner marked done or dismissed, by action id. */
+  actions?: Record<string, ActionState>;
   /** What the owner pays for (confirmed with Stripe after checkout). */
   billing?: Billing | null;
 }
@@ -160,7 +168,17 @@ async function readLocal(): Promise<Workspace> {
 async function writeLocal(ws: Workspace) {
   await fs.mkdir(DIR, { recursive: true });
   await fs.writeFile(WS + ".tmp", JSON.stringify(ws, null, 1));
-  await fs.rename(WS + ".tmp", WS);
+  // Windows briefly locks a file that is being read (EPERM/EBUSY on rename): retry for a moment.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await fs.rename(WS + ".tmp", WS);
+      return;
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (attempt >= 8 || (code !== "EPERM" && code !== "EBUSY" && code !== "EACCES")) throw e;
+      await new Promise((r) => setTimeout(r, 40 * (attempt + 1)));
+    }
+  }
 }
 
 // ---------- cloud backend ----------

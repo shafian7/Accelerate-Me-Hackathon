@@ -13,9 +13,13 @@ import type { FieldSuggestion, Suggestion } from "./suggest";
  */
 
 const MappingSchema = z.object({
-  entity: z.enum(["sale", "shift", "cost", "marketing", "purchase"]),
+  entity: z.enum(ENTITY_IDS as [EntityId, ...EntityId[]]),
   dateOrder: z.enum(["dmy", "mdy", "ymd"]),
   amountsIncludeVat: z.boolean(),
+  /** Shifts only: is this a planned rota or hours actually worked? */
+  shiftKind: z.enum(["actual", "planned"]),
+  /** Bank/accounts with one amount column: does a negative or a positive number mean money out? */
+  ledgerSign: z.enum(["negative-out", "positive-out"]),
   fields: z.array(
     z.object({
       field: z.string(),
@@ -58,7 +62,8 @@ export async function suggestWithAi(csv: ParsedCsv, filename: string): Promise<S
       max_tokens: 8000,
       output_config: { format: zodOutputFormat(MappingSchema), effort: "low" },
       system:
-        "You map spreadsheet exports from small UK businesses (cafes, bars, salons, shops) onto a fixed data model. " +
+        "You map spreadsheet exports from UK restaurants, cafés, bars and takeaways (tills, rotas, payroll, delivery-app statements, " +
+        "card-processor payouts, booking systems, stock takes, recipe costings, cash-ups, bank and accounting exports, reviews) onto a fixed data model. " +
         "Pick the one entity the file describes, then map each field of that entity to at most one source column (or null). " +
         "Use only column names that appear exactly in the input. For a datetime field whose date and time are in separate columns, " +
         "set source to the time column and dateSource to the date column; otherwise dateSource is null. " +
@@ -104,6 +109,8 @@ function toSuggestion(out: z.infer<typeof MappingSchema>, csv: ParsedCsv): Sugge
   spec.fields = fields.map(({ field, source, dateSource }) => ({ field, source, dateSource }));
   spec.dateOrder = out.dateOrder;
   spec.amountsIncludeVat = out.amountsIncludeVat;
+  if (entity === "shift") spec.shiftKind = out.shiftKind;
+  if (entity === "ledger") spec.ledgerSign = out.ledgerSign;
   const missing = checkRequired(spec);
   return { entity, spec, fields, fit: missing.length ? 0.5 : 0.95, method: "ai", notes };
 }

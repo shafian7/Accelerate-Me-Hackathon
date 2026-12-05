@@ -153,6 +153,7 @@ export function progressSince(data: RecordsByEntity, ins: Insights, businessType
   const upTo = (d: string | null) => !d || d <= cutoff;
   const past = computeInsights(
     {
+      ...data,
       sale: data.sale.filter((s) => upTo(s.occurredAt.slice(0, 10))),
       shift: data.shift.filter((s) => upTo(s.start.slice(0, 10))),
       purchase: data.purchase.filter((p) => upTo(p.date)),

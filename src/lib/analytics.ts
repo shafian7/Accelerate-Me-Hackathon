@@ -15,10 +15,10 @@ const DRINK_RE = /drink|beverage|coffee|tea|beer|wine|spirit|cocktail|soft|juice
 
 /** Overhead categories checked against the owner's ceilings (see benchmarks.ts for sources). */
 const OVERHEAD_CHECKS: { match: RegExp; key: BenchmarkKey; action: string }[] = [
-  { match: /rent|business rates/i, key: "rentMaxPct", action: "Rent this high is hard to trade through. Raise it at the next rent review, or grow sales in quiet hours." },
-  { match: /energy|electric|gas|utilit/i, key: "energyMaxPct", action: "Compare business energy tariffs and check equipment left on outside trading hours." },
+  { match: /\brent\b|business rates/i, key: "rentMaxPct", action: "Rent this high is hard to trade through. Raise it at the next rent review, or grow sales in quiet hours." },
+  { match: /energy|electric|\bgas\b|utilit/i, key: "energyMaxPct", action: "Compare business energy tariffs and check equipment left on outside trading hours." },
   { match: /software|subscription|saas/i, key: "softwareMaxPct", action: "List every subscription; cancel duplicates and unused seats." },
-  { match: /waste|bins?/i, key: "wasteMaxPct", action: "Get quotes from other waste carriers and check collection frequency." },
+  { match: /waste|\bbins?\b/i, key: "wasteMaxPct", action: "Get quotes from other waste carriers and check collection frequency." },
 ];
 
 export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -135,6 +135,14 @@ export interface Insights {
 
 /* ---------------- helpers ---------------- */
 
+/** Commission + fees ÷ order value across delivery-app statements, when there are enough of them. */
+export function deliveryTakeRate(data: RecordsByEntity): number | null {
+  const rows = data.payout.filter((p) => p.kind === "delivery" && p.gross && p.gross > 0);
+  const gross = rows.reduce((a, p) => a + (p.gross ?? 0), 0);
+  if (rows.length < 3 || gross < 200) return null;
+  return rows.reduce((a, p) => a + p.fees, 0) / gross;
+}
+
 const dateOf = (dt: string) => dt.slice(0, 10);
 const hourOf = (dt: string) => Number(dt.slice(11, 13));
 function weekday(date: string): number {
@@ -172,23 +180,30 @@ function* shiftSlices(s: ShiftRecord): Generator<{ date: string; hour: number; m
 
 export function computeInsights(data: RecordsByEntity, businessType: BusinessType, overrides?: Partial<Benchmarks>): Insights {
   const profile: Profile = { ...resolveBenchmarks(businessType, overrides), label: BUSINESS_LABELS[businessType], type: businessType };
-  const DELIVERY_COMMISSION = profile.deliveryCommission;
   const { cost: costs, marketing, purchase: purchases } = data;
+  // Delivery-app statements give the real take-rate; otherwise use the benchmark.
+  const measuredTake = deliveryTakeRate(data);
+  const DELIVERY_COMMISSION = measuredTake ?? profile.deliveryCommission;
+  // A planned rota and worked timesheets for the same day would double-count wages: worked hours win.
+  const workedDays = new Set(data.shift.filter((x) => !x.planned).map((x) => `${dateOf(x.start)}|${x.location ?? ""}`));
+  const allShifts = data.shift.filter((x) => !x.planned || !workedDays.has(`${dateOf(x.start)}|${x.location ?? ""}`));
 
   // Analysis window: the most recent 13 weeks, and only where wages are known if a rota was imported
   // (two years of till data next to eight weeks of rota would make wages look tiny).
-  const allDates = [...data.sale.map((s) => dateOf(s.occurredAt)), ...data.shift.map((s) => dateOf(s.start))].sort();
+  const allDates = [...data.sale.map((s) => dateOf(s.occurredAt)), ...allShifts.map((s) => dateOf(s.start))].sort();
   const windowEnd = allDates[allDates.length - 1] ?? "";
   let windowStart = allDates[0] ?? "";
-  if (data.shift.length && data.sale.length) {
-    const firstShift = data.shift.reduce((m, x) => (dateOf(x.start) < m ? dateOf(x.start) : m), "9999");
+  if (allShifts.length && data.sale.length) {
+    const firstShift = allShifts.reduce((m, x) => (dateOf(x.start) < m ? dateOf(x.start) : m), "9999");
     if (firstShift > windowStart) windowStart = firstShift;
   }
   if (windowEnd && daysBetween(windowStart, windowEnd) > 90) windowStart = addDays(windowEnd, -90);
   const inWindow = (d: string) => d >= windowStart && d <= windowEnd;
   const sales = data.sale.filter((x) => inWindow(dateOf(x.occurredAt)));
-  const shifts = data.shift.filter((x) => inWindow(dateOf(x.start)));
-  const has = { sale: sales.length > 0, shift: shifts.length > 0, cost: costs.length > 0, marketing: marketing.length > 0, purchase: purchases.length > 0 };
+  const shifts = allShifts.filter((x) => inWindow(dateOf(x.start)));
+  const has = Object.fromEntries((Object.keys(data) as EntityId[]).map((e) => [e, data[e].length > 0])) as Record<EntityId, boolean>;
+  has.sale = sales.length > 0;
+  has.shift = shifts.length > 0;
 
   // Period = span of sales and shifts.
   const dates = [...sales.map((s) => dateOf(s.occurredAt)), ...shifts.map((s) => dateOf(s.start))].sort();
@@ -219,7 +234,8 @@ export function computeInsights(data: RecordsByEntity, businessType: BusinessTyp
   const netSales = sum(sales, (s) => s.net);
   const cogs = sum(sales, cogsOf);
   const labour = sum(shifts, (s) => s.cost);
-  const overheadMonthly = sum(costs, (c) => c.monthly);
+  // Costs written as a share of sales ("card fees 1.75%") follow sales.
+  const overheadMonthly = sum(costs, (c) => c.monthly) + sum(costs, (c) => c.pctOfSales ?? 0) * (days ? (netSales / days) * MONTH : 0);
   const overheads = (overheadMonthly / MONTH) * days;
   const marketingInPeriod = marketing.filter((m) => !m.endDate || !m.startDate || (m.endDate >= from && m.startDate <= to));
   const marketingSpend = sum(marketingInPeriod, (m) => m.spend);
@@ -270,14 +286,15 @@ export function computeInsights(data: RecordsByEntity, businessType: BusinessTyp
   const ohItems = costs
     .map((c) => {
       const base = siteMonthlySales(c.location);
-      const pct = base ? c.monthly / base : null;
+      const monthly = c.monthly + (c.pctOfSales ?? 0) * base;
+      const pct = base ? monthly / base : null;
       const check = OVERHEAD_CHECKS.find((b) => b.match.test(c.category));
       const max = check ? profile[check.key] : null;
       return {
         category: c.category,
         supplier: c.supplier,
-        frequency: c.frequency,
-        monthly: c.monthly,
+        frequency: c.pctOfSales ? `${(c.pctOfSales * 100).toFixed(2)}% of sales` : c.frequency,
+        monthly: r2(monthly),
         pctSales: pct,
         location: c.location,
         flag: max !== null && pct !== null && pct > max ? `Above your ${(max * 100).toFixed(max < 0.02 ? 1 : 0)}% ceiling${c.location ? ` for ${c.location}` : ""}` : null,

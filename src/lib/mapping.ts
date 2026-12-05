@@ -1,13 +1,5 @@
 import { createHash } from "crypto";
-import {
-  ENTITIES,
-  type CostRecord,
-  type EntityId,
-  type MarketingRecord,
-  type PurchaseRecord,
-  type SaleRecord,
-  type ShiftRecord,
-} from "./canonical";
+import { ENTITIES, type AnyRecord, type BookingStatus, type EntityId, type PayoutKind } from "./canonical";
 import {
   addMinutes,
   isBlank,
@@ -48,6 +40,10 @@ export interface MappingSpec {
   /** Drop rows identical to an earlier row. Off by default: two identical
    *  items on one receipt are legitimate in many till exports. */
   dropDuplicates?: boolean;
+  /** Shifts: a planned rota or hours actually worked (timesheets). */
+  shiftKind?: "actual" | "planned";
+  /** Bank/accounts: which sign means money out in a single amount column. */
+  ledgerSign?: "negative-out" | "positive-out";
 }
 
 export function defaultSpec(entity: EntityId): MappingSpec {
@@ -55,7 +51,8 @@ export function defaultSpec(entity: EntityId): MappingSpec {
     entity,
     fields: ENTITIES[entity].fields.map((f) => ({ field: f.key, source: null })),
     dateOrder: "dmy",
-    amountsIncludeVat: entity === "sale",
+    // Till amounts and menu prices are normally VAT-inclusive; costs and statements are not.
+    amountsIncludeVat: entity === "sale" || entity === "recipe",
     vatRate: 0.2,
     durationUnit: "hours",
     labourOncost: 0.13,
@@ -84,7 +81,7 @@ export function checkRequired(spec: MappingSpec): string[] {
     .map((group) => `Map ${group.map((k) => `“${def.fields.find((f) => f.key === k)?.label}”`).join(" or ")}`);
 }
 
-function anonymise(name: string): string {
+export function anonymise(name: string): string {
   return "staff-" + createHash("sha256").update(name.trim().toLowerCase()).digest("hex").slice(0, 6);
 }
 
@@ -92,7 +89,7 @@ export function execute(
   spec: MappingSpec,
   rows: Record<string, string>[],
   limit?: number,
-): ExecuteResult<SaleRecord | ShiftRecord | CostRecord | MarketingRecord | PurchaseRecord> {
+): ExecuteResult<AnyRecord> {
   const fm = new Map(spec.fields.map((f) => [f.field, f]));
   const get = (row: Record<string, string>, key: string): string | undefined => {
     const m = fm.get(key);
@@ -113,7 +110,10 @@ export function execute(
   const money = (row: Record<string, string>, key: string) => parseMoney(get(row, key));
   const exVat = (v: number | null) => (v === null ? null : spec.amountsIncludeVat ? v / (1 + spec.vatRate) : v);
 
-  const records: (SaleRecord | ShiftRecord | CostRecord | MarketingRecord | PurchaseRecord)[] = [];
+  const records: AnyRecord[] = [];
+  const date = (row: Record<string, string>, key: string) => parseDate(get(row, key), spec.dateOrder);
+  const num = (row: Record<string, string>, key: string) => parseNumber(get(row, key));
+  const abs = (v: number | null) => (v === null ? null : Math.abs(v));
   const errors: RowError[] = [];
   const seen = new Set<string>();
   let skippedDuplicates = 0;
@@ -148,9 +148,12 @@ export function execute(
       // then remove VAT (the VAT column if there is one, else the VAT rate).
       const base = netRaw ?? (gross !== null ? gross - discount : null);
       if (base === null) { fail("No amount"); continue; }
-      const net = !spec.amountsIncludeVat ? base : vat !== null ? base - vat : exVat(base)!;
+      // When a till export has gross, VAT and net columns and net = gross − VAT, the net column is already ex VAT.
+      const netIsExVat = netRaw !== null && gross !== null && vat !== null && Math.abs(gross - discount - vat - netRaw) <= Math.max(0.02, Math.abs(gross) * 0.01);
+      const net = !spec.amountsIncludeVat || netIsExVat ? base : vat !== null ? base - vat : exVat(base)!;
       const refund = Math.abs(money(row, "refund") ?? 0);
       const qty = parseNumber(get(row, "quantity"));
+      const server = text(row, "server");
       records.push({
         occurredAt,
         gross,
@@ -167,6 +170,14 @@ export function execute(
         channel: text(row, "channel"),
         promoCode: text(row, "promoCode")?.toUpperCase() ?? null,
         receiptId: text(row, "receiptId"),
+        covers: num(row, "covers"),
+        tip: abs(money(row, "tip")),
+        serviceCharge: abs(money(row, "serviceCharge")),
+        paymentMethod: text(row, "paymentMethod"),
+        table: text(row, "table"),
+        server: server ? anonymise(server) : null,
+        void: abs(money(row, "void")),
+        comp: abs(money(row, "comp")),
       });
     } else if (spec.entity === "shift") {
       const start = dt(row, "start");
@@ -180,6 +191,10 @@ export function execute(
       } else if (hours !== null) {
         end = addMinutes(start, Math.round(hours * 60));
       } else { fail("Need an end time or hours"); continue; }
+      // Plain numbers in a break column are minutes ("30"); "0:30" reads the same.
+      const breakHours = parseDuration(get(row, "breakMinutes"), "minutes");
+      const breakMins = breakHours === null ? null : Math.round(breakHours * 60);
+      if (end && breakMins && !fm.get("hours")?.source) hours = Math.max(0, hours - breakMins / 60);
       if (hours <= 0 || hours > 24) { fail(`Shift length of ${hours.toFixed(1)}h looks wrong`); continue; }
       const rate = money(row, "rate");
       let cost = money(row, "cost");
@@ -195,11 +210,17 @@ export function execute(
         role: text(row, "role"),
         person: person ? anonymise(person) : null,
         location: text(row, "location"),
+        breakMinutes: breakMins,
+        contract: text(row, "contract"),
+        ...(spec.shiftKind === "planned" ? { planned: true } : {}),
       });
     } else if (spec.entity === "cost") {
       const category = text(row, "category");
-      const amount = money(row, "amount");
       if (!category) { fail("No category"); continue; }
+      // "1.75%" = a cost that scales with sales (card fees, turnover rent, franchise royalty).
+      const rawAmount = String(get(row, "amount") ?? "").trim();
+      const pct = rawAmount.match(/^(\d+(?:\.\d+)?)\s*%$/);
+      const amount = pct ? 0 : money(row, "amount");
       if (amount === null) { fail("Couldn't read the amount"); continue; }
       const frequency = normaliseFrequency(get(row, "frequency")) ?? "monthly";
       const monthly = { weekly: (amount * 52) / 12, monthly: amount, quarterly: amount / 3, annual: amount / 12, "one-off": amount / 12 }[frequency];
@@ -211,6 +232,7 @@ export function execute(
         date: parseDate(get(row, "date"), spec.dateOrder),
         supplier: text(row, "supplier"),
         location: text(row, "location"),
+        ...(pct ? { pctOfSales: Number(pct[1]) / 100 } : {}),
       });
     } else if (spec.entity === "purchase") {
       const date = parseDate(get(row, "date"), spec.dateOrder);
@@ -229,6 +251,121 @@ export function execute(
         kind: /wast|spoil|bin|expired|thrown|damaged/i.test(kindRaw) ? "waste" : "purchase",
         location: text(row, "location"),
       });
+    } else if (spec.entity === "recipe") {
+      const item = text(row, "item");
+      if (!item) { fail("No dish name"); continue; }
+      const ingredient = text(row, "ingredient");
+      const cost = money(row, ingredient ? "ingredientCost" : "cost") ?? money(row, "cost") ?? money(row, "ingredientCost");
+      if (cost === null) { fail("Couldn't read the cost"); continue; }
+      const price = money(row, "price");
+      records.push({
+        item,
+        category: text(row, "category"),
+        price: price === null ? null : round(spec.amountsIncludeVat ? price / (1 + spec.vatRate) : price),
+        cost: round(Math.abs(cost)),
+        ingredient,
+        quantity: num(row, "quantity"),
+        unit: text(row, "unit"),
+      });
+    } else if (spec.entity === "stockcount") {
+      const d = date(row, "date");
+      if (!d) { fail("Couldn't read the count date"); continue; }
+      const qty = num(row, "quantity");
+      const unitCost = money(row, "unitCost");
+      const value = money(row, "value") ?? (qty !== null && unitCost !== null ? qty * unitCost : null);
+      if (value === null) { fail("Need a stock value, or quantity × unit cost"); continue; }
+      records.push({ date: d, item: text(row, "item"), category: text(row, "category"), quantity: qty, unitCost, value: round(value), location: text(row, "location") });
+    } else if (spec.entity === "booking") {
+      const at = dt(row, "at");
+      if (!at) { fail("Couldn't read the booking date/time"); continue; }
+      const covers = num(row, "covers");
+      if (covers === null || covers <= 0 || covers > 500) { fail("Couldn't read the number of guests"); continue; }
+      records.push({
+        at,
+        covers,
+        status: bookingStatus(text(row, "status")),
+        source: text(row, "source"),
+        deposit: abs(money(row, "deposit")),
+        fee: abs(money(row, "fee")),
+        location: text(row, "location"),
+      });
+    } else if (spec.entity === "payout") {
+      const d = date(row, "date");
+      if (!d) { fail("Couldn't read the date"); continue; }
+      const gross = abs(money(row, "gross"));
+      const net = money(row, "net");
+      const commission = abs(money(row, "commission"));
+      const feeCol = abs(money(row, "fees"));
+      const adjustments = abs(money(row, "adjustments")) ?? 0;
+      let fees = (commission ?? 0) + (feeCol ?? 0);
+      if (commission === null && feeCol === null) {
+        if (gross === null || net === null) { fail("Need the fees, or both gross and net"); continue; }
+        fees = Math.max(0, gross - net - adjustments);
+      }
+      if (gross === null && net === null) { fail("No amount"); continue; }
+      const provider = text(row, "provider");
+      records.push({
+        date: d,
+        provider,
+        kind: payoutKind(provider, commission !== null),
+        gross,
+        fees: round(fees),
+        adjustments: round(adjustments),
+        net,
+        orders: num(row, "orders"),
+        location: text(row, "location"),
+      });
+    } else if (spec.entity === "payroll") {
+      const periodEnd = date(row, "periodEnd");
+      if (!periodEnd) { fail("Couldn't read the pay date"); continue; }
+      const gross = money(row, "gross");
+      if (gross === null) { fail("Couldn't read gross pay"); continue; }
+      const person = text(row, "person");
+      records.push({
+        periodStart: date(row, "periodStart"),
+        periodEnd,
+        person: person ? anonymise(person) : null,
+        role: text(row, "role"),
+        gross,
+        employerNi: abs(money(row, "employerNi")),
+        pension: abs(money(row, "pension")),
+        holidayPay: abs(money(row, "holidayPay")),
+        hours: parseDuration(get(row, "hours"), spec.durationUnit),
+        location: text(row, "location"),
+      });
+    } else if (spec.entity === "cashup") {
+      const d = date(row, "date");
+      if (!d) { fail("Couldn't read the date"); continue; }
+      const expected = money(row, "expected");
+      const counted = money(row, "counted");
+      const variance = money(row, "variance") ?? (expected !== null && counted !== null ? counted - expected : null);
+      if (variance === null) { fail("Need over/short, or both cash expected and counted"); continue; }
+      records.push({ date: d, expected, counted, variance: round(variance), card: money(row, "card"), pettyCash: abs(money(row, "pettyCash")), location: text(row, "location") });
+    } else if (spec.entity === "ledger") {
+      const d = date(row, "date");
+      if (!d) { fail("Couldn't read the date"); continue; }
+      const out = abs(money(row, "paidOut"));
+      const inn = abs(money(row, "paidIn"));
+      let amount: number | null;
+      if (out !== null || inn !== null) amount = (out ?? 0) - (inn ?? 0);
+      else {
+        const raw = money(row, "amount");
+        amount = raw === null ? null : spec.ledgerSign === "positive-out" ? raw : -raw;
+      }
+      if (amount === null) { fail("Couldn't read the amount"); continue; }
+      if (amount === 0) continue;
+      const description = text(row, "description") ?? text(row, "contact") ?? text(row, "account");
+      if (!description) { fail("No description"); continue; }
+      records.push({ date: d, description, contact: text(row, "contact"), account: text(row, "account"), amount: round(amount), location: text(row, "location") });
+    } else if (spec.entity === "review") {
+      const d = date(row, "date");
+      if (!d) { fail("Couldn't read the date"); continue; }
+      let rating = num(row, "rating") ?? starsIn(get(row, "rating"));
+      if (rating === null || rating < 0) { fail("Couldn't read the rating"); continue; }
+      if (rating > 10) rating = rating / 20; // percentage
+      else if (rating > 5) rating = rating / 2; // out of 10
+      const body = text(row, "text");
+      records.push({ date: d, rating: round(rating), platform: text(row, "platform"), text: body ? body.slice(0, 400) : null });
     } else {
       const spend = money(row, "spend");
       const channel = text(row, "channel");
@@ -250,3 +387,34 @@ export function execute(
 }
 
 const round = (n: number) => Math.round(n * 100) / 100;
+
+const DELIVERY = /deliveroo|uber\s*eats|just\s*eat|foodhub|menulog|delivery|doordash|beelivery|gopuff/i;
+const CARD = /stripe|sumup|dojo|square|zettle|izettle|worldpay|barclaycard|elavon|adyen|paypal|teya|takepayments|lloyds cardnet|cardnet|global payments|evo|paymentsense|clover|card|amex|visa|mastercard/i;
+const BOOKING = /opentable|resdiary|sevenrooms|resy|designmynight|quandoo|tablein|collins|tock/i;
+
+export function payoutKind(provider: string | null, hasCommission: boolean): PayoutKind {
+  const p = provider ?? "";
+  if (DELIVERY.test(p)) return "delivery";
+  if (BOOKING.test(p)) return "booking";
+  if (CARD.test(p)) return "card";
+  return hasCommission ? "delivery" : provider ? "other" : "card";
+}
+
+export function bookingStatus(raw: string | null): BookingStatus {
+  const s = (raw ?? "").toLowerCase();
+  if (/no.?show|noshow|did ?n.?t (show|arrive)|not arrived|dna/.test(s)) return "no-show";
+  if (/cancel|declined|rejected/.test(s)) return "cancelled";
+  if (/walk/.test(s)) return "walk-in";
+  if (/seat|complete|finish|arrived|paid|left|visited|done|checked|closed|attended/.test(s)) return "seated";
+  return "booked";
+}
+
+/** "★★★★☆" or "4 stars" → 4. */
+function starsIn(raw: unknown): number | null {
+  const s = String(raw ?? "");
+  const stars = (s.match(/★/g) ?? []).length;
+  if (stars) return stars;
+  const m = s.match(/(\d+(?:\.\d+)?)\s*(?:\/\s*(\d+)|stars?)/i);
+  if (!m) return null;
+  return m[2] ? (Number(m[1]) / Number(m[2])) * 5 : Number(m[1]);
+}

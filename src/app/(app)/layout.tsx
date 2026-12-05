@@ -27,7 +27,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <Logo dark href="/workspace" />
           <div className="text-xs">{user}</div>
         </div>
-        <nav className="grid grid-cols-5 gap-1 px-2 pb-2 text-[11px]" aria-label="Main">
+        <nav className="grid grid-cols-8 gap-0.5 px-1 pb-2 text-[10px]" aria-label="Main">
           <Suspense fallback={<MobileLinks />}><ActiveMobileLinks /></Suspense>
         </nav>
       </header>

@@ -1,5 +1,5 @@
 import { createHash } from "crypto";
-import type { AnyRecord, CostRecord, EntityId, MarketingRecord, PurchaseRecord, RecordsByEntity, SaleRecord, ShiftRecord } from "./canonical";
+import { emptyRecords, type AnyRecord, type BookingRecord, type EntityId, type MarketingRecord, type PayrollRecord, type RecordsByEntity, type SaleRecord, type ShiftRecord } from "./canonical";
 import type { Dataset } from "./store";
 import { normHeader } from "./templates";
 
@@ -10,12 +10,16 @@ import { normHeader } from "./templates";
  * current list (newest sheet wins); campaigns are merged by name + start date.
  */
 
-const DATED: EntityId[] = ["sale", "shift", "purchase"];
+const DATED: EntityId[] = ["sale", "shift", "purchase", "stockcount", "booking", "payout", "payroll", "cashup", "ledger", "review"];
+/** Lists that describe "how things are now": the newest sheet replaces the older ones. */
+const CURRENT: EntityId[] = ["cost", "recipe"];
 
 export function dayOf(entity: EntityId, r: AnyRecord): string | null {
   if (entity === "sale") return (r as SaleRecord).occurredAt.slice(0, 10);
   if (entity === "shift") return (r as ShiftRecord).start.slice(0, 10);
-  if (entity === "purchase") return (r as PurchaseRecord).date;
+  if (entity === "booking") return (r as BookingRecord).at.slice(0, 10);
+  if (entity === "payroll") return (r as PayrollRecord).periodEnd;
+  if (DATED.includes(entity)) return (r as { date: string }).date ?? null;
   return null;
 }
 
@@ -68,7 +72,7 @@ function gapsIn(days: Set<string>): { from: string; to: string }[] {
 
 /** Merge every dataset's records into one history, newest upload winning per series/day/site. */
 export function mergeHistory(datasets: Dataset[], recordsOf: (id: string) => AnyRecord[]): { data: RecordsByEntity; series: SeriesInfo[] } {
-  const data: RecordsByEntity = { sale: [], shift: [], cost: [], marketing: [], purchase: [] };
+  const data: RecordsByEntity = emptyRecords();
   const groups = new Map<string, Dataset[]>();
   for (const d of datasets) groups.set(seriesOf(d), [...(groups.get(seriesOf(d)) ?? []), d]);
   const series: SeriesInfo[] = [];
@@ -102,12 +106,12 @@ export function mergeHistory(datasets: Dataset[], recordsOf: (id: string) => Any
         rows += kept;
         uploads.push(uploadInfo(d, recs.length, kept));
       }
-    } else if (entity === "cost") {
-      // A bills sheet is a current list: the newest one replaces earlier ones in this series.
+    } else if (CURRENT.includes(entity)) {
+      // A bills sheet or recipe book is a current list: the newest one replaces earlier ones in this series.
       newestFirst.forEach((d, i) => {
-        const recs = recordsOf(d.id).map(withSite) as CostRecord[];
+        const recs = entity === "cost" ? recordsOf(d.id).map(withSite) : recordsOf(d.id);
         if (i === 0) {
-          data.cost.push(...recs);
+          (data[entity] as AnyRecord[]).push(...recs);
           rows += recs.length;
         }
         uploads.push(uploadInfo(d, recs.length, i === 0 ? recs.length : 0));

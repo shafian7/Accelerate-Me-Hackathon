@@ -1,5 +1,5 @@
 import type { SaleRecord } from "../canonical";
-import { addDays, calendarFeatures, dayDiff, eventsOn, weekday } from "../calendar";
+import { addDays, calendarFeatures, dayDiff, eventsOn, occasionKey, weekday } from "../calendar";
 import type { DayWeather } from "../weather";
 import { fitGbm, predictGbm } from "./gbm";
 
@@ -88,7 +88,8 @@ interface Day {
 
 const FEATURE_LABELS = [
   "Day of week", "Season", "Season", "Season", "Bank holidays", "Eid al-Fitr", "Eid al-Adha", "Ramadan", "Ramadan",
-  "Diwali", "Christmas", "Christmas", "University term", "Payday", "Temperature", "Rain", "Day of week", "Growth trend",
+  "Diwali", "Christmas", "Christmas", "University term", "Payday", "School holidays", "Occasions (Mother's Day, Valentine's…)", "Lunar New Year",
+  "Dry January", "Daylight", "Temperature", "Rain", "Day of week", "Growth trend",
 ];
 
 export function forecastDemand(sales: SaleRecord[], weather: Record<string, DayWeather>, ownerEvents: OwnerEvent[], weatherNote: string | null, start?: string): ForecastResult {
@@ -154,7 +155,7 @@ export function forecastDemand(sales: SaleRecord[], weather: Record<string, DayW
   const featuresOf = (d: string, lv: number, sd: number) => {
     const c = calendarFeatures(d);
     const w = weather[d] ?? climate(d);
-    return [c.dow, c.month, c.doySin, c.doyCos, c.bankHoliday, c.eidFitr, c.eidAdha, c.ramadan, c.ramadanDay, c.diwali, c.christmas, c.festivePeriod, c.term, c.payday, w.tempMax, w.rainMm, Math.log(sd / lv), dayDiff(first, d) / 365];
+    return [c.dow, c.month, c.doySin, c.doyCos, c.bankHoliday, c.eidFitr, c.eidAdha, c.ramadan, c.ramadanDay, c.diwali, c.christmas, c.festivePeriod, c.term, c.payday, c.schoolHoliday, c.occasion, c.lunarNewYear, c.dryJanuary, c.daylight, w.tempMax, w.rainMm, Math.log(sd / lv), dayDiff(first, d) / 365];
   };
 
   const rowsUpTo = (origin: string) => {
@@ -387,7 +388,7 @@ function eventKey(d: string): string | null {
   const md = d.slice(5);
   if (md === "12-24" || md === "12-26" || md === "12-31" || md === "01-01") return `xmas-${md}`;
   if (c.bankHoliday) return "bank-holiday";
-  return null;
+  return occasionKey(d);
 }
 
 /** Measured in the venue's own data: how much busier was X than a normal day of the same weekday? */
@@ -415,6 +416,12 @@ function historicalEffects(
     if (c.bankHoliday) push("Bank holidays", r);
     if (c.payday) push("Payday Fri/Sat", r);
     if (c.festivePeriod) push("December before Christmas", r);
+    if (c.schoolHoliday && !c.christmas) push("School holidays", r);
+    if (c.dryJanuary) push("January (Dry January)", r);
+    const occ = occasionKey(d);
+    if (occ === "mothers-day") push("Mother's Day", r);
+    if (occ === "valentines") push("Valentine's Day", r);
+    if (occ === "fathers-day") push("Father's Day", r);
     const w = weather[d];
     if (w && w.rainMm >= 5) push("Rainy days (5mm+)", r);
     if (w && w.tempMax >= 22) push("Warm days (22°C+)", r);

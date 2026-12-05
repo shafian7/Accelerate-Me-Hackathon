@@ -1,7 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ENTITIES, ENTITY_IDS, type EntityId } from "@/lib/canonical";
 import type { MappingSpec } from "@/lib/mapping";
 import type { Upload } from "@/lib/store";
@@ -19,56 +18,29 @@ function missingRequired(spec: MappingSpec): string[] {
   return def.required.filter((g) => !g.some((k) => mapped.has(k))).map((g) => g.map((k) => def.fields.find((f) => f.key === k)?.label).join(" or "));
 }
 
-export default function UploadFlow() {
-  const [file, setFile] = useState<File | null>(null);
-  const [useAi, setUseAi] = useState(true);
+export interface Imported {
+  entity: EntityId;
+  recordCount: number;
+  errorCount: number;
+}
+
+/** Checking one file's column matching, previewing the totals and importing it. */
+export function ReviewUpload({ upload, reviewReason, onDone, onCancel }: { upload: Upload; reviewReason: string | null; onDone: (r: Imported) => void; onCancel: () => void }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [upload, setUpload] = useState<Upload | null>(null);
-  const [entity, setEntity] = useState<EntityId>("sale");
-  const [specs, setSpecs] = useState<Record<EntityId, MappingSpec> | null>(null);
+  const [entity, setEntity] = useState<EntityId>(upload.best);
+  const [specs, setSpecs] = useState<Record<EntityId, MappingSpec> | null>(() => Object.fromEntries(ENTITY_IDS.map((e) => [e, upload.suggestions[e].spec])) as Record<EntityId, MappingSpec>);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [showAll, setShowAll] = useState(false);
-  const [reviewReason, setReviewReason] = useState<string | null>(null);
   const [otherSite, setOtherSite] = useState(false);
   const [siteName, setSiteName] = useState("");
-  const router = useRouter();
 
-  async function send() {
-    if (!file) return;
-    setBusy(useAi ? "Reading your columns (AI suggestion can take ~15s)…" : "Reading your columns…");
-    setError(null);
-    const fd = new FormData();
-    fd.append("file", file);
-    fd.append("useAi", String(useAi));
-    try {
-      const res = await fetch("/api/uploads", { method: "POST", body: fd });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error);
-      const u = json.upload as Upload;
-      if (json.dataset) {
-        // Same columns as a file the owner confirmed before: imported already, straight to the analysis.
-        const q = new URLSearchParams({ imported: json.dataset.entity, n: String(json.dataset.recordCount), skipped: String(json.dataset.errorCount), ds: json.dataset.id, auto: "1" });
-        if (json.dataset.updatedDays?.length) q.set("updated", String(json.dataset.updatedDays.length));
-        router.push(`/insights?${q}`);
-        router.refresh();
-        return;
-      }
-      setUpload(u);
-      setEntity(u.best);
-      setSpecs(Object.fromEntries(ENTITY_IDS.map((e) => [e, u.suggestions[e].spec])) as Record<EntityId, MappingSpec>);
-      setPreview(null);
-      setShowAll(false);
-      setReviewReason(json.reviewReason ?? null);
-      // Check the totals straight away when nothing required is missing.
-      const first = u.suggestions[u.best].spec;
-      if (!missingRequired(first).length) await runPreview(first, u.id);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Upload failed");
-    } finally {
-      setBusy(null);
-    }
-  }
+  // Check the totals straight away when nothing required is missing.
+  useEffect(() => {
+    const first = upload.suggestions[upload.best].spec;
+    if (!missingRequired(first).length) void runPreview(first, upload.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [upload.id]);
 
   const spec = specs?.[entity];
   const suggestion = upload?.suggestions[entity];
@@ -111,12 +83,7 @@ export default function UploadFlow() {
       const res = await fetch(`/api/uploads/${upload.id}/commit`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ spec, site: otherSite ? siteName.trim() : null }) });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);
-      // Back to the workspace, which shows the updated figures and what was imported.
-      const q = new URLSearchParams({ imported: entity, n: String(json.dataset.recordCount), skipped: String(json.dataset.errorCount) });
-      q.set("saved", "1");
-      if (json.dataset.updatedDays?.length) q.set("updated", String(json.dataset.updatedDays.length));
-      router.push(`/workspace?${q}`);
-      router.refresh();
+      onDone({ entity, recordCount: json.dataset.recordCount, errorCount: json.dataset.errorCount });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Import failed");
     } finally {
@@ -124,15 +91,6 @@ export default function UploadFlow() {
     }
   }
 
-  function reset() {
-    setUpload(null);
-    setSpecs(null);
-    setPreview(null);
-    setFile(null);
-    setReviewReason(null);
-    setOtherSite(false);
-    setSiteName("");
-  }
 
   // Fields worth asking about: required and unmatched, or matched with low confidence.
   const fieldDefs = ENTITIES[entity].fields;
@@ -147,25 +105,7 @@ export default function UploadFlow() {
   });
   const matched = !spec ? [] : fieldDefs.filter((def) => spec.fields.find((x) => x.field === def.key)?.source && !attention.includes(def));
 
-  if (!upload || !spec || !suggestion) {
-    return (
-      <div className="card space-y-4">
-        <label className="flex flex-col gap-2">
-          <span className="label">CSV export</span>
-          <input type="file" accept=".csv,text/csv" className="input" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-        </label>
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" className="mt-1" checked={useAi} onChange={(e) => setUseAi(e.target.checked)} />
-          <span>
-            Use AI to suggest the mapping for unfamiliar layouts
-            <span className="block text-xs text-stone-500">Only the column names and up to 5 example values per column are sent to Claude — never the whole file. Known formats and your saved mappings never use AI.</span>
-          </span>
-        </label>
-        <button className="btn" disabled={!file || !!busy} onClick={send}>{busy ?? "Read file"}</button>
-        {error && <p className="text-sm text-red-700">{error}</p>}
-      </div>
-    );
-  }
+  if (!spec || !suggestion) return null;
 
   return (
     <div className="space-y-6">
@@ -175,7 +115,7 @@ export default function UploadFlow() {
             <h2 className="text-lg font-semibold">{upload.filename}</h2>
             <p className="text-sm text-stone-600">{upload.rowCount.toLocaleString("en-GB")} rows · {upload.headers.length} columns</p>
           </div>
-          <button className="btn-ghost" onClick={reset}>Choose a different file</button>
+          <button className="btn-ghost" onClick={onCancel}>Skip this file</button>
         </div>
         <div>
           <div className="label mb-2">This file contains</div>

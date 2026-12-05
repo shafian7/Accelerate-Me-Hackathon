@@ -12,10 +12,16 @@ const ICONS: Record<string, ReactNode> = {
   forecast: <path d="M3 17l5-5 4 4 8-8m0 0h-5m5 0v5" />,
   card: <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 3h18M7 15h3" />,
   play: <path d="M8 5.5v13l10-6.5z" />,
+  check: <path d="M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11" />,
+  pnl: <path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1zm2 5h6m-6 4h6m-6 4h3" />,
+  menu: <path d="M5 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 3v18m10-18c-1.7 0-3 2-3 5s1.3 5 3 5v8" />,
 };
 
 const NAV = [
   { href: "/workspace", label: "Workspace", short: "Home", icon: "home" },
+  { href: "/actions", label: "Action plan", short: "Actions", icon: "check" },
+  { href: "/pnl", label: "Profit & loss", short: "P&L", icon: "pnl" },
+  { href: "/menu", label: "Menu", short: "Menu", icon: "menu" },
   { href: "/insights", label: "Insights", short: "Insights", icon: "chart" },
   { href: "/forecast", label: "Forecast & staffing", short: "Forecast", icon: "forecast" },
   { href: "/upload", label: "Import data", short: "Import", icon: "upload" },

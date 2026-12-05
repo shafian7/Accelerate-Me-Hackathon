@@ -8,7 +8,7 @@ const DEMOS = new Set(["cafe", "curry", "restaurant"]);
 // The marketing site, demos and pricing are open to everyone; checkout needs an account so the plan is linked to it.
 const PUBLIC = [/^\/$/, /^\/login$/, /^\/auth\//, /^\/samples\//, /^\/demo(\/.*)?$/, /^\/try\//, /^\/pricing$/];
 // What a signed-out visitor exploring a demo may open: the app's pages (read-only) and its read APIs.
-const DEMO_OK = [/^\/(workspace|insights|forecast|upload|billing)(\/.*)?$/, /^\/api\/(summary|forecast)$/];
+const DEMO_OK = [/^\/(workspace|actions|pnl|menu|insights|forecast|upload|billing)(\/.*)?$/, /^\/api\/(summary|forecast)$/];
 // Signing in or paying always happens on the real account, so leaving the demo first.
 const ENDS_DEMO = [/^\/login$/, /^\/auth\//, /^\/checkout(\/.*)?$/];
 

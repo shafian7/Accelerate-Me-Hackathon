@@ -1,7 +1,8 @@
 import { z } from "zod";
+import { ENTITY_IDS, type EntityId } from "./canonical";
 
 export const specSchema = z.object({
-  entity: z.enum(["sale", "shift", "cost", "marketing", "purchase"]),
+  entity: z.enum(ENTITY_IDS as [EntityId, ...EntityId[]]),
   fields: z.array(
     z.object({
       field: z.string().max(40),
@@ -16,4 +17,6 @@ export const specSchema = z.object({
   durationUnit: z.enum(["hours", "minutes"]),
   labourOncost: z.number().min(0).max(1),
   dropDuplicates: z.boolean().optional(),
+  shiftKind: z.enum(["actual", "planned"]).optional(),
+  ledgerSign: z.enum(["negative-out", "positive-out"]).optional(),
 });

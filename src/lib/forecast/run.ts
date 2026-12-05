@@ -1,4 +1,5 @@
-import { addDays } from "../calendar";
+import { addDays, withCalendar, type CalendarContext } from "../calendar";
+import { calendarFor, locationOf } from "../context";
 import { resolveBenchmarks } from "../benchmarks";
 import type { SaleRecord } from "../canonical";
 import { todayUk } from "../status";
@@ -31,14 +32,17 @@ export async function runForecast(start?: string, opts: { check?: boolean } = {}
   const defaultStart = last && today > addDays(last, 1) ? today : last ? addDays(last, 1) : today;
   const begin = start ?? defaultStart;
   let weather: Awaited<ReturnType<typeof getWeather>> = { data: {}, note: null };
-  if (first) weather = await getWeather(first, addDays(begin > last ? begin : last, 15));
+  const venue = ws.settings.venue;
+  if (first) weather = await getWeather(first, addDays(begin > last ? begin : last, 15), locationOf(venue));
   const events = ws.settings.ownerEvents ?? [];
-  const forecast = forecastDemand(data.sale, weather.data, events, weather.note, begin);
+  // The venue's own bank holidays, school holidays and daylight (synchronous inside withCalendar).
+  const cal = await calendarFor(venue);
+  const forecast = withCalendar(cal, () => forecastDemand(data.sale, weather.data, events, weather.note, begin));
   const staffing = forecast.ok ? planStaffing(forecast.days, data.shift, bench.targetSplh, bench.minStaff) : null;
 
   let check: ForecastCheck | null = null;
   if (forecast.ok && !start) {
-    if (opts.check !== false) check = latestWeekCheck(data.sale, weather.data, events, weather.note, ws.forecastLog ?? []);
+    if (opts.check !== false) check = latestWeekCheck(data.sale, weather.data, events, weather.note, ws.forecastLog ?? [], cal);
     await logForecast(last, today, forecast.days);
   }
   return { ws, bench, forecast, staffing, check, defaultStart };
@@ -56,7 +60,7 @@ async function logForecast(dataThrough: string, today: string, days: { date: str
 }
 
 /** How the forecast did on the latest full week (Mon–Sun) of actual sales. */
-function latestWeekCheck(sales: SaleRecord[], weather: Parameters<typeof forecastDemand>[1], events: OwnerEvent[], note: string | null, log: ForecastSnapshot[]): ForecastCheck | null {
+function latestWeekCheck(sales: SaleRecord[], weather: Parameters<typeof forecastDemand>[1], events: OwnerEvent[], note: string | null, log: ForecastSnapshot[], cal?: Partial<CalendarContext>): ForecastCheck | null {
   const daily = new Map<string, number>();
   for (const s of sales) daily.set(s.occurredAt.slice(0, 10), (daily.get(s.occurredAt.slice(0, 10)) ?? 0) + s.net);
   const days = [...daily.keys()].sort();
@@ -77,7 +81,7 @@ function latestWeekCheck(sales: SaleRecord[], weather: Parameters<typeof forecas
   else {
     // Otherwise: retrain on sales before that week only, and predict it blind.
     const before = sales.filter((s) => s.occurredAt.slice(0, 10) < weekStart);
-    const f = forecastDemand(before, weather, events, note, weekStart);
+    const f = withCalendar(cal, () => forecastDemand(before, weather, events, note, weekStart));
     if (!f.ok) return null;
     preds = f.days;
     source = "retrained";
