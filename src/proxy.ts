@@ -46,8 +46,8 @@ export async function proxy(request: NextRequest) {
     url.search = `?next=${encodeURIComponent(pathname + search)}`;
     return finish(NextResponse.redirect(url));
   }
-  // Signed-in owners go straight to their workspace.
-  if (signedIn && (pathname === "/login" || (pathname === "/" && !inDemo))) return finish(NextResponse.redirect(new URL("/workspace", request.url)));
+  // The website stays the front door for everyone; only the sign-in page sends signed-in owners on.
+  if (signedIn && pathname === "/login") return finish(NextResponse.redirect(new URL("/workspace", request.url)));
   return finish(response);
 }
 

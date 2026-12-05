@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Logo } from "@/components/Logo";
+import { LoginLink, SiteAccountLink } from "@/components/SiteAccountLink";
 
 const LINKS = [
   { href: "/#product", label: "Product" },
@@ -19,7 +21,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
             {LINKS.map((l) => <Link key={l.href} href={l.href} className="transition-colors hover:text-ink">{l.label}</Link>)}
           </nav>
           <div className="ml-auto flex items-center gap-4 md:ml-0">
-            <Link href="/login" className="text-[15px] font-medium text-ink underline decoration-brand decoration-2 underline-offset-[6px] hover:decoration-ink">Log in</Link>
+            <Suspense fallback={<LoginLink />}><SiteAccountLink /></Suspense>
             <Link href="/demo" className="btn-accent px-5 py-2.5 text-[15px]">Demo <span aria-hidden>→</span></Link>
           </div>
         </div>
