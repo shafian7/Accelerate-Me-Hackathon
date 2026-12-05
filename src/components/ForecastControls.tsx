@@ -110,7 +110,7 @@ export function OwnerEvents({ events, today, aiAvailable }: { events: OwnerEvent
     <div className="space-y-4">
       {aiAvailable && (
         <div>
-          <label className="label" htmlFor="ev-text">Tell ProfitLens what&apos;s coming up</label>
+          <label className="label" htmlFor="ev-text">Tell TrueMargin what&apos;s coming up</label>
           <textarea id="ev-text" className="input mt-1 h-20" placeholder="e.g. Eid is on Saturday, expect it to be very busy from 6pm. We're closed on the 24th for a staff party. Roadworks outside all next week." value={text} onChange={(e) => setText(e.target.value)} />
           <button className="btn mt-2" disabled={!!busy || !text.trim()} onClick={parse}>{busy === "parse" ? "Reading…" : "Turn into events"}</button>
           <p className="mt-1 text-xs text-stone-500">Claude only turns your words into dates. Leave the % blank for Eid, Diwali or a bank holiday and the model uses what actually happened on past occurrences at your venue instead of a guess.</p>

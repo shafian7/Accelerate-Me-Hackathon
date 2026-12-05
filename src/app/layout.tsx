@@ -6,7 +6,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "ProfitLens — profit analytics for UK cafés, restaurants & bars",
+  title: "TrueMargin — profit analytics for UK cafés, restaurants & bars",
   description: "Upload your till, rota, overheads and marketing exports. See which hours, dishes, staff rotas and campaigns make or lose money.",
 };
 

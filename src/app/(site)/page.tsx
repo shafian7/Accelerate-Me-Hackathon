@@ -5,7 +5,7 @@ import { DashboardMock } from "@/components/DashboardMock";
 import { DEMOS, loadDemo, type DemoId } from "@/lib/demo";
 import { gbp } from "@/lib/format";
 
-export const metadata = { title: "ProfitLens — find the margin hiding in your till data" };
+export const metadata = { title: "TrueMargin — find the margin hiding in your till data" };
 
 const SOURCES = ["Square", "Lightspeed", "Toast", "SumUp", "Deputy", "Rotaready", "Planday", "Xero", "Excel / CSV"];
 
@@ -17,7 +17,7 @@ const FEATURES = [
 
 const STEPS = [
   { n: "01", title: "Drop in your exports", body: "Till, rota, bills, supplier invoices — whatever layout your systems give you. No integrations to set up." },
-  { n: "02", title: "We read every column", body: "ProfitLens recognises common exports and maps the rest automatically. Weekly uploads join one history." },
+  { n: "02", title: "We read every column", body: "TrueMargin recognises common exports and maps the rest automatically. Weekly uploads join one history." },
   { n: "03", title: "Fix what's leaking", body: "A short action list ranked by money at stake, then a weekly check on whether it worked." },
 ];
 
@@ -35,7 +35,7 @@ export default function Welcome() {
               Find the margin hiding in your <span className="relative whitespace-nowrap"><span className="relative z-10">till data</span><span className="absolute inset-x-0 bottom-1 z-0 h-4 bg-brand" aria-hidden /></span>.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-stone-600">
-              Upload the exports you already have. ProfitLens shows where your venue loses money — by hour, by shift, by dish and by campaign — and tells you what to change this week.
+              Upload the exports you already have. TrueMargin shows where your venue loses money — by hour, by shift, by dish and by campaign — and tells you what to change this week.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link href="/demo" className="btn-accent px-6 py-3 text-base">Try a live demo <span aria-hidden>→</span></Link>
@@ -88,7 +88,7 @@ export default function Welcome() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-4xl font-semibold tracking-tight">See it on a real venue</h2>
-            <p className="mt-2 text-lg text-stone-600">Pick a venue and walk through what ProfitLens finds — no sign-up.</p>
+            <p className="mt-2 text-lg text-stone-600">Pick a venue and walk through what TrueMargin finds — no sign-up.</p>
           </div>
           <Link href="/demo" className="btn">All demos →</Link>
         </div>

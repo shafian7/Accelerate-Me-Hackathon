@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { LoginForm } from "@/components/LoginForm";
 import { cloudMode } from "@/lib/supabase/config";
 
-export const metadata = { title: "Sign in — ProfitLens" };
+export const metadata = { title: "Sign in — TrueMargin" };
 
 export default function LoginPage() {
   if (!cloudMode()) {
@@ -19,7 +19,7 @@ export default function LoginPage() {
     <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:items-start">
       <section className="space-y-4 pt-2">
         <h1 className="text-3xl font-semibold tracking-tight">Know which hours, dishes and shifts make you money.</h1>
-        <p className="text-stone-600">ProfitLens reads the exports your café, restaurant or bar already has — till, rota, supplier invoices, bills and marketing — in whatever layout they come in.</p>
+        <p className="text-stone-600">TrueMargin reads the exports your café, restaurant or bar already has — till, rota, supplier invoices, bills and marketing — in whatever layout they come in.</p>
         <ul className="space-y-2 text-sm text-stone-700">
           <li>✔ Profit by hour, per site — see which trading windows lose money</li>
           <li>✔ Money leaks with £/month at stake and what to do about each</li>

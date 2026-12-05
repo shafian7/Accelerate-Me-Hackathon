@@ -42,7 +42,7 @@ export async function createCheckout(plan: PlanId, opts: { interval: Interval; s
         price_data: {
           currency: "gbp",
           unit_amount: unitPrice(plan, interval),
-          product_data: { name: `ProfitLens ${p.name}`, description: recurring ? `Per site, billed ${interval === "year" ? "yearly" : "monthly"}` : p.tagline },
+          product_data: { name: `TrueMargin ${p.name}`, description: recurring ? `Per site, billed ${interval === "year" ? "yearly" : "monthly"}` : p.tagline },
           ...(recurring ? { recurring: { interval } } : {}),
         },
       },

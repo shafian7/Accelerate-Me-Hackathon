@@ -131,7 +131,7 @@ async function build(id: DemoId): Promise<DemoResult> {
       label: ENTITIES[s.entity].plural,
       rows: csv.rows.length,
       errors: res.errors.length,
-      method: s.method === "template" ? `Recognised as ${s.templateName}` : "Matched by ProfitLens rules",
+      method: s.method === "template" ? `Recognised as ${s.templateName}` : "Matched by TrueMargin rules",
       matched: s.spec.fields.filter((x) => x.source).map((x) => ({ field: ENTITIES[s.entity].fields.find((d) => d.key === x.field)?.label ?? x.field, column: x.source! })),
     });
   }

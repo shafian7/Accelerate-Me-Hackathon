@@ -12,7 +12,7 @@ export function DashboardMock({ d, compact = false }: { d: DemoResult; compact?:
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
         <span className="h-2.5 w-2.5 rounded-full bg-brand" />
-        <span className="ml-3 truncate text-[11px] text-stone-400">ProfitLens · {DEMOS[d.id].name}</span>
+        <span className="ml-3 truncate text-[11px] text-stone-400">TrueMargin · {DEMOS[d.id].name}</span>
       </div>
       <div className="space-y-2.5 rounded-xl bg-[#fafaf7] p-3 text-ink">
         <div className="grid grid-cols-3 gap-2">

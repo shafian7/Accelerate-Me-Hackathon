@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { DEMOS, isDemo } from "@/lib/demo";
 import { PLANS, priceLabel, type PlanId } from "@/lib/plans";
 
-export const metadata = { title: "Pricing — ProfitLens" };
+export const metadata = { title: "Pricing — TrueMargin" };
 
 const ORDER: PlanId[] = ["report", "starter", "pro"];
 const FEATURED: PlanId = "pro";
@@ -14,7 +14,7 @@ const FAQ = [
   ["What counts as a site?", "Each venue with its own till. Two cafés on one Square account are two sites — you choose how many at checkout and can change it any time."],
   ["Can I cancel?", "Yes. Monthly plans can be cancelled or changed from Plan & billing whenever you like."],
   ["Is my data safe?", "Your files are private to your account and staff names are only kept as anonymous codes. Payments are handled by Stripe — we never see your card."],
-  ["Do I need integrations?", "No. Export a CSV or Excel file from your till, rota and accounts and drop it in. ProfitLens remembers the layout, so next week is one click."],
+  ["Do I need integrations?", "No. Export a CSV or Excel file from your till, rota and accounts and drop it in. TrueMargin remembers the layout, so next week is one click."],
 ];
 
 export default function Pricing(props: PageProps<"/pricing">) {
@@ -88,7 +88,7 @@ async function FromDemo({ searchParams }: { searchParams: PageProps<"/pricing">[
   return (
     <div className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-2 text-sm text-ink">
       <span className="h-2 w-2 rounded-full bg-brand ring-2 ring-brand/40" />
-      You&apos;ve seen what ProfitLens found for {DEMOS[from].name}. Pick a plan to run it on your venue.
+      You&apos;ve seen what TrueMargin found for {DEMOS[from].name}. Pick a plan to run it on your venue.
     </div>
   );
 }

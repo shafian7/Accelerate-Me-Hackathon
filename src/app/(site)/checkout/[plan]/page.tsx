@@ -7,7 +7,7 @@ import { paymentsEnabled, paymentsTestMode } from "@/lib/billing";
 import { isPlan, PLANS } from "@/lib/plans";
 import { currentUser, readOwnWorkspace } from "@/lib/store";
 
-export const metadata = { title: "Checkout — ProfitLens" };
+export const metadata = { title: "Checkout — TrueMargin" };
 
 export default function Checkout(props: PageProps<"/checkout/[plan]">) {
   return (
@@ -35,7 +35,7 @@ async function CheckoutView({ params }: { params: PageProps<"/checkout/[plan]">[
     return (
       <div className="mx-auto max-w-lg rounded-3xl border border-stone-200 bg-white p-8 text-center">
         <h1 className="text-2xl font-semibold">Checkout is almost ready</h1>
-        <p className="mt-2 text-stone-600">Payments haven&apos;t been switched on for this copy of ProfitLens yet. Please check back soon.</p>
+        <p className="mt-2 text-stone-600">Payments haven&apos;t been switched on for this copy of TrueMargin yet. Please check back soon.</p>
       </div>
     );
   }
@@ -43,7 +43,7 @@ async function CheckoutView({ params }: { params: PageProps<"/checkout/[plan]">[
     <>
       {current && (
         <p className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          You already have ProfitLens {PLANS[current.plan].name} ({current.status}). To change sites or plan without paying twice, use <Link className="link" href="/billing">Plan &amp; billing</Link>.
+          You already have TrueMargin {PLANS[current.plan].name} ({current.status}). To change sites or plan without paying twice, use <Link className="link" href="/billing">Plan &amp; billing</Link>.
         </p>
       )}
       <CheckoutClient initialPlan={plan} email={user?.email || null} testMode={paymentsTestMode()} />

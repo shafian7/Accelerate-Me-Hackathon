@@ -151,7 +151,7 @@ export function ReviewUpload({ upload, reviewReason, onDone, onCancel }: { uploa
         )}
         {(attention.length > 0 || showAll) && (
         <table className="data mt-3">
-          <thead><tr><th>ProfitLens field</th><th>Your column</th><th>Example values</th><th>Why</th></tr></thead>
+          <thead><tr><th>TrueMargin field</th><th>Your column</th><th>Example values</th><th>Why</th></tr></thead>
           <tbody>
             {(showAll ? ENTITIES[entity].fields : attention).map((def) => {
               const f = spec.fields.find((x) => x.field === def.key)!;

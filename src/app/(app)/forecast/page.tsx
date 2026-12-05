@@ -7,7 +7,7 @@ import { runForecast, type ForecastCheck } from "@/lib/forecast/run";
 import type { StaffingDay, StaffingPlan } from "@/lib/forecast/staffing";
 import { OwnerEvents, PlanAhead } from "@/components/ForecastControls";
 
-export const metadata = { title: "Forecast & staffing — ProfitLens" };
+export const metadata = { title: "Forecast & staffing — TrueMargin" };
 
 const gbp = (n: number) => `${n < 0 ? "−" : ""}£${Math.abs(Math.round(n)).toLocaleString("en-GB")}`;
 const pct = (n: number | null) => (n === null ? "—" : `${n >= 0 ? "+" : "−"}${Math.abs(Math.round(n * 100))}%`);
@@ -342,7 +342,7 @@ function CheckCard({ c }: { c: ForecastCheck }) {
       </div>
       <p className="mt-1 text-xs text-stone-500">
         {c.source === "saved"
-          ? `The forecast ProfitLens showed on ${c.madeOn}, against what you actually took.`
+          ? `The forecast TrueMargin showed on ${c.madeOn}, against what you actually took.`
           : "No forecast was saved before that week, so the model was retrained on your sales from before it only and predicted it blind (using the weather that actually happened)."}
         {" "}Week total: predicted {gbp(predicted)}, actual {gbp(total)} ({pct(predicted / total - 1)}).
       </p>

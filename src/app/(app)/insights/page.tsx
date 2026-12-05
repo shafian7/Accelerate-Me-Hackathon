@@ -6,7 +6,7 @@ import { ENTITIES } from "@/lib/canonical";
 import { ImportNotice } from "@/components/ImportNotice";
 import { loadAllRecords, overridesFor, readWorkspace } from "@/lib/store";
 
-export const metadata = { title: "Insights — ProfitLens" };
+export const metadata = { title: "Insights — TrueMargin" };
 
 const gbp = (n: number, dp = 0) => `${n < 0 ? "−" : ""}£${Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp })}`;
 const pct = (n: number | null, dp = 0) => (n === null ? "—" : `${(n * 100).toFixed(dp)}%`);
@@ -271,7 +271,7 @@ function Stock({ ins }: { ins: Insights }) {
 function Marketing({ ins }: { ins: Insights }) {
   const m = ins.marketing;
   if (!m.campaigns.length) {
-    return <LockedCard title="Marketing" text="Import your campaign spend with the promo code each one used. ProfitLens matches the codes to till sales to show which campaigns pay for themselves." extra={m.untrackedCodes.length ? `Your till already shows ${m.untrackedCodes.length} promo codes in use.` : undefined} />;
+    return <LockedCard title="Marketing" text="Import your campaign spend with the promo code each one used. TrueMargin matches the codes to till sales to show which campaigns pay for themselves." extra={m.untrackedCodes.length ? `Your till already shows ${m.untrackedCodes.length} promo codes in use.` : undefined} />;
   }
   return (
     <section className="card">

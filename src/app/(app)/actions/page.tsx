@@ -9,7 +9,7 @@ import { gbp, pct } from "@/lib/format";
 import { activeDemo } from "@/lib/store";
 import { NATION_LABELS } from "@/lib/venue";
 
-export const metadata = { title: "Action plan — ProfitLens" };
+export const metadata = { title: "Action plan — TrueMargin" };
 
 export default function ActionsPage() {
   return (

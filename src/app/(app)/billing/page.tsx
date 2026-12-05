@@ -6,7 +6,7 @@ import { day } from "@/lib/format";
 import { PLANS, priceLabel } from "@/lib/plans";
 import { readOwnWorkspace } from "@/lib/store";
 
-export const metadata = { title: "Plan & billing — ProfitLens" };
+export const metadata = { title: "Plan & billing — TrueMargin" };
 
 const STATUS: Record<string, string> = { active: "Active", trialing: "Trial", past_due: "Payment overdue", canceled: "Cancelled", incomplete: "Awaiting payment", unpaid: "Unpaid", paid: "Paid", processing: "Processing" };
 
@@ -60,7 +60,7 @@ async function Current({ searchParams }: { searchParams: PageProps<"/billing">["
         <div>
           <div className="label">Current plan</div>
           <div className="mt-1 flex items-center gap-2 text-xl font-semibold">
-            ProfitLens {p.name}
+            TrueMargin {p.name}
             <span className={`pill ${status === "active" || status === "paid" || status === "trialing" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}`}>{STATUS[status] ?? status}</span>
           </div>
           <p className="mt-1 text-sm text-stone-600">

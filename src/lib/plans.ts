@@ -1,4 +1,4 @@
-/** What ProfitLens sells. Prices in pence (GBP); subscriptions are per site, per month. */
+/** What TrueMargin sells. Prices in pence (GBP); subscriptions are per site, per month. */
 export const PLANS = {
   report: {
     name: "Profit Leak Report",

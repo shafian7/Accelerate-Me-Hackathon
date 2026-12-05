@@ -62,7 +62,7 @@ function Hero() {
     <section>
       <h1 className="text-3xl font-semibold tracking-tight">Where is your venue making — and losing — money?</h1>
       <p className="mt-2 max-w-2xl text-stone-600">
-        Drop in the exports you already have — till, rota, overheads, marketing. ProfitLens maps any CSV layout onto one model and shows profit by hour, overstaffed shifts, delivery-app commission, menu margins and which campaigns pay.
+        Drop in the exports you already have — till, rota, overheads, marketing. TrueMargin maps any CSV layout onto one model and shows profit by hour, overstaffed shifts, delivery-app commission, menu margins and which campaigns pay.
       </p>
     </section>
   );

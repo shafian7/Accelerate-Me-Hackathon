@@ -44,7 +44,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
             <p>Private to your account. Staff names are stored only as anonymous codes.</p>
           </div>
         </div>
-        <div className="border-t border-white/10 py-5 text-center text-xs">© 2026 ProfitLens · Made in Manchester</div>
+        <div className="border-t border-white/10 py-5 text-center text-xs">© 2026 TrueMargin · Made in Manchester</div>
       </footer>
     </div>
   );

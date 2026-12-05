@@ -6,7 +6,7 @@ import { gbp } from "@/lib/format";
 import { PLANS } from "@/lib/plans";
 import { currentUser, updateOwnWorkspace } from "@/lib/store";
 
-export const metadata = { title: "Payment — ProfitLens" };
+export const metadata = { title: "Payment — TrueMargin" };
 
 export default function CheckoutReturn(props: PageProps<"/checkout/return">) {
   return (
@@ -43,12 +43,12 @@ async function Result({ searchParams }: { searchParams: PageProps<"/checkout/ret
       <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand text-3xl text-ink" aria-hidden>✓</div>
       <h1 className="mt-6 text-4xl font-semibold tracking-tight">{pending ? "Payment received — confirming" : "You're in. Let's find your margins."}</h1>
       <p className="mt-4 text-lg text-stone-600">
-        ProfitLens {p.name}
+        TrueMargin {p.name}
         {p.mode === "subscription" ? ` for ${b.sites} site${b.sites > 1 ? "s" : ""}` : ""}
         {r.amount !== null ? ` · ${gbp(r.amount / 100)}${p.mode === "subscription" ? " a month" : ""}` : ""}.
         {r.email ? ` A receipt is on its way to ${r.email}.` : ""}
       </p>
-      {pending && <p className="mt-2 text-sm text-stone-500">Bank payments like Direct Debit can take a few days to clear; you can start using ProfitLens now.</p>}
+      {pending && <p className="mt-2 text-sm text-stone-500">Bank payments like Direct Debit can take a few days to clear; you can start using TrueMargin now.</p>}
       <div className="mt-10 flex flex-wrap justify-center gap-3">
         <Link href="/upload" className="btn-accent px-6 py-3 text-base">Upload your first exports →</Link>
         <Link href="/workspace" className="btn-ghost px-6 py-3 text-base">Go to your workspace</Link>

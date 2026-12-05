@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { DashboardMock } from "@/components/DashboardMock";
 import { DEMOS, loadDemo, type DemoId } from "@/lib/demo";
 
-export const metadata = { title: "Demos — ProfitLens" };
+export const metadata = { title: "Demos — TrueMargin" };
 
 const COVER = [
   { title: "Your exports go in", body: "The real sample files — till, rota, bills, invoices — read exactly the way yours would be." },
@@ -18,7 +18,7 @@ export default function DemoPicker() {
     <>
       <section className="mx-auto max-w-6xl px-5 pt-16 pb-10 text-center">
         <h1 className="text-5xl font-semibold tracking-tight">Choose a venue to simulate</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-stone-600">Each demo runs real sample exports through ProfitLens — the same reading, analysis and forecasting your files would get. No sign-up, nothing stored.</p>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-stone-600">Each demo runs real sample exports through TrueMargin — the same reading, analysis and forecasting your files would get. No sign-up, nothing stored.</p>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-20 md:grid-cols-3">

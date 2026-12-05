@@ -136,7 +136,7 @@ export function CheckoutClient({ initialPlan, email, testMode }: { initialPlan: 
         <h2 className="text-lg font-semibold">Order summary</h2>
         <dl className="mt-4 space-y-2 text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="text-stone-600">ProfitLens {p.name}{recurring ? ` × ${qty} site${qty > 1 ? "s" : ""}` : ""}</dt>
+            <dt className="text-stone-600">TrueMargin {p.name}{recurring ? ` × ${qty} site${qty > 1 ? "s" : ""}` : ""}</dt>
             <dd className="tabular-nums">{money(total)}</dd>
           </div>
           {recurring && <div className="flex justify-between gap-4 text-xs text-stone-500"><dt>{money(unit)} per site, billed {choice.interval === "year" ? "yearly" : "monthly"}</dt>{choice.interval === "year" && <dd>you save {money(PLANS[choice.plan].price * (12 - YEARLY_MONTHS) * qty)}</dd>}</div>}
@@ -154,7 +154,7 @@ export function CheckoutClient({ initialPlan, email, testMode }: { initialPlan: 
 
         <div className="mt-5">
           {!stripePromise ? (
-            <p className="text-sm text-stone-600">Payments aren&apos;t switched on for this copy of ProfitLens yet.</p>
+            <p className="text-sm text-stone-600">Payments aren&apos;t switched on for this copy of TrueMargin yet.</p>
           ) : !session || session.key !== key ? (
             <PaymentSkeleton />
           ) : "error" in session ? (
@@ -227,7 +227,7 @@ function PayForm({ email, label, renewal }: { email: string | null; label: strin
       </button>
       <p className="text-center text-xs leading-relaxed text-stone-500">
         {renewal ? <>Renews automatically at {renewal} until you cancel. Cancel any time from Plan &amp; billing. </> : null}
-        Payments are processed securely by Stripe; ProfitLens never sees your card details.
+        Payments are processed securely by Stripe; TrueMargin never sees your card details.
       </p>
     </form>
   );

@@ -5,7 +5,7 @@ import UploadQueue from "@/components/UploadQueue";
 import { LOCKED_MESSAGE, uploadAccess } from "@/lib/entitlements";
 import { PLANS, priceLabel } from "@/lib/plans";
 
-export const metadata = { title: "Import data — ProfitLens" };
+export const metadata = { title: "Import data — TrueMargin" };
 
 export default function UploadPage() {
   return (

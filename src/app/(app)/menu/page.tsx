@@ -5,7 +5,7 @@ import { loadPnl } from "@/lib/foundry";
 import { gbp, pct } from "@/lib/format";
 import type { MenuDish, Quadrant } from "@/lib/menu";
 
-export const metadata = { title: "Menu — ProfitLens" };
+export const metadata = { title: "Menu — TrueMargin" };
 
 export default function MenuPage() {
   return (

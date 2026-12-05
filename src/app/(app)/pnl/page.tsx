@@ -7,7 +7,7 @@ import { loadPnl } from "@/lib/foundry";
 import { gbp, pct } from "@/lib/format";
 import type { Basis, Kpi, Pnl, PnlLine } from "@/lib/pnl";
 
-export const metadata = { title: "Profit & loss — ProfitLens" };
+export const metadata = { title: "Profit & loss — TrueMargin" };
 
 export default function PnlPage() {
   return (
