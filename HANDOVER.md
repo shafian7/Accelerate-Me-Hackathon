@@ -1,8 +1,8 @@
-# ProfitLens: handover
+# TrueMargin: handover
 
 Profit analytics for UK hospitality (cafés, restaurants, bars, takeaways), built for the Accelerate ME hackathon (Manchester). Judging is 60% real users and paying customers, 40% execution, scalability and innovation.
 
-Owners upload the CSV/Excel exports they already have: till, rota, overheads, marketing and supplier invoices. ProfitLens maps any layout onto one model and shows:
+Owners upload the CSV/Excel exports they already have: till, rota, overheads, marketing and supplier invoices. TrueMargin maps any layout onto one model and shows:
 
 - money leaks in £/month
 - profit by hour and by site
@@ -11,7 +11,7 @@ Owners upload the CSV/Excel exports they already have: till, rota, overheads, ma
 
 | | |
 |---|---|
-| Live site | https://profitlens-eosin.vercel.app |
+| Live site | https://truemargin-eosin.vercel.app (the old https://profitlens-eosin.vercel.app still works) |
 | Code | https://github.com/shafian7/Accelerate-Me-Hackathon (branch `main`; the code sits at the repo root) |
 | Local folder | `C:\profitlens` (a git repo whose `origin` is the GitHub repo above) |
 
@@ -148,8 +148,8 @@ Never paste keys into chat or commit them. `.env*` is git-ignored except `.env.e
    4. Under Settings → Billing → Customer portal, click **Save** once. "Manage billing" won't work until you do.
    5. Test with card `4242 4242 4242 4242`, any future date and any CVC.
 2. **Supabase Auth URL configuration**:
-   - Site URL: `https://profitlens-eosin.vercel.app`
-   - Redirect URLs: `https://profitlens-eosin.vercel.app/auth/confirm` and `http://localhost:3002/auth/confirm`
+   - Site URL: `https://truemargin-eosin.vercel.app`
+   - Redirect URLs: `https://truemargin-eosin.vercel.app/auth/confirm` and `http://localhost:3002/auth/confirm`
    - Otherwise, confirmation emails link to localhost. Alternatively, turn off "Confirm email".
 3. **Signed-in production check**: nobody has created a live account during development. Sign in and check:
    - the black sidebar
@@ -171,13 +171,13 @@ Never paste keys into chat or commit them. `.env*` is git-ignored except `.env.e
 - **Weather**: the forecast uses Manchester weather for every venue.
 - **Not built**: password reset, multi-user workspaces, POS integrations (Square/Lightspeed APIs).
 - **Commit message wording**: commit `d89257b` says it adds the Insights hover card, but that card was actually in the first commit. Only the message is wrong; the code is fine.
-- **Older, separate project**: SettleUK (`C:\settleuk`) still has a pending deploy. It's unrelated to ProfitLens.
+- **Older, separate project**: SettleUK (`C:\settleuk`) still has a pending deploy. It's unrelated to TrueMargin.
 
 ---
 
 ## 5. Pitch snippets
 
-- One-liner (a summary written for this handover; the exact wording used in the letter of intent may differ): ProfitLens turns the till, rota and invoice exports a hospitality business already has into a weekly list of where it is losing money, with the £ at stake and what to change, plus a demand forecast and the rota to match.
+- One-liner (a summary written for this handover; the exact wording used in the letter of intent may differ): TrueMargin turns the till, rota and invoice exports a hospitality business already has into a weekly list of where it is losing money, with the £ at stake and what to change, plus a demand forecast and the rota to match.
 - Pricing:
   - Profit Leak Report: £49 one-off
   - Starter: £29 per site / month (founding price)

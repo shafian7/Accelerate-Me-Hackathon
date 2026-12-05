@@ -1,6 +1,6 @@
-# ProfitLens — profit analytics for UK cafés, restaurants & bars
+# TrueMargin — profit analytics for UK cafés, restaurants & bars
 
-Upload the exports a hospitality venue already has (till/EPOS, rota/timesheets, supplier invoices/waste log, an overheads sheet, marketing spend) in **any CSV layout**. ProfitLens maps them onto one data model and shows:
+Upload the exports a hospitality venue already has (till/EPOS, rota/timesheets, supplier invoices/waste log, an overheads sheet, marketing spend) in **any CSV layout**. TrueMargin maps them onto one data model and shows:
 
 - **Profit by hour**: a weekday × hour heatmap for each site. It counts sales minus stock, wages and a share of overheads.
 - **Money leaks** with £/month at stake:
@@ -33,7 +33,7 @@ Regenerate the samples (seeded, so the output is the same every run): `node scri
 
 ### Accounts and cloud storage (optional)
 
-Without settings, ProfitLens runs in **local mode**: a single workspace stored in `./data` and no login. To turn on accounts, so each venue signs up and gets its own private workspace:
+Without settings, TrueMargin runs in **local mode**: a single workspace stored in `./data` and no login. To turn on accounts, so each venue signs up and gets its own private workspace:
 
 1. Create a Supabase project. Open its SQL Editor, paste in `supabase/schema.sql` and run it.
 2. Copy `.env.example` to `.env.local`. Fill in the Project URL and the **publishable** key (Project Settings → API Keys). The secret key isn't needed.
