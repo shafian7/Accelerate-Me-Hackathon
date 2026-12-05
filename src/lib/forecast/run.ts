@@ -20,7 +20,7 @@ export interface ForecastCheck {
  * Loads the workspace, weather and owner events, then forecasts and plans staffing.
  * Without a chosen start date the plan starts today (or the day after the latest data, if later).
  */
-export async function runForecast(start?: string) {
+export async function runForecast(start?: string, opts: { check?: boolean } = {}) {
   const ws = await readWorkspace();
   const data = await loadAllRecords(ws.datasets);
   const bench = resolveBenchmarks(ws.settings.businessType, overridesFor(ws));
@@ -38,7 +38,7 @@ export async function runForecast(start?: string) {
 
   let check: ForecastCheck | null = null;
   if (forecast.ok && !start) {
-    check = latestWeekCheck(data.sale, weather.data, events, weather.note, ws.forecastLog ?? []);
+    if (opts.check !== false) check = latestWeekCheck(data.sale, weather.data, events, weather.note, ws.forecastLog ?? []);
     await logForecast(last, today, forecast.days);
   }
   return { ws, bench, forecast, staffing, check, defaultStart };

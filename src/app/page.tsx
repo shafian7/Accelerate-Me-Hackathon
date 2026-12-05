@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { computeInsights } from "@/lib/analytics";
 import { ENTITIES, ENTITY_IDS } from "@/lib/canonical";
 import { loadHistory, overridesFor, readWorkspace } from "@/lib/store";
+import { runForecast } from "@/lib/forecast/run";
 import type { SeriesInfo } from "@/lib/history";
 import { compareLatestWeek, freshness, progressSince, todayUk, weeklyFigures, type Freshness, type Progress, type Week, type WeekComparison } from "@/lib/status";
 import BenchmarksPanel from "@/components/BenchmarksPanel";
@@ -28,16 +29,30 @@ const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%
 export default function Home(props: PageProps<"/">) {
   return (
     <div className="space-y-8">
-      <section>
-        <h1 className="text-3xl font-semibold tracking-tight">Where is your venue making — and losing — money?</h1>
-        <p className="mt-2 max-w-2xl text-stone-600">
-          Drop in the exports you already have — till, rota, overheads, marketing. ProfitLens maps any CSV layout onto one model and shows profit by hour, overstaffed shifts, delivery-app commission, menu margins and which campaigns pay.
-        </p>
-      </section>
-      <Suspense fallback={<div className="card text-stone-500">Loading workspace…</div>}>
+      <Suspense fallback={<WorkspaceSkeleton />}>
         <Workspace searchParams={props.searchParams} />
       </Suspense>
     </div>
+  );
+}
+
+function WorkspaceSkeleton() {
+  return (
+    <>
+      <div className="h-9 w-72 animate-pulse rounded bg-stone-200" />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="card h-32 animate-pulse" />)}</div>
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section>
+      <h1 className="text-3xl font-semibold tracking-tight">Where is your venue making — and losing — money?</h1>
+      <p className="mt-2 max-w-2xl text-stone-600">
+        Drop in the exports you already have — till, rota, overheads, marketing. ProfitLens maps any CSV layout onto one model and shows profit by hour, overstaffed shifts, delivery-app commission, menu margins and which campaigns pay.
+      </p>
+    </section>
   );
 }
 
@@ -56,6 +71,21 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/">["searc
 
   return (
     <>
+      {insights.hasData ? (
+        <>
+          <section className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h1 className="text-2xl font-semibold tracking-tight">{ws.settings.businessName || "Your venue"}</h1>
+              <p className="text-sm text-stone-500">{cmp ? `Last full week: ${fmtDay(cmp.latest.start)} – ${fmtDay(cmp.latest.end)}` : "Waiting for a full Monday–Sunday week of sales"} · today {fmtDay(today)}</p>
+            </div>
+            <Link href="/upload" className="btn">Upload this week&apos;s files</Link>
+          </section>
+          <KpiStrip cmp={cmp} />
+        </>
+      ) : (
+        <Hero />
+      )}
+
       <section className="card space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <SettingsForm businessType={ws.settings.businessType} businessName={ws.settings.businessName} />
@@ -67,7 +97,7 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/">["searc
       </section>
 
       <ImportedBanner sp={sp} />
-      {fresh.length > 0 && <StatusPanel fresh={fresh} cmp={cmp} today={today} />}
+      {fresh.length > 0 && <StatusPanel fresh={fresh} today={today} />}
 
       <section className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {ENTITY_IDS.map((e) => {
@@ -223,12 +253,10 @@ function SeriesRow({ sr }: { sr: SeriesInfo }) {
   );
 }
 
-const signed = (n: number, fmt: (x: number) => string) => `${n >= 0 ? "+" : "−"}${fmt(Math.abs(n))}`;
 const pts = (n: number) => `${Math.abs(Math.round(n * 1000) / 10)} pts`;
 
-function StatusPanel({ fresh, cmp, today }: { fresh: Freshness[]; cmp: WeekComparison | null; today: string }) {
+function StatusPanel({ fresh, today }: { fresh: Freshness[]; today: string }) {
   const due = fresh.filter((f) => f.due);
-  const sales = fresh.find((f) => f.entity === "sale");
   return (
     <section className={`card ${due.length ? "border-amber-200" : ""}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -244,35 +272,88 @@ function StatusPanel({ fresh, cmp, today }: { fresh: Freshness[]; cmp: WeekCompa
         ))}
       </ul>
       {due.length > 0 && <Link href="/upload" className="btn mt-3">Upload the missing week</Link>}
-      {cmp && sales && (
-        <div className="mt-4 border-t border-stone-100 pt-3">
-          <div className="label">Latest full week: {fmtDay(cmp.latest.start)} – {fmtDay(cmp.latest.end)}</div>
-          <div className="mt-2 grid gap-3 sm:grid-cols-3">
-            <Compare label="Sales" now={cmp.latest.sales} prev={cmp.previous?.sales ?? null} avg={cmp.average?.sales ?? null} fmt={gbp} />
-            <Compare label="Wages % of sales" now={cmp.latest.wagesPct} prev={cmp.previous?.wagesPct ?? null} avg={cmp.average?.wagesPct ?? null} fmt={(x) => pct(x)} diff={pts} lowerIsBetter />
-            <Compare label="Profit (est.)" now={cmp.latest.profit} prev={cmp.previous?.profit ?? null} avg={cmp.average?.profit ?? null} fmt={gbp} />
-          </div>
-        </div>
-      )}
     </section>
   );
 }
 
-function Compare({ label, now, prev, avg, fmt, diff, lowerIsBetter }: { label: string; now: number | null; prev: number | null; avg: number | null; fmt: (x: number) => string; diff?: (x: number) => string; lowerIsBetter?: boolean }) {
-  if (now === null) return <div><div className="text-xs text-stone-500">{label}</div><div className="text-lg font-semibold text-stone-400">—</div><div className="text-xs text-stone-500">needs that week&apos;s rota</div></div>;
-  const show = (base: number | null, name: string) => {
-    if (base === null) return null;
-    const d = now - base;
-    const good = lowerIsBetter ? d < 0 : d > 0;
-    const txt = diff ? `${d >= 0 ? "+" : "−"}${diff(d)}` : base !== 0 && !diff && Math.abs(base) > 1 ? `${d >= 0 ? "+" : "−"}${Math.abs(Math.round((d / Math.abs(base)) * 100))}%` : signed(d, fmt);
-    return <span className={Math.abs(d) < 1e-9 ? "" : good ? "text-emerald-800" : "text-red-700"}>{txt} vs {name}</span>;
-  };
+/** The four headline figures: last full week vs the week before and the 4-week average, plus next week's forecast. */
+function KpiStrip({ cmp }: { cmp: WeekComparison | null }) {
+  const L = cmp?.latest;
   return (
-    <div>
-      <div className="text-xs text-stone-500">{label}</div>
-      <div className="text-lg font-semibold">{fmt(now)}</div>
-      <div className="flex flex-col text-xs">{show(prev, "previous week")}{show(avg, "4-week average")}</div>
+    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Headline figures">
+      <Kpi label="Sales · last week" now={L?.sales ?? null} prev={cmp?.previous?.sales ?? null} avg={cmp?.average?.sales ?? null} fmt={gbp} missing="needs a full week of sales" />
+      <Kpi label="Wages % · last week" now={L?.wagesPct ?? null} prev={cmp?.previous?.wagesPct ?? null} avg={cmp?.average?.wagesPct ?? null} fmt={(x) => pct(x)} diff={pts} lowerIsBetter missing="add that week's rota" />
+      <Kpi label="Est. profit · last week" now={L?.profit ?? null} prev={cmp?.previous?.profit ?? null} avg={cmp?.average?.profit ?? null} fmt={gbp} missing="add that week's rota" />
+      <Suspense fallback={<div className="card"><div className="label">Next 7 days · forecast</div><div className="mt-2 h-8 w-28 animate-pulse rounded bg-stone-100" /><div className="mt-2 h-3 w-36 animate-pulse rounded bg-stone-100" /></div>}>
+        <NextWeekKpi lastWeek={L?.sales ?? null} />
+      </Suspense>
+    </section>
+  );
+}
+
+function Delta({ now, base, name, diff, lowerIsBetter }: { now: number; base: number | null; name: string; diff?: (x: number) => string; lowerIsBetter?: boolean }) {
+  if (base === null) return null;
+  const d = now - base;
+  if (!diff && Math.abs(base) < 1) return null;
+  const txt = diff ? diff(d) : `${Math.abs(Math.round((d / Math.abs(base)) * 100))}%`;
+  const flat = diff ? Math.abs(d) < 0.0005 : Math.abs(d / base) < 0.005;
+  const good = lowerIsBetter ? d < 0 : d > 0;
+  return (
+    <div className="flex items-center gap-1.5 whitespace-nowrap text-xs">
+      <span className={`pill tabular-nums ${flat ? "bg-stone-100 text-stone-600" : good ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-700"}`}>{flat ? "—" : d > 0 ? "▲" : "▼"} {flat ? "flat" : txt}</span>
+      <span className="text-stone-500">vs {name}</span>
     </div>
+  );
+}
+
+function Kpi({ label, now, prev, avg, fmt, diff, lowerIsBetter, missing }: { label: string; now: number | null; prev: number | null; avg: number | null; fmt: (x: number) => string; diff?: (x: number) => string; lowerIsBetter?: boolean; missing: string }) {
+  return (
+    <div className="card">
+      <div className="label truncate" title={label}>{label}</div>
+      {now === null ? (
+        <>
+          <div className="mt-1 text-3xl font-semibold text-stone-300">—</div>
+          <div className="mt-2 text-xs text-stone-500">{missing}</div>
+        </>
+      ) : (
+        <>
+          <div className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{fmt(now)}</div>
+          <div className="mt-2 space-y-1">
+            <Delta now={now} base={prev} name="prev. week" diff={diff} lowerIsBetter={lowerIsBetter} />
+            <Delta now={now} base={avg} name="4-week avg" diff={diff} lowerIsBetter={lowerIsBetter} />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Runs the demand model (streamed in so the rest of the page doesn't wait for it). */
+async function NextWeekKpi({ lastWeek }: { lastWeek: number | null }) {
+  const { forecast: f } = await runForecast(undefined, { check: false });
+  const week = f.ok ? f.days.slice(0, 7) : [];
+  const p50 = week.reduce((a, d) => a + (d.closed ? 0 : d.p50), 0);
+  const p10 = week.reduce((a, d) => a + (d.closed ? 0 : d.p10), 0);
+  const p90 = week.reduce((a, d) => a + (d.closed ? 0 : d.p90), 0);
+  return (
+    <Link href="/forecast" className="card block transition-colors hover:border-emerald-300">
+      <div className="label">Next 7 days · forecast</div>
+      {week.length ? (
+        <>
+          <div className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{gbp(p50)}</div>
+          <div className="mt-2 space-y-1">
+            <Delta now={p50} base={lastWeek} name="last week" />
+            <div className="text-xs text-stone-500">Likely range {gbp(p10)} – {gbp(p90)}</div>
+            <div className="text-xs text-stone-400">{fmtDay(week[0].date).replace(/ \d{4}$/, "")} – {fmtDay(week.at(-1)!.date).replace(/ \d{4}$/, "")}</div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="mt-1 text-3xl font-semibold text-stone-300">—</div>
+          <div className="mt-2 text-xs text-stone-500">{f.reason ?? "Not enough sales history yet"}</div>
+        </>
+      )}
+    </Link>
   );
 }
 
