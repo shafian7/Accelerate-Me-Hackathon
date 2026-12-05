@@ -1,0 +1,403 @@
+Employee,Location,Area,Date,Start Time,End Time,Meal Break,Total Time,Base Rate,Total Cost,Status
+Aisha Khan,Northern Quarter,Barista,19/10/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Tom Bradley,Northern Quarter,Barista,19/10/2026,07:30,15:45,0:30,7.75,£14.50,£126.98,Approved
+Priya Patel,Northern Quarter,Kitchen,19/10/2026,07:30,15:00,0:30,7.00,£14.50,£114.69,Approved
+Liam O'Connor,Northern Quarter,FOH,19/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Sofia Rossi,Northern Quarter,Barista,19/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Mei Chen,Ancoats,Barista,19/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Callum Reid,Ancoats,Kitchen,19/10/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Hannah Walsh,Ancoats,FOH,19/10/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Ollie Grant,Ancoats,Barista,19/10/2026,12:00,17:15,0:00,5.25,£12.71,£75.40,Approved
+Tom Bradley,Northern Quarter,Barista,20/10/2026,06:45,15:30,0:30,8.25,£14.50,£135.18,Approved
+Priya Patel,Northern Quarter,Barista,20/10/2026,07:30,15:30,0:30,7.50,£14.50,£122.89,Approved
+Liam O'Connor,Northern Quarter,Kitchen,20/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Sofia Rossi,Northern Quarter,FOH,20/10/2026,11:00,18:15,0:30,6.75,£12.71,£96.95,Approved
+Jake Turner,Northern Quarter,Barista,20/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Callum Reid,Ancoats,Barista,20/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Ancoats,Kitchen,20/10/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Ancoats,FOH,20/10/2026,11:00,17:15,0:30,5.75,£12.71,£82.58,Approved
+Zara Ahmed,Ancoats,Barista,20/10/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Priya Patel,Northern Quarter,Barista,21/10/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Liam O'Connor,Northern Quarter,Barista,21/10/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Sofia Rossi,Northern Quarter,Kitchen,21/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Jake Turner,Northern Quarter,FOH,21/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Mei Chen,Northern Quarter,Barista,21/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Hannah Walsh,Ancoats,Barista,21/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Ollie Grant,Ancoats,Kitchen,21/10/2026,08:00,15:15,0:30,6.75,£12.71,£96.95,Approved
+Zara Ahmed,Ancoats,FOH,21/10/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,21/10/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Liam O'Connor,Northern Quarter,Barista,22/10/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Sofia Rossi,Northern Quarter,Barista,22/10/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Jake Turner,Northern Quarter,Kitchen,22/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Mei Chen,Northern Quarter,FOH,22/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Callum Reid,Northern Quarter,Barista,22/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Ollie Grant,Ancoats,Barista,22/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Zara Ahmed,Ancoats,Kitchen,22/10/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ben Hughes,Ancoats,FOH,22/10/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Aisha Khan,Ancoats,Barista,22/10/2026,12:00,17:00,0:00,5.00,£14.50,£81.92,Approved
+Sofia Rossi,Northern Quarter,Barista,23/10/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Jake Turner,Northern Quarter,Barista,23/10/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Mei Chen,Northern Quarter,Kitchen,23/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Callum Reid,Northern Quarter,FOH,23/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Hannah Walsh,Northern Quarter,Barista,23/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Zara Ahmed,Ancoats,Barista,23/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Ben Hughes,Ancoats,Kitchen,23/10/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Aisha Khan,Ancoats,FOH,23/10/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Tom Bradley,Ancoats,Barista,23/10/2026,12:00,17:00,0:00,5.00,£14.50,£81.92,Approved
+Jake Turner,Northern Quarter,Barista,24/10/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Mei Chen,Northern Quarter,Barista,24/10/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Callum Reid,Northern Quarter,Kitchen,24/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Hannah Walsh,Northern Quarter,FOH,24/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Northern Quarter,Barista,24/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Zara Ahmed,Northern Quarter,FOH,24/10/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,24/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Aisha Khan,Ancoats,Kitchen,24/10/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Tom Bradley,Ancoats,FOH,24/10/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Priya Patel,Ancoats,FOH,24/10/2026,09:00,15:15,0:30,5.75,£14.50,£94.21,Approved
+Mei Chen,Northern Quarter,Barista,25/10/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Callum Reid,Northern Quarter,Barista,25/10/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Northern Quarter,Kitchen,25/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Ollie Grant,Northern Quarter,FOH,25/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Zara Ahmed,Northern Quarter,Barista,25/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Ben Hughes,Northern Quarter,FOH,25/10/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Aisha Khan,Northern Quarter,Barista,25/10/2026,12:00,18:00,0:00,6.00,£14.50,£98.31,Approved
+Aisha Khan,Ancoats,Barista,25/10/2026,06:45,14:45,0:30,7.50,£14.50,£122.89,Approved
+Tom Bradley,Ancoats,Kitchen,25/10/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Priya Patel,Ancoats,FOH,25/10/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Liam O'Connor,Ancoats,FOH,25/10/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Sofia Rossi,Ancoats,Barista,25/10/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Aisha Khan,Northern Quarter,Barista,26/10/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Tom Bradley,Northern Quarter,Barista,26/10/2026,07:30,15:30,0:30,7.50,£14.50,£122.89,Approved
+Priya Patel,Northern Quarter,Kitchen,26/10/2026,07:30,15:00,0:30,7.00,£14.50,£114.69,Approved
+Liam O'Connor,Northern Quarter,FOH,26/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Sofia Rossi,Northern Quarter,Barista,26/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Mei Chen,Ancoats,Barista,26/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Callum Reid,Ancoats,Kitchen,26/10/2026,08:00,15:15,0:30,6.75,£12.71,£96.95,Approved
+Hannah Walsh,Ancoats,FOH,26/10/2026,11:00,17:15,0:30,5.75,£12.71,£82.58,Approved
+Ollie Grant,Ancoats,Barista,26/10/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Tom Bradley,Northern Quarter,Barista,27/10/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Priya Patel,Northern Quarter,Barista,27/10/2026,07:30,15:30,0:30,7.50,£14.50,£122.89,Approved
+Liam O'Connor,Northern Quarter,Kitchen,27/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Sofia Rossi,Northern Quarter,FOH,27/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Jake Turner,Northern Quarter,Barista,27/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Callum Reid,Ancoats,Barista,27/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Ancoats,Kitchen,27/10/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Ancoats,FOH,27/10/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Zara Ahmed,Ancoats,Barista,27/10/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Priya Patel,Northern Quarter,Barista,28/10/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Liam O'Connor,Northern Quarter,Barista,28/10/2026,07:30,15:45,0:30,7.75,£12.71,£111.31,Approved
+Sofia Rossi,Northern Quarter,Kitchen,28/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Jake Turner,Northern Quarter,FOH,28/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Mei Chen,Northern Quarter,Barista,28/10/2026,13:00,18:15,0:00,5.25,£12.71,£75.40,Approved
+Hannah Walsh,Ancoats,Barista,28/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Ollie Grant,Ancoats,Kitchen,28/10/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Zara Ahmed,Ancoats,FOH,28/10/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,28/10/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Liam O'Connor,Northern Quarter,Barista,29/10/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Sofia Rossi,Northern Quarter,Barista,29/10/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Jake Turner,Northern Quarter,Kitchen,29/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Mei Chen,Northern Quarter,FOH,29/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Callum Reid,Northern Quarter,Barista,29/10/2026,13:00,18:15,0:00,5.25,£12.71,£75.40,Approved
+Ollie Grant,Ancoats,Barista,29/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Zara Ahmed,Ancoats,Kitchen,29/10/2026,08:00,15:15,0:30,6.75,£12.71,£96.95,Approved
+Ben Hughes,Ancoats,FOH,29/10/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Aisha Khan,Ancoats,Barista,29/10/2026,12:00,17:15,0:00,5.25,£14.50,£86.02,Approved
+Sofia Rossi,Northern Quarter,Barista,30/10/2026,06:45,15:30,0:30,8.25,£12.71,£118.49,Approved
+Jake Turner,Northern Quarter,Barista,30/10/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Mei Chen,Northern Quarter,Kitchen,30/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Callum Reid,Northern Quarter,FOH,30/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Hannah Walsh,Northern Quarter,Barista,30/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Zara Ahmed,Ancoats,Barista,30/10/2026,06:45,15:00,0:30,7.75,£12.71,£111.31,Approved
+Ben Hughes,Ancoats,Kitchen,30/10/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Aisha Khan,Ancoats,FOH,30/10/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Tom Bradley,Ancoats,Barista,30/10/2026,12:00,17:00,0:00,5.00,£14.50,£81.92,Approved
+Jake Turner,Northern Quarter,Barista,31/10/2026,06:45,15:30,0:30,8.25,£12.71,£118.49,Approved
+Mei Chen,Northern Quarter,Barista,31/10/2026,07:30,15:45,0:30,7.75,£12.71,£111.31,Approved
+Callum Reid,Northern Quarter,Kitchen,31/10/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Hannah Walsh,Northern Quarter,FOH,31/10/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Northern Quarter,Barista,31/10/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Zara Ahmed,Northern Quarter,FOH,31/10/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,31/10/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Aisha Khan,Ancoats,Kitchen,31/10/2026,08:00,15:15,0:30,6.75,£14.50,£110.60,Approved
+Tom Bradley,Ancoats,FOH,31/10/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Priya Patel,Ancoats,FOH,31/10/2026,09:00,15:15,0:30,5.75,£14.50,£94.21,Approved
+Mei Chen,Northern Quarter,Barista,01/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Callum Reid,Northern Quarter,Barista,01/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Northern Quarter,Kitchen,01/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Ollie Grant,Northern Quarter,FOH,01/11/2026,11:00,18:15,0:30,6.75,£12.71,£96.95,Approved
+Zara Ahmed,Northern Quarter,Barista,01/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Ben Hughes,Northern Quarter,FOH,01/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Aisha Khan,Northern Quarter,Barista,01/11/2026,12:00,18:00,0:00,6.00,£14.50,£98.31,Approved
+Aisha Khan,Ancoats,Barista,01/11/2026,06:45,15:00,0:30,7.75,£14.50,£126.98,Approved
+Tom Bradley,Ancoats,Kitchen,01/11/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Priya Patel,Ancoats,FOH,01/11/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Liam O'Connor,Ancoats,FOH,01/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Sofia Rossi,Ancoats,Barista,01/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Aisha Khan,Northern Quarter,Barista,02/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Tom Bradley,Northern Quarter,Barista,02/11/2026,07:30,15:30,0:30,7.50,£14.50,£122.89,Approved
+Priya Patel,Northern Quarter,Kitchen,02/11/2026,07:30,15:00,0:30,7.00,£14.50,£114.69,Approved
+Liam O'Connor,Northern Quarter,FOH,02/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Sofia Rossi,Northern Quarter,Barista,02/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Mei Chen,Ancoats,Barista,02/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Callum Reid,Ancoats,Kitchen,02/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Hannah Walsh,Ancoats,FOH,02/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Ollie Grant,Ancoats,Barista,02/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Tom Bradley,Northern Quarter,Barista,03/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Priya Patel,Northern Quarter,Barista,03/11/2026,07:30,15:45,0:30,7.75,£14.50,£126.98,Approved
+Liam O'Connor,Northern Quarter,Kitchen,03/11/2026,07:30,15:15,0:30,7.25,£12.71,£104.13,Approved
+Sofia Rossi,Northern Quarter,FOH,03/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Jake Turner,Northern Quarter,Barista,03/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Callum Reid,Ancoats,Barista,03/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Ancoats,Kitchen,03/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Ancoats,FOH,03/11/2026,11:00,17:15,0:30,5.75,£12.71,£82.58,Approved
+Zara Ahmed,Ancoats,Barista,03/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Priya Patel,Northern Quarter,Barista,04/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Liam O'Connor,Northern Quarter,Barista,04/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Sofia Rossi,Northern Quarter,Kitchen,04/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Jake Turner,Northern Quarter,FOH,04/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Mei Chen,Northern Quarter,Barista,04/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Hannah Walsh,Ancoats,Barista,04/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Ollie Grant,Ancoats,Kitchen,04/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Zara Ahmed,Ancoats,FOH,04/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,04/11/2026,12:00,17:15,0:00,5.25,£12.71,£75.40,Approved
+Liam O'Connor,Northern Quarter,Barista,05/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Sofia Rossi,Northern Quarter,Barista,05/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Jake Turner,Northern Quarter,Kitchen,05/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Mei Chen,Northern Quarter,FOH,05/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Callum Reid,Northern Quarter,Barista,05/11/2026,13:00,18:15,0:00,5.25,£12.71,£75.40,Approved
+Ollie Grant,Ancoats,Barista,05/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Zara Ahmed,Ancoats,Kitchen,05/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ben Hughes,Ancoats,FOH,05/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Aisha Khan,Ancoats,Barista,05/11/2026,12:00,17:15,0:00,5.25,£14.50,£86.02,Approved
+Sofia Rossi,Northern Quarter,Barista,06/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Jake Turner,Northern Quarter,Barista,06/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Mei Chen,Northern Quarter,Kitchen,06/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Callum Reid,Northern Quarter,FOH,06/11/2026,11:00,18:15,0:30,6.75,£12.71,£96.95,Approved
+Hannah Walsh,Northern Quarter,Barista,06/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Zara Ahmed,Ancoats,Barista,06/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Ben Hughes,Ancoats,Kitchen,06/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Aisha Khan,Ancoats,FOH,06/11/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Tom Bradley,Ancoats,Barista,06/11/2026,12:00,17:00,0:00,5.00,£14.50,£81.92,Approved
+Jake Turner,Northern Quarter,Barista,07/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Mei Chen,Northern Quarter,Barista,07/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Callum Reid,Northern Quarter,Kitchen,07/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Hannah Walsh,Northern Quarter,FOH,07/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Northern Quarter,Barista,07/11/2026,13:00,18:15,0:00,5.25,£12.71,£75.40,Approved
+Zara Ahmed,Northern Quarter,FOH,07/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,07/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Aisha Khan,Ancoats,Kitchen,07/11/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Tom Bradley,Ancoats,FOH,07/11/2026,11:00,17:15,0:30,5.75,£14.50,£94.21,Approved
+Priya Patel,Ancoats,FOH,07/11/2026,09:00,15:00,0:00,6.00,£14.50,£98.31,Approved
+Mei Chen,Northern Quarter,Barista,08/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Callum Reid,Northern Quarter,Barista,08/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Northern Quarter,Kitchen,08/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Ollie Grant,Northern Quarter,FOH,08/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Zara Ahmed,Northern Quarter,Barista,08/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Ben Hughes,Northern Quarter,FOH,08/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Aisha Khan,Northern Quarter,Barista,08/11/2026,12:00,18:15,0:30,5.75,£14.50,£94.21,Approved
+Aisha Khan,Ancoats,Barista,08/11/2026,06:45,14:45,0:30,7.50,£14.50,£122.89,Approved
+Tom Bradley,Ancoats,Kitchen,08/11/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Priya Patel,Ancoats,FOH,08/11/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Liam O'Connor,Ancoats,FOH,08/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Sofia Rossi,Ancoats,Barista,08/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Aisha Khan,Northern Quarter,Barista,09/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Tom Bradley,Northern Quarter,Barista,09/11/2026,07:30,15:45,0:30,7.75,£14.50,£126.98,Approved
+Priya Patel,Northern Quarter,Kitchen,09/11/2026,07:30,15:00,0:30,7.00,£14.50,£114.69,Approved
+Liam O'Connor,Northern Quarter,FOH,09/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Sofia Rossi,Northern Quarter,Barista,09/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Mei Chen,Ancoats,Barista,09/11/2026,06:45,15:00,0:30,7.75,£12.71,£111.31,Approved
+Callum Reid,Ancoats,Kitchen,09/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Hannah Walsh,Ancoats,FOH,09/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Ollie Grant,Ancoats,Barista,09/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Tom Bradley,Northern Quarter,Barista,10/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Priya Patel,Northern Quarter,Barista,10/11/2026,07:30,15:30,0:30,7.50,£14.50,£122.89,Approved
+Liam O'Connor,Northern Quarter,Kitchen,10/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Sofia Rossi,Northern Quarter,FOH,10/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Jake Turner,Northern Quarter,Barista,10/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Callum Reid,Ancoats,Barista,10/11/2026,06:45,15:00,0:30,7.75,£12.71,£111.31,Approved
+Hannah Walsh,Ancoats,Kitchen,10/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Ancoats,FOH,10/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Zara Ahmed,Ancoats,Barista,10/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Priya Patel,Northern Quarter,Barista,11/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Liam O'Connor,Northern Quarter,Barista,11/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Sofia Rossi,Northern Quarter,Kitchen,11/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Jake Turner,Northern Quarter,FOH,11/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Mei Chen,Northern Quarter,Barista,11/11/2026,13:00,18:15,0:00,5.25,£12.71,£75.40,Approved
+Hannah Walsh,Ancoats,Barista,11/11/2026,06:45,15:00,0:30,7.75,£12.71,£111.31,Approved
+Ollie Grant,Ancoats,Kitchen,11/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Zara Ahmed,Ancoats,FOH,11/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,11/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Liam O'Connor,Northern Quarter,Barista,12/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Sofia Rossi,Northern Quarter,Barista,12/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Jake Turner,Northern Quarter,Kitchen,12/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Mei Chen,Northern Quarter,FOH,12/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Callum Reid,Northern Quarter,Barista,12/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Ollie Grant,Ancoats,Barista,12/11/2026,06:45,15:00,0:30,7.75,£12.71,£111.31,Approved
+Zara Ahmed,Ancoats,Kitchen,12/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ben Hughes,Ancoats,FOH,12/11/2026,11:00,17:15,0:30,5.75,£12.71,£82.58,Approved
+Aisha Khan,Ancoats,Barista,12/11/2026,12:00,17:00,0:00,5.00,£14.50,£81.92,Approved
+Sofia Rossi,Northern Quarter,Barista,13/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Jake Turner,Northern Quarter,Barista,13/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Mei Chen,Northern Quarter,Kitchen,13/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Callum Reid,Northern Quarter,FOH,13/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Hannah Walsh,Northern Quarter,Barista,13/11/2026,13:00,18:15,0:00,5.25,£12.71,£75.40,Approved
+Zara Ahmed,Ancoats,Barista,13/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Ben Hughes,Ancoats,Kitchen,13/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Aisha Khan,Ancoats,FOH,13/11/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Tom Bradley,Ancoats,Barista,13/11/2026,12:00,17:00,0:00,5.00,£14.50,£81.92,Approved
+Jake Turner,Northern Quarter,Barista,14/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Mei Chen,Northern Quarter,Barista,14/11/2026,07:30,15:45,0:30,7.75,£12.71,£111.31,Approved
+Callum Reid,Northern Quarter,Kitchen,14/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Hannah Walsh,Northern Quarter,FOH,14/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Northern Quarter,Barista,14/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Zara Ahmed,Northern Quarter,FOH,14/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,14/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Aisha Khan,Ancoats,Kitchen,14/11/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Tom Bradley,Ancoats,FOH,14/11/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Priya Patel,Ancoats,FOH,14/11/2026,09:00,15:00,0:00,6.00,£14.50,£98.31,Approved
+Mei Chen,Northern Quarter,Barista,15/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Callum Reid,Northern Quarter,Barista,15/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Northern Quarter,Kitchen,15/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Ollie Grant,Northern Quarter,FOH,15/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Zara Ahmed,Northern Quarter,Barista,15/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Ben Hughes,Northern Quarter,FOH,15/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Aisha Khan,Northern Quarter,Barista,15/11/2026,12:00,18:00,0:00,6.00,£14.50,£98.31,Approved
+Aisha Khan,Ancoats,Barista,15/11/2026,06:45,14:45,0:30,7.50,£14.50,£122.89,Approved
+Tom Bradley,Ancoats,Kitchen,15/11/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Priya Patel,Ancoats,FOH,15/11/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Liam O'Connor,Ancoats,FOH,15/11/2026,09:00,15:15,0:30,5.75,£12.71,£82.58,Approved
+Sofia Rossi,Ancoats,Barista,15/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Aisha Khan,Northern Quarter,Barista,16/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Tom Bradley,Northern Quarter,Barista,16/11/2026,07:30,15:45,0:30,7.75,£14.50,£126.98,Approved
+Priya Patel,Northern Quarter,Kitchen,16/11/2026,07:30,15:00,0:30,7.00,£14.50,£114.69,Approved
+Liam O'Connor,Northern Quarter,FOH,16/11/2026,11:00,18:15,0:30,6.75,£12.71,£96.95,Approved
+Sofia Rossi,Northern Quarter,Barista,16/11/2026,13:00,18:15,0:00,5.25,£12.71,£75.40,Approved
+Mei Chen,Ancoats,Barista,16/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Callum Reid,Ancoats,Kitchen,16/11/2026,08:00,15:15,0:30,6.75,£12.71,£96.95,Approved
+Hannah Walsh,Ancoats,FOH,16/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Ollie Grant,Ancoats,Barista,16/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Tom Bradley,Northern Quarter,Barista,17/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Priya Patel,Northern Quarter,Barista,17/11/2026,07:30,15:45,0:30,7.75,£14.50,£126.98,Approved
+Liam O'Connor,Northern Quarter,Kitchen,17/11/2026,07:30,15:15,0:30,7.25,£12.71,£104.13,Approved
+Sofia Rossi,Northern Quarter,FOH,17/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Jake Turner,Northern Quarter,Barista,17/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Callum Reid,Ancoats,Barista,17/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Ancoats,Kitchen,17/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Ancoats,FOH,17/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Zara Ahmed,Ancoats,Barista,17/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Priya Patel,Northern Quarter,Barista,18/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Liam O'Connor,Northern Quarter,Barista,18/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Sofia Rossi,Northern Quarter,Kitchen,18/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Jake Turner,Northern Quarter,FOH,18/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Mei Chen,Northern Quarter,Barista,18/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Hannah Walsh,Ancoats,Barista,18/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Ollie Grant,Ancoats,Kitchen,18/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Zara Ahmed,Ancoats,FOH,18/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,18/11/2026,12:00,17:15,0:00,5.25,£12.71,£75.40,Approved
+Liam O'Connor,Northern Quarter,Barista,19/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Sofia Rossi,Northern Quarter,Barista,19/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Jake Turner,Northern Quarter,Kitchen,19/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Mei Chen,Northern Quarter,FOH,19/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Callum Reid,Northern Quarter,Barista,19/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Ollie Grant,Ancoats,Barista,19/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Zara Ahmed,Ancoats,Kitchen,19/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ben Hughes,Ancoats,FOH,19/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Aisha Khan,Ancoats,Barista,19/11/2026,12:00,17:00,0:00,5.00,£14.50,£81.92,Approved
+Sofia Rossi,Northern Quarter,Barista,20/11/2026,06:45,15:30,0:30,8.25,£12.71,£118.49,Approved
+Jake Turner,Northern Quarter,Barista,20/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Mei Chen,Northern Quarter,Kitchen,20/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Callum Reid,Northern Quarter,FOH,20/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Hannah Walsh,Northern Quarter,Barista,20/11/2026,13:00,18:15,0:00,5.25,£12.71,£75.40,Approved
+Zara Ahmed,Ancoats,Barista,20/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Ben Hughes,Ancoats,Kitchen,20/11/2026,08:00,15:15,0:30,6.75,£12.71,£96.95,Approved
+Aisha Khan,Ancoats,FOH,20/11/2026,11:00,17:15,0:30,5.75,£14.50,£94.21,Approved
+Tom Bradley,Ancoats,Barista,20/11/2026,12:00,17:00,0:00,5.00,£14.50,£81.92,Approved
+Jake Turner,Northern Quarter,Barista,21/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Mei Chen,Northern Quarter,Barista,21/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Callum Reid,Northern Quarter,Kitchen,21/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Hannah Walsh,Northern Quarter,FOH,21/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Northern Quarter,Barista,21/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Zara Ahmed,Northern Quarter,FOH,21/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,21/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Aisha Khan,Ancoats,Kitchen,21/11/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Tom Bradley,Ancoats,FOH,21/11/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Priya Patel,Ancoats,FOH,21/11/2026,09:00,15:00,0:00,6.00,£14.50,£98.31,Approved
+Mei Chen,Northern Quarter,Barista,22/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Callum Reid,Northern Quarter,Barista,22/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Northern Quarter,Kitchen,22/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Ollie Grant,Northern Quarter,FOH,22/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Zara Ahmed,Northern Quarter,Barista,22/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Ben Hughes,Northern Quarter,FOH,22/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Aisha Khan,Northern Quarter,Barista,22/11/2026,12:00,18:15,0:30,5.75,£14.50,£94.21,Approved
+Aisha Khan,Ancoats,Barista,22/11/2026,06:45,14:45,0:30,7.50,£14.50,£122.89,Approved
+Tom Bradley,Ancoats,Kitchen,22/11/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Priya Patel,Ancoats,FOH,22/11/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Liam O'Connor,Ancoats,FOH,22/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Sofia Rossi,Ancoats,Barista,22/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Aisha Khan,Northern Quarter,Barista,23/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Tom Bradley,Northern Quarter,Barista,23/11/2026,07:30,15:30,0:30,7.50,£14.50,£122.89,Approved
+Priya Patel,Northern Quarter,Kitchen,23/11/2026,07:30,15:00,0:30,7.00,£14.50,£114.69,Approved
+Liam O'Connor,Northern Quarter,FOH,23/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Sofia Rossi,Northern Quarter,Barista,23/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Mei Chen,Ancoats,Barista,23/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Callum Reid,Ancoats,Kitchen,23/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Hannah Walsh,Ancoats,FOH,23/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Ollie Grant,Ancoats,Barista,23/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Tom Bradley,Northern Quarter,Barista,24/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Priya Patel,Northern Quarter,Barista,24/11/2026,07:30,15:30,0:30,7.50,£14.50,£122.89,Approved
+Liam O'Connor,Northern Quarter,Kitchen,24/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Sofia Rossi,Northern Quarter,FOH,24/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Jake Turner,Northern Quarter,Barista,24/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Callum Reid,Ancoats,Barista,24/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Ancoats,Kitchen,24/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Ancoats,FOH,24/11/2026,11:00,17:00,0:00,6.00,£12.71,£86.17,Approved
+Zara Ahmed,Ancoats,Barista,24/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Priya Patel,Northern Quarter,Barista,25/11/2026,06:45,15:15,0:30,8.00,£14.50,£131.08,Approved
+Liam O'Connor,Northern Quarter,Barista,25/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Sofia Rossi,Northern Quarter,Kitchen,25/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Jake Turner,Northern Quarter,FOH,25/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Mei Chen,Northern Quarter,Barista,25/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Hannah Walsh,Ancoats,Barista,25/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Ollie Grant,Ancoats,Kitchen,25/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Zara Ahmed,Ancoats,FOH,25/11/2026,11:00,17:15,0:30,5.75,£12.71,£82.58,Approved
+Ben Hughes,Ancoats,Barista,25/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved
+Liam O'Connor,Northern Quarter,Barista,26/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Sofia Rossi,Northern Quarter,Barista,26/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Jake Turner,Northern Quarter,Kitchen,26/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Mei Chen,Northern Quarter,FOH,26/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Callum Reid,Northern Quarter,Barista,26/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Ollie Grant,Ancoats,Barista,26/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Zara Ahmed,Ancoats,Kitchen,26/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Ben Hughes,Ancoats,FOH,26/11/2026,11:00,17:15,0:30,5.75,£12.71,£82.58,Approved
+Aisha Khan,Ancoats,Barista,26/11/2026,12:00,17:00,0:00,5.00,£14.50,£81.92,Approved
+Sofia Rossi,Northern Quarter,Barista,27/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Jake Turner,Northern Quarter,Barista,27/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Mei Chen,Northern Quarter,Kitchen,27/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Callum Reid,Northern Quarter,FOH,27/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Hannah Walsh,Northern Quarter,Barista,27/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Zara Ahmed,Ancoats,Barista,27/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Ben Hughes,Ancoats,Kitchen,27/11/2026,08:00,15:00,0:30,6.50,£12.71,£93.35,Approved
+Aisha Khan,Ancoats,FOH,27/11/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Tom Bradley,Ancoats,Barista,27/11/2026,12:00,17:00,0:00,5.00,£14.50,£81.92,Approved
+Jake Turner,Northern Quarter,Barista,28/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Mei Chen,Northern Quarter,Barista,28/11/2026,07:30,15:45,0:30,7.75,£12.71,£111.31,Approved
+Callum Reid,Northern Quarter,Kitchen,28/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Hannah Walsh,Northern Quarter,FOH,28/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Ollie Grant,Northern Quarter,Barista,28/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Zara Ahmed,Northern Quarter,FOH,28/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Ben Hughes,Ancoats,Barista,28/11/2026,06:45,14:45,0:30,7.50,£12.71,£107.72,Approved
+Aisha Khan,Ancoats,Kitchen,28/11/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Tom Bradley,Ancoats,FOH,28/11/2026,11:00,17:15,0:30,5.75,£14.50,£94.21,Approved
+Priya Patel,Ancoats,FOH,28/11/2026,09:00,15:00,0:00,6.00,£14.50,£98.31,Approved
+Mei Chen,Northern Quarter,Barista,29/11/2026,06:45,15:15,0:30,8.00,£12.71,£114.90,Approved
+Callum Reid,Northern Quarter,Barista,29/11/2026,07:30,15:30,0:30,7.50,£12.71,£107.72,Approved
+Hannah Walsh,Northern Quarter,Kitchen,29/11/2026,07:30,15:00,0:30,7.00,£12.71,£100.54,Approved
+Ollie Grant,Northern Quarter,FOH,29/11/2026,11:00,18:00,0:30,6.50,£12.71,£93.35,Approved
+Zara Ahmed,Northern Quarter,Barista,29/11/2026,13:00,18:00,0:00,5.00,£12.71,£71.81,Approved
+Ben Hughes,Northern Quarter,FOH,29/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Aisha Khan,Northern Quarter,Barista,29/11/2026,12:00,18:15,0:30,5.75,£14.50,£94.21,Approved
+Aisha Khan,Ancoats,Barista,29/11/2026,06:45,14:45,0:30,7.50,£14.50,£122.89,Approved
+Tom Bradley,Ancoats,Kitchen,29/11/2026,08:00,15:00,0:30,6.50,£14.50,£106.50,Approved
+Priya Patel,Ancoats,FOH,29/11/2026,11:00,17:00,0:00,6.00,£14.50,£98.31,Approved
+Liam O'Connor,Ancoats,FOH,29/11/2026,09:00,15:00,0:00,6.00,£12.71,£86.17,Approved
+Sofia Rossi,Ancoats,Barista,29/11/2026,12:00,17:00,0:00,5.00,£12.71,£71.81,Approved

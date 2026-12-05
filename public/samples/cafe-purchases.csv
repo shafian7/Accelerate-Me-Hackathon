@@ -1,0 +1,433 @@
+Date,Supplier,Item,Category,Qty,Unit,Total (ex VAT),Type
+19/10/2026,Cotton's Dairy,Whole milk,Dairy,78,2L,144.30,Purchase
+19/10/2026,Cotton's Dairy,Oat milk,Dairy,41,1L,65.60,Purchase
+19/10/2026,Pollen Bakery,Croissant,Bakery,91,each,77.35,Purchase
+19/10/2026,Pollen Bakery,Pain au chocolat,Bakery,48,each,45.60,Purchase
+19/10/2026,Pollen Bakery,Sourdough loaf,Bakery,26,each,67.60,Purchase
+19/10/2026,Booker,Avocados,Produce,7,case of 20,115.50,Purchase
+19/10/2026,Booker,Halloumi,Chilled,20,1kg,196.00,Purchase
+19/10/2026,Booker,Free-range eggs,Chilled,10,tray of 30,72.00,Purchase
+19/10/2026,Booker,Oranges for juicing,Produce,6,15kg box,84.00,Purchase
+19/10/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+19/10/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+19/10/2026,Booker,Cleaning & sundries,Sundries,1,order,95.00,Purchase
+19/10/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+19/10/2026,,Croissant,Bakery,12,each,10.20,Waste
+19/10/2026,,Pain au chocolat,Bakery,5,each,4.75,Waste
+19/10/2026,,Banana bread,Cakes,7,slice,6.30,Waste
+19/10/2026,,Whole milk,Dairy,2,2L,3.90,Waste
+19/10/2026,,Avocados,Produce,6,each,4.98,Waste
+19/10/2026,,Soup,Food,3,portion,3.60,Waste
+20/10/2026,Ancoats Coffee Roasters,Espresso blend,Coffee,29,1kg,638.00,Purchase
+20/10/2026,Pollen Bakery,Croissant,Bakery,90,each,76.50,Purchase
+20/10/2026,Pollen Bakery,Pain au chocolat,Bakery,46,each,43.70,Purchase
+20/10/2026,Booker,Soft drinks & juices,Drinks,13,case,175.50,Purchase
+20/10/2026,,Croissant,Bakery,16,each,13.60,Waste
+20/10/2026,,Pain au chocolat,Bakery,7,each,6.65,Waste
+20/10/2026,,Banana bread,Cakes,6,slice,5.40,Waste
+20/10/2026,,Avocados,Produce,4,each,3.32,Waste
+20/10/2026,,Soup,Food,4,portion,4.80,Waste
+21/10/2026,Cotton's Dairy,Whole milk,Dairy,70,2L,129.50,Purchase
+21/10/2026,Pollen Bakery,Croissant,Bakery,106,each,90.10,Purchase
+21/10/2026,Pollen Bakery,Pain au chocolat,Bakery,43,each,40.85,Purchase
+21/10/2026,Pollen Bakery,Sourdough loaf,Bakery,28,each,72.80,Purchase
+21/10/2026,Booker,Soup ingredients,Produce,5,batch,90.00,Purchase
+21/10/2026,Vegware,Takeaway cups & lids,Packaging,1,case of 1000,168.00,Purchase
+21/10/2026,,Croissant,Bakery,14,each,11.90,Waste
+21/10/2026,,Pain au chocolat,Bakery,6,each,5.70,Waste
+21/10/2026,,Soup,Food,8,portion,9.60,Waste
+22/10/2026,Cotton's Dairy,Oat milk,Dairy,51,1L,81.60,Purchase
+22/10/2026,Pollen Bakery,Croissant,Bakery,100,each,85.00,Purchase
+22/10/2026,Pollen Bakery,Pain au chocolat,Bakery,42,each,39.90,Purchase
+22/10/2026,Booker,Avocados,Produce,8,case of 20,132.00,Purchase
+22/10/2026,Booker,Halloumi,Chilled,16,1kg,156.80,Purchase
+22/10/2026,Booker,Free-range eggs,Chilled,10,tray of 30,72.00,Purchase
+22/10/2026,Booker,Oranges for juicing,Produce,7,15kg box,98.00,Purchase
+22/10/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+22/10/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+22/10/2026,,Croissant,Bakery,12,each,10.20,Waste
+22/10/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+23/10/2026,Cotton's Dairy,Whole milk,Dairy,79,2L,146.15,Purchase
+23/10/2026,Pollen Bakery,Croissant,Bakery,98,each,83.30,Purchase
+23/10/2026,Pollen Bakery,Pain au chocolat,Bakery,40,each,38.00,Purchase
+23/10/2026,Pollen Bakery,Sourdough loaf,Bakery,24,each,62.40,Purchase
+23/10/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+23/10/2026,Booker,Soft drinks & juices,Drinks,11,case,148.50,Purchase
+23/10/2026,,Croissant,Bakery,8,each,6.80,Waste
+23/10/2026,,Pain au chocolat,Bakery,7,each,6.65,Waste
+23/10/2026,,Banana bread,Cakes,5,slice,4.50,Waste
+23/10/2026,,Whole milk,Dairy,2,2L,3.90,Waste
+23/10/2026,,Avocados,Produce,6,each,4.98,Waste
+24/10/2026,Pollen Bakery,Croissant,Bakery,108,each,91.80,Purchase
+24/10/2026,Pollen Bakery,Pain au chocolat,Bakery,42,each,39.90,Purchase
+24/10/2026,Pollen Bakery,Sourdough loaf,Bakery,28,each,72.80,Purchase
+24/10/2026,,Croissant,Bakery,16,each,13.60,Waste
+24/10/2026,,Pain au chocolat,Bakery,9,each,8.55,Waste
+24/10/2026,,Banana bread,Cakes,5,slice,4.50,Waste
+24/10/2026,,Avocados,Produce,4,each,3.32,Waste
+25/10/2026,Pollen Bakery,Croissant,Bakery,105,each,89.25,Purchase
+25/10/2026,Pollen Bakery,Pain au chocolat,Bakery,45,each,42.75,Purchase
+25/10/2026,,Croissant,Bakery,10,each,8.50,Waste
+25/10/2026,,Pain au chocolat,Bakery,7,each,6.65,Waste
+25/10/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+25/10/2026,,Whole milk,Dairy,3,2L,5.85,Waste
+25/10/2026,,Soup,Food,9,portion,10.80,Waste
+26/10/2026,Cotton's Dairy,Whole milk,Dairy,63,2L,116.55,Purchase
+26/10/2026,Cotton's Dairy,Oat milk,Dairy,50,1L,80.00,Purchase
+26/10/2026,Pollen Bakery,Croissant,Bakery,98,each,83.30,Purchase
+26/10/2026,Pollen Bakery,Pain au chocolat,Bakery,48,each,45.60,Purchase
+26/10/2026,Pollen Bakery,Sourdough loaf,Bakery,25,each,65.00,Purchase
+26/10/2026,Booker,Avocados,Produce,8,case of 20,132.00,Purchase
+26/10/2026,Booker,Halloumi,Chilled,18,1kg,176.40,Purchase
+26/10/2026,Booker,Free-range eggs,Chilled,8,tray of 30,57.60,Purchase
+26/10/2026,Booker,Oranges for juicing,Produce,6,15kg box,84.00,Purchase
+26/10/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+26/10/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+26/10/2026,Booker,Cleaning & sundries,Sundries,1,order,95.00,Purchase
+26/10/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+26/10/2026,,Croissant,Bakery,12,each,10.20,Waste
+26/10/2026,,Pain au chocolat,Bakery,4,each,3.80,Waste
+26/10/2026,,Whole milk,Dairy,2,2L,3.90,Waste
+26/10/2026,,Avocados,Produce,3,each,2.49,Waste
+27/10/2026,Ancoats Coffee Roasters,Espresso blend,Coffee,33,1kg,726.00,Purchase
+27/10/2026,Pollen Bakery,Croissant,Bakery,90,each,76.50,Purchase
+27/10/2026,Pollen Bakery,Pain au chocolat,Bakery,39,each,37.05,Purchase
+27/10/2026,Booker,Soft drinks & juices,Drinks,13,case,175.50,Purchase
+27/10/2026,,Croissant,Bakery,12,each,10.20,Waste
+27/10/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+27/10/2026,,Avocados,Produce,8,each,6.64,Waste
+27/10/2026,,Soup,Food,3,portion,3.60,Waste
+28/10/2026,Cotton's Dairy,Whole milk,Dairy,62,2L,114.70,Purchase
+28/10/2026,Pollen Bakery,Croissant,Bakery,97,each,82.45,Purchase
+28/10/2026,Pollen Bakery,Pain au chocolat,Bakery,49,each,46.55,Purchase
+28/10/2026,Pollen Bakery,Sourdough loaf,Bakery,27,each,70.20,Purchase
+28/10/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+28/10/2026,Vegware,Takeaway cups & lids,Packaging,1,case of 1000,168.00,Purchase
+28/10/2026,,Croissant,Bakery,14,each,11.90,Waste
+28/10/2026,,Pain au chocolat,Bakery,7,each,6.65,Waste
+28/10/2026,,Banana bread,Cakes,7,slice,6.30,Waste
+28/10/2026,,Soup,Food,8,portion,9.60,Waste
+29/10/2026,Cotton's Dairy,Oat milk,Dairy,54,1L,86.40,Purchase
+29/10/2026,Pollen Bakery,Croissant,Bakery,105,each,89.25,Purchase
+29/10/2026,Pollen Bakery,Pain au chocolat,Bakery,39,each,37.05,Purchase
+29/10/2026,Booker,Avocados,Produce,6,case of 20,99.00,Purchase
+29/10/2026,Booker,Halloumi,Chilled,19,1kg,186.20,Purchase
+29/10/2026,Booker,Free-range eggs,Chilled,9,tray of 30,64.80,Purchase
+29/10/2026,Booker,Oranges for juicing,Produce,6,15kg box,84.00,Purchase
+29/10/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+29/10/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+29/10/2026,,Croissant,Bakery,11,each,9.35,Waste
+29/10/2026,,Pain au chocolat,Bakery,8,each,7.60,Waste
+29/10/2026,,Banana bread,Cakes,7,slice,6.30,Waste
+29/10/2026,,Soup,Food,6,portion,7.20,Waste
+30/10/2026,Cotton's Dairy,Whole milk,Dairy,66,2L,122.10,Purchase
+30/10/2026,Pollen Bakery,Croissant,Bakery,108,each,91.80,Purchase
+30/10/2026,Pollen Bakery,Pain au chocolat,Bakery,39,each,37.05,Purchase
+30/10/2026,Pollen Bakery,Sourdough loaf,Bakery,25,each,65.00,Purchase
+30/10/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+30/10/2026,Booker,Soft drinks & juices,Drinks,14,case,189.00,Purchase
+30/10/2026,,Croissant,Bakery,6,each,5.10,Waste
+30/10/2026,,Pain au chocolat,Bakery,5,each,4.75,Waste
+30/10/2026,,Banana bread,Cakes,5,slice,4.50,Waste
+30/10/2026,,Soup,Food,9,portion,10.80,Waste
+31/10/2026,Pollen Bakery,Croissant,Bakery,101,each,85.85,Purchase
+31/10/2026,Pollen Bakery,Pain au chocolat,Bakery,41,each,38.95,Purchase
+31/10/2026,Pollen Bakery,Sourdough loaf,Bakery,24,each,62.40,Purchase
+31/10/2026,,Croissant,Bakery,14,each,11.90,Waste
+31/10/2026,,Pain au chocolat,Bakery,3,each,2.85,Waste
+31/10/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+31/10/2026,,Soup,Food,6,portion,7.20,Waste
+01/11/2026,Pollen Bakery,Croissant,Bakery,98,each,83.30,Purchase
+01/11/2026,Pollen Bakery,Pain au chocolat,Bakery,42,each,39.90,Purchase
+01/11/2026,,Croissant,Bakery,13,each,11.05,Waste
+01/11/2026,,Pain au chocolat,Bakery,8,each,7.60,Waste
+01/11/2026,,Whole milk,Dairy,2,2L,3.90,Waste
+02/11/2026,Cotton's Dairy,Whole milk,Dairy,66,2L,122.10,Purchase
+02/11/2026,Cotton's Dairy,Oat milk,Dairy,45,1L,72.00,Purchase
+02/11/2026,Pollen Bakery,Croissant,Bakery,98,each,83.30,Purchase
+02/11/2026,Pollen Bakery,Pain au chocolat,Bakery,41,each,38.95,Purchase
+02/11/2026,Pollen Bakery,Sourdough loaf,Bakery,24,each,62.40,Purchase
+02/11/2026,Booker,Avocados,Produce,8,case of 20,132.00,Purchase
+02/11/2026,Booker,Halloumi,Chilled,18,1kg,176.40,Purchase
+02/11/2026,Booker,Free-range eggs,Chilled,8,tray of 30,57.60,Purchase
+02/11/2026,Booker,Oranges for juicing,Produce,6,15kg box,84.00,Purchase
+02/11/2026,Booker,Soup ingredients,Produce,5,batch,90.00,Purchase
+02/11/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+02/11/2026,Booker,Cleaning & sundries,Sundries,1,order,95.00,Purchase
+02/11/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+02/11/2026,,Croissant,Bakery,16,each,13.60,Waste
+02/11/2026,,Pain au chocolat,Bakery,6,each,5.70,Waste
+02/11/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+02/11/2026,,Avocados,Produce,9,each,7.47,Waste
+03/11/2026,Ancoats Coffee Roasters,Espresso blend,Coffee,33,1kg,726.00,Purchase
+03/11/2026,Pollen Bakery,Croissant,Bakery,101,each,85.85,Purchase
+03/11/2026,Pollen Bakery,Pain au chocolat,Bakery,42,each,39.90,Purchase
+03/11/2026,Booker,Soft drinks & juices,Drinks,14,case,189.00,Purchase
+03/11/2026,,Croissant,Bakery,6,each,5.10,Waste
+03/11/2026,,Pain au chocolat,Bakery,3,each,2.85,Waste
+03/11/2026,,Banana bread,Cakes,3,slice,2.70,Waste
+03/11/2026,,Whole milk,Dairy,3,2L,5.85,Waste
+03/11/2026,,Avocados,Produce,9,each,7.47,Waste
+03/11/2026,,Soup,Food,5,portion,6.00,Waste
+04/11/2026,Cotton's Dairy,Whole milk,Dairy,66,2L,122.10,Purchase
+04/11/2026,Pollen Bakery,Croissant,Bakery,95,each,80.75,Purchase
+04/11/2026,Pollen Bakery,Pain au chocolat,Bakery,40,each,38.00,Purchase
+04/11/2026,Pollen Bakery,Sourdough loaf,Bakery,28,each,72.80,Purchase
+04/11/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+04/11/2026,Vegware,Takeaway cups & lids,Packaging,1,case of 1000,168.00,Purchase
+04/11/2026,,Croissant,Bakery,10,each,8.50,Waste
+04/11/2026,,Pain au chocolat,Bakery,7,each,6.65,Waste
+04/11/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+04/11/2026,,Whole milk,Dairy,4,2L,7.80,Waste
+04/11/2026,,Avocados,Produce,4,each,3.32,Waste
+04/11/2026,,Soup,Food,3,portion,3.60,Waste
+05/11/2026,Cotton's Dairy,Oat milk,Dairy,43,1L,68.80,Purchase
+05/11/2026,Pollen Bakery,Croissant,Bakery,81,each,68.85,Purchase
+05/11/2026,Pollen Bakery,Pain au chocolat,Bakery,46,each,43.70,Purchase
+05/11/2026,Booker,Avocados,Produce,6,case of 20,99.00,Purchase
+05/11/2026,Booker,Halloumi,Chilled,19,1kg,186.20,Purchase
+05/11/2026,Booker,Free-range eggs,Chilled,9,tray of 30,64.80,Purchase
+05/11/2026,Booker,Oranges for juicing,Produce,6,15kg box,84.00,Purchase
+05/11/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+05/11/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+05/11/2026,,Croissant,Bakery,12,each,10.20,Waste
+05/11/2026,,Pain au chocolat,Bakery,7,each,6.65,Waste
+05/11/2026,,Whole milk,Dairy,3,2L,5.85,Waste
+05/11/2026,,Avocados,Produce,4,each,3.32,Waste
+05/11/2026,,Soup,Food,5,portion,6.00,Waste
+06/11/2026,Cotton's Dairy,Whole milk,Dairy,69,2L,127.65,Purchase
+06/11/2026,Pollen Bakery,Croissant,Bakery,93,each,79.05,Purchase
+06/11/2026,Pollen Bakery,Pain au chocolat,Bakery,52,each,49.40,Purchase
+06/11/2026,Pollen Bakery,Sourdough loaf,Bakery,24,each,62.40,Purchase
+06/11/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+06/11/2026,Booker,Soft drinks & juices,Drinks,14,case,189.00,Purchase
+06/11/2026,,Croissant,Bakery,7,each,5.95,Waste
+06/11/2026,,Pain au chocolat,Bakery,6,each,5.70,Waste
+06/11/2026,,Banana bread,Cakes,7,slice,6.30,Waste
+06/11/2026,,Avocados,Produce,5,each,4.15,Waste
+07/11/2026,Pollen Bakery,Croissant,Bakery,93,each,79.05,Purchase
+07/11/2026,Pollen Bakery,Pain au chocolat,Bakery,41,each,38.95,Purchase
+07/11/2026,Pollen Bakery,Sourdough loaf,Bakery,24,each,62.40,Purchase
+07/11/2026,,Croissant,Bakery,11,each,9.35,Waste
+07/11/2026,,Pain au chocolat,Bakery,6,each,5.70,Waste
+08/11/2026,Pollen Bakery,Croissant,Bakery,108,each,91.80,Purchase
+08/11/2026,Pollen Bakery,Pain au chocolat,Bakery,44,each,41.80,Purchase
+08/11/2026,,Croissant,Bakery,14,each,11.90,Waste
+08/11/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+08/11/2026,,Whole milk,Dairy,3,2L,5.85,Waste
+08/11/2026,,Avocados,Produce,8,each,6.64,Waste
+08/11/2026,,Soup,Food,8,portion,9.60,Waste
+09/11/2026,Cotton's Dairy,Whole milk,Dairy,71,2L,149.10,Purchase
+09/11/2026,Cotton's Dairy,Oat milk,Dairy,51,1L,81.60,Purchase
+09/11/2026,Pollen Bakery,Croissant,Bakery,100,each,85.00,Purchase
+09/11/2026,Pollen Bakery,Pain au chocolat,Bakery,46,each,43.70,Purchase
+09/11/2026,Pollen Bakery,Sourdough loaf,Bakery,27,each,70.20,Purchase
+09/11/2026,Booker,Avocados,Produce,6,case of 20,99.00,Purchase
+09/11/2026,Booker,Halloumi,Chilled,20,1kg,196.00,Purchase
+09/11/2026,Booker,Free-range eggs,Chilled,8,tray of 30,57.60,Purchase
+09/11/2026,Booker,Oranges for juicing,Produce,7,15kg box,98.00,Purchase
+09/11/2026,Booker,Soup ingredients,Produce,5,batch,90.00,Purchase
+09/11/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+09/11/2026,Booker,Cleaning & sundries,Sundries,1,order,95.00,Purchase
+09/11/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+09/11/2026,,Croissant,Bakery,16,each,13.60,Waste
+09/11/2026,,Pain au chocolat,Bakery,4,each,3.80,Waste
+09/11/2026,,Avocados,Produce,7,each,5.81,Waste
+09/11/2026,,Soup,Food,9,portion,10.80,Waste
+10/11/2026,Ancoats Coffee Roasters,Espresso blend,Coffee,30,1kg,660.00,Purchase
+10/11/2026,Pollen Bakery,Croissant,Bakery,101,each,85.85,Purchase
+10/11/2026,Pollen Bakery,Pain au chocolat,Bakery,40,each,38.00,Purchase
+10/11/2026,Booker,Soft drinks & juices,Drinks,14,case,189.00,Purchase
+10/11/2026,,Croissant,Bakery,13,each,11.05,Waste
+10/11/2026,,Pain au chocolat,Bakery,8,each,7.60,Waste
+10/11/2026,,Whole milk,Dairy,4,2L,7.80,Waste
+11/11/2026,Cotton's Dairy,Whole milk,Dairy,61,2L,128.10,Purchase
+11/11/2026,Pollen Bakery,Croissant,Bakery,91,each,77.35,Purchase
+11/11/2026,Pollen Bakery,Pain au chocolat,Bakery,43,each,40.85,Purchase
+11/11/2026,Pollen Bakery,Sourdough loaf,Bakery,25,each,65.00,Purchase
+11/11/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+11/11/2026,Vegware,Takeaway cups & lids,Packaging,1,case of 1000,168.00,Purchase
+11/11/2026,,Croissant,Bakery,12,each,10.20,Waste
+11/11/2026,,Pain au chocolat,Bakery,3,each,2.85,Waste
+11/11/2026,,Banana bread,Cakes,5,slice,4.50,Waste
+12/11/2026,Cotton's Dairy,Oat milk,Dairy,51,1L,81.60,Purchase
+12/11/2026,Pollen Bakery,Croissant,Bakery,104,each,88.40,Purchase
+12/11/2026,Pollen Bakery,Pain au chocolat,Bakery,40,each,38.00,Purchase
+12/11/2026,Booker,Avocados,Produce,7,case of 20,115.50,Purchase
+12/11/2026,Booker,Halloumi,Chilled,17,1kg,180.20,Purchase
+12/11/2026,Booker,Free-range eggs,Chilled,9,tray of 30,64.80,Purchase
+12/11/2026,Booker,Oranges for juicing,Produce,6,15kg box,84.00,Purchase
+12/11/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+12/11/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+12/11/2026,,Croissant,Bakery,7,each,5.95,Waste
+12/11/2026,,Pain au chocolat,Bakery,9,each,8.55,Waste
+12/11/2026,,Banana bread,Cakes,6,slice,5.40,Waste
+12/11/2026,,Soup,Food,9,portion,10.80,Waste
+13/11/2026,Cotton's Dairy,Whole milk,Dairy,75,2L,157.50,Purchase
+13/11/2026,Pollen Bakery,Croissant,Bakery,99,each,84.15,Purchase
+13/11/2026,Pollen Bakery,Pain au chocolat,Bakery,41,each,38.95,Purchase
+13/11/2026,Pollen Bakery,Sourdough loaf,Bakery,27,each,70.20,Purchase
+13/11/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+13/11/2026,Booker,Soft drinks & juices,Drinks,13,case,175.50,Purchase
+13/11/2026,,Croissant,Bakery,16,each,13.60,Waste
+13/11/2026,,Pain au chocolat,Bakery,6,each,5.70,Waste
+13/11/2026,,Whole milk,Dairy,4,2L,7.80,Waste
+13/11/2026,,Avocados,Produce,7,each,5.81,Waste
+13/11/2026,,Soup,Food,4,portion,4.80,Waste
+14/11/2026,Pollen Bakery,Croissant,Bakery,89,each,75.65,Purchase
+14/11/2026,Pollen Bakery,Pain au chocolat,Bakery,39,each,37.05,Purchase
+14/11/2026,Pollen Bakery,Sourdough loaf,Bakery,28,each,72.80,Purchase
+14/11/2026,,Croissant,Bakery,14,each,11.90,Waste
+14/11/2026,,Pain au chocolat,Bakery,5,each,4.75,Waste
+14/11/2026,,Banana bread,Cakes,6,slice,5.40,Waste
+14/11/2026,,Whole milk,Dairy,2,2L,3.90,Waste
+14/11/2026,,Soup,Food,4,portion,4.80,Waste
+15/11/2026,Pollen Bakery,Croissant,Bakery,98,each,83.30,Purchase
+15/11/2026,Pollen Bakery,Pain au chocolat,Bakery,51,each,48.45,Purchase
+15/11/2026,,Croissant,Bakery,13,each,11.05,Waste
+15/11/2026,,Pain au chocolat,Bakery,5,each,4.75,Waste
+15/11/2026,,Avocados,Produce,6,each,4.98,Waste
+16/11/2026,Cotton's Dairy,Whole milk,Dairy,70,2L,147.00,Purchase
+16/11/2026,Cotton's Dairy,Oat milk,Dairy,46,1L,73.60,Purchase
+16/11/2026,Pollen Bakery,Croissant,Bakery,102,each,86.70,Purchase
+16/11/2026,Pollen Bakery,Pain au chocolat,Bakery,45,each,42.75,Purchase
+16/11/2026,Pollen Bakery,Sourdough loaf,Bakery,25,each,65.00,Purchase
+16/11/2026,Booker,Avocados,Produce,7,case of 20,115.50,Purchase
+16/11/2026,Booker,Halloumi,Chilled,17,1kg,180.20,Purchase
+16/11/2026,Booker,Free-range eggs,Chilled,9,tray of 30,64.80,Purchase
+16/11/2026,Booker,Oranges for juicing,Produce,6,15kg box,84.00,Purchase
+16/11/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+16/11/2026,Booker,Bacon & sausages,Chilled,5,case,160.00,Purchase
+16/11/2026,Booker,Cleaning & sundries,Sundries,1,order,95.00,Purchase
+16/11/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+16/11/2026,,Croissant,Bakery,14,each,11.90,Waste
+16/11/2026,,Pain au chocolat,Bakery,4,each,3.80,Waste
+16/11/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+16/11/2026,,Whole milk,Dairy,4,2L,7.80,Waste
+16/11/2026,,Soup,Food,4,portion,4.80,Waste
+17/11/2026,Ancoats Coffee Roasters,Espresso blend,Coffee,31,1kg,682.00,Purchase
+17/11/2026,Pollen Bakery,Croissant,Bakery,107,each,90.95,Purchase
+17/11/2026,Pollen Bakery,Pain au chocolat,Bakery,46,each,43.70,Purchase
+17/11/2026,Booker,Soft drinks & juices,Drinks,11,case,148.50,Purchase
+17/11/2026,,Croissant,Bakery,10,each,8.50,Waste
+17/11/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+17/11/2026,,Whole milk,Dairy,2,2L,3.90,Waste
+17/11/2026,,Soup,Food,4,portion,4.80,Waste
+18/11/2026,Cotton's Dairy,Whole milk,Dairy,69,2L,144.90,Purchase
+18/11/2026,Pollen Bakery,Croissant,Bakery,90,each,76.50,Purchase
+18/11/2026,Pollen Bakery,Pain au chocolat,Bakery,50,each,47.50,Purchase
+18/11/2026,Pollen Bakery,Sourdough loaf,Bakery,23,each,59.80,Purchase
+18/11/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+18/11/2026,Vegware,Takeaway cups & lids,Packaging,1,case of 1000,168.00,Purchase
+18/11/2026,,Croissant,Bakery,6,each,5.10,Waste
+18/11/2026,,Pain au chocolat,Bakery,7,each,6.65,Waste
+18/11/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+18/11/2026,,Avocados,Produce,8,each,6.64,Waste
+19/11/2026,Cotton's Dairy,Oat milk,Dairy,47,1L,75.20,Purchase
+19/11/2026,Pollen Bakery,Croissant,Bakery,108,each,91.80,Purchase
+19/11/2026,Pollen Bakery,Pain au chocolat,Bakery,49,each,46.55,Purchase
+19/11/2026,Booker,Avocados,Produce,7,case of 20,115.50,Purchase
+19/11/2026,Booker,Halloumi,Chilled,16,1kg,169.60,Purchase
+19/11/2026,Booker,Free-range eggs,Chilled,8,tray of 30,57.60,Purchase
+19/11/2026,Booker,Oranges for juicing,Produce,6,15kg box,84.00,Purchase
+19/11/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+19/11/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+19/11/2026,,Croissant,Bakery,11,each,9.35,Waste
+19/11/2026,,Pain au chocolat,Bakery,5,each,4.75,Waste
+19/11/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+19/11/2026,,Whole milk,Dairy,4,2L,7.80,Waste
+19/11/2026,,Avocados,Produce,4,each,3.32,Waste
+19/11/2026,,Soup,Food,6,portion,7.20,Waste
+20/11/2026,Cotton's Dairy,Whole milk,Dairy,70,2L,147.00,Purchase
+20/11/2026,Pollen Bakery,Croissant,Bakery,91,each,77.35,Purchase
+20/11/2026,Pollen Bakery,Pain au chocolat,Bakery,42,each,39.90,Purchase
+20/11/2026,Pollen Bakery,Sourdough loaf,Bakery,29,each,75.40,Purchase
+20/11/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+20/11/2026,Booker,Soft drinks & juices,Drinks,13,case,175.50,Purchase
+20/11/2026,,Croissant,Bakery,12,each,10.20,Waste
+20/11/2026,,Banana bread,Cakes,7,slice,6.30,Waste
+20/11/2026,,Whole milk,Dairy,2,2L,3.90,Waste
+20/11/2026,,Avocados,Produce,8,each,6.64,Waste
+20/11/2026,,Soup,Food,8,portion,9.60,Waste
+21/11/2026,Pollen Bakery,Croissant,Bakery,95,each,80.75,Purchase
+21/11/2026,Pollen Bakery,Pain au chocolat,Bakery,41,each,38.95,Purchase
+21/11/2026,Pollen Bakery,Sourdough loaf,Bakery,24,each,62.40,Purchase
+21/11/2026,,Croissant,Bakery,11,each,9.35,Waste
+21/11/2026,,Pain au chocolat,Bakery,7,each,6.65,Waste
+21/11/2026,,Banana bread,Cakes,5,slice,4.50,Waste
+21/11/2026,,Whole milk,Dairy,2,2L,3.90,Waste
+22/11/2026,Pollen Bakery,Croissant,Bakery,93,each,79.05,Purchase
+22/11/2026,Pollen Bakery,Pain au chocolat,Bakery,40,each,38.00,Purchase
+22/11/2026,,Croissant,Bakery,8,each,6.80,Waste
+22/11/2026,,Pain au chocolat,Bakery,5,each,4.75,Waste
+22/11/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+22/11/2026,,Avocados,Produce,7,each,5.81,Waste
+23/11/2026,Cotton's Dairy,Whole milk,Dairy,60,2L,126.00,Purchase
+23/11/2026,Cotton's Dairy,Oat milk,Dairy,48,1L,76.80,Purchase
+23/11/2026,Pollen Bakery,Croissant,Bakery,98,each,83.30,Purchase
+23/11/2026,Pollen Bakery,Pain au chocolat,Bakery,46,each,43.70,Purchase
+23/11/2026,Pollen Bakery,Sourdough loaf,Bakery,28,each,72.80,Purchase
+23/11/2026,Booker,Avocados,Produce,8,case of 20,132.00,Purchase
+23/11/2026,Booker,Halloumi,Chilled,17,1kg,180.20,Purchase
+23/11/2026,Booker,Free-range eggs,Chilled,10,tray of 30,72.00,Purchase
+23/11/2026,Booker,Oranges for juicing,Produce,6,15kg box,84.00,Purchase
+23/11/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+23/11/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+23/11/2026,Booker,Cleaning & sundries,Sundries,1,order,95.00,Purchase
+23/11/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+23/11/2026,,Croissant,Bakery,14,each,11.90,Waste
+23/11/2026,,Pain au chocolat,Bakery,5,each,4.75,Waste
+23/11/2026,,Whole milk,Dairy,2,2L,3.90,Waste
+23/11/2026,,Soup,Food,4,portion,4.80,Waste
+24/11/2026,Ancoats Coffee Roasters,Espresso blend,Coffee,34,1kg,748.00,Purchase
+24/11/2026,Pollen Bakery,Croissant,Bakery,102,each,86.70,Purchase
+24/11/2026,Pollen Bakery,Pain au chocolat,Bakery,48,each,45.60,Purchase
+24/11/2026,Booker,Soft drinks & juices,Drinks,12,case,162.00,Purchase
+24/11/2026,,Croissant,Bakery,14,each,11.90,Waste
+24/11/2026,,Pain au chocolat,Bakery,8,each,7.60,Waste
+24/11/2026,,Banana bread,Cakes,7,slice,6.30,Waste
+24/11/2026,,Soup,Food,5,portion,6.00,Waste
+25/11/2026,Cotton's Dairy,Whole milk,Dairy,72,2L,151.20,Purchase
+25/11/2026,Pollen Bakery,Croissant,Bakery,97,each,82.45,Purchase
+25/11/2026,Pollen Bakery,Pain au chocolat,Bakery,44,each,41.80,Purchase
+25/11/2026,Pollen Bakery,Sourdough loaf,Bakery,23,each,59.80,Purchase
+25/11/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+25/11/2026,Vegware,Takeaway cups & lids,Packaging,1,case of 1000,168.00,Purchase
+25/11/2026,,Croissant,Bakery,11,each,9.35,Waste
+25/11/2026,,Pain au chocolat,Bakery,6,each,5.70,Waste
+25/11/2026,,Banana bread,Cakes,4,slice,3.60,Waste
+25/11/2026,,Whole milk,Dairy,3,2L,5.85,Waste
+25/11/2026,,Avocados,Produce,4,each,3.32,Waste
+25/11/2026,,Soup,Food,8,portion,9.60,Waste
+26/11/2026,Cotton's Dairy,Oat milk,Dairy,50,1L,80.00,Purchase
+26/11/2026,Pollen Bakery,Croissant,Bakery,101,each,85.85,Purchase
+26/11/2026,Pollen Bakery,Pain au chocolat,Bakery,42,each,39.90,Purchase
+26/11/2026,Booker,Avocados,Produce,8,case of 20,132.00,Purchase
+26/11/2026,Booker,Halloumi,Chilled,19,1kg,201.40,Purchase
+26/11/2026,Booker,Free-range eggs,Chilled,8,tray of 30,57.60,Purchase
+26/11/2026,Booker,Oranges for juicing,Produce,6,15kg box,84.00,Purchase
+26/11/2026,Booker,Bacon & sausages,Chilled,4,case,128.00,Purchase
+26/11/2026,Booker,Cake ingredients,Dry goods,1,order,140.00,Purchase
+26/11/2026,,Croissant,Bakery,15,each,12.75,Waste
+26/11/2026,,Pain au chocolat,Bakery,5,each,4.75,Waste
+26/11/2026,,Soup,Food,4,portion,4.80,Waste
+27/11/2026,Cotton's Dairy,Whole milk,Dairy,76,2L,159.60,Purchase
+27/11/2026,Pollen Bakery,Croissant,Bakery,83,each,70.55,Purchase
+27/11/2026,Pollen Bakery,Pain au chocolat,Bakery,41,each,38.95,Purchase
+27/11/2026,Pollen Bakery,Sourdough loaf,Bakery,25,each,65.00,Purchase
+27/11/2026,Booker,Soup ingredients,Produce,4,batch,72.00,Purchase
+27/11/2026,Booker,Soft drinks & juices,Drinks,11,case,148.50,Purchase
+27/11/2026,,Croissant,Bakery,16,each,13.60,Waste
+27/11/2026,,Pain au chocolat,Bakery,7,each,6.65,Waste
+27/11/2026,,Banana bread,Cakes,7,slice,6.30,Waste
+27/11/2026,,Soup,Food,6,portion,7.20,Waste
+28/11/2026,Pollen Bakery,Croissant,Bakery,107,each,90.95,Purchase
+28/11/2026,Pollen Bakery,Pain au chocolat,Bakery,51,each,48.45,Purchase
+28/11/2026,Pollen Bakery,Sourdough loaf,Bakery,27,each,70.20,Purchase
+28/11/2026,,Croissant,Bakery,12,each,10.20,Waste
+28/11/2026,,Pain au chocolat,Bakery,3,each,2.85,Waste
+29/11/2026,Pollen Bakery,Croissant,Bakery,104,each,88.40,Purchase
+29/11/2026,Pollen Bakery,Pain au chocolat,Bakery,42,each,39.90,Purchase
+29/11/2026,,Croissant,Bakery,15,each,12.75,Waste
+29/11/2026,,Pain au chocolat,Bakery,8,each,7.60,Waste
+29/11/2026,,Banana bread,Cakes,6,slice,5.40,Waste

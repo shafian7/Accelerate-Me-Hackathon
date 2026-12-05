@@ -1,0 +1,10 @@
+# Never upload local data or secrets; Vercel builds from source.
+data
+.env
+.env.*
+!.env.example
+.next
+.next-*
+*.tsbuildinfo
+.next-build
+.next-local

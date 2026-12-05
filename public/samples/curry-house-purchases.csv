@@ -1,0 +1,300 @@
+Date,Supplier,Item,Category,Qty,Unit,Total (ex VAT),Type
+10/10/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+10/10/2026,,Cooked rice,Food,12,portion,5.40,Waste
+10/10/2026,,Curry (end of night),Food,8,portion,16.80,Waste
+10/10/2026,,Naan dough,Food,7,portion,1.75,Waste
+10/10/2026,,Coriander & salad,Produce,9,bunch,5.40,Waste
+11/10/2026,,Cooked rice,Food,21,portion,9.45,Waste
+11/10/2026,,Curry (end of night),Food,10,portion,21.00,Waste
+11/10/2026,,Naan dough,Food,19,portion,4.75,Waste
+12/10/2026,Bestway,Basmati rice,Dry goods,6,20kg sack,168.00,Purchase
+12/10/2026,Bestway,Spices (assorted),Dry goods,1,order,180.00,Purchase
+12/10/2026,Bestway,Ghee & oil,Dry goods,1,order,150.00,Purchase
+12/10/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+12/10/2026,,Cooked rice,Food,15,portion,6.75,Waste
+12/10/2026,,Curry (end of night),Food,10,portion,21.00,Waste
+12/10/2026,,Naan dough,Food,10,portion,2.50,Waste
+12/10/2026,,Coriander & salad,Produce,9,bunch,5.40,Waste
+13/10/2026,Rusholme Halal Butchers,Chicken thigh,Meat,167,kg,868.40,Purchase
+13/10/2026,Rusholme Halal Butchers,Lamb leg,Meat,58,kg,667.00,Purchase
+13/10/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+13/10/2026,,Cooked rice,Food,11,portion,4.95,Waste
+13/10/2026,,Curry (end of night),Food,9,portion,18.90,Waste
+13/10/2026,,Naan dough,Food,13,portion,3.25,Waste
+13/10/2026,,Coriander & salad,Produce,7,bunch,4.20,Waste
+14/10/2026,Bestway,Soft drinks & lassi,Drinks,1,order,400.00,Purchase
+14/10/2026,Packaging Direct,Foil containers & bags,Packaging,6,case,300.00,Purchase
+14/10/2026,,Cooked rice,Food,23,portion,10.35,Waste
+14/10/2026,,Curry (end of night),Food,12,portion,25.20,Waste
+14/10/2026,,Naan dough,Food,9,portion,2.25,Waste
+14/10/2026,,Coriander & salad,Produce,5,bunch,3.00,Waste
+15/10/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+15/10/2026,,Cooked rice,Food,19,portion,8.55,Waste
+15/10/2026,,Curry (end of night),Food,12,portion,25.20,Waste
+15/10/2026,,Naan dough,Food,19,portion,4.75,Waste
+15/10/2026,,Coriander & salad,Produce,7,bunch,4.20,Waste
+16/10/2026,Rusholme Halal Butchers,Chicken thigh,Meat,159,kg,826.80,Purchase
+16/10/2026,Rusholme Halal Butchers,Lamb leg,Meat,58,kg,667.00,Purchase
+16/10/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+16/10/2026,,Cooked rice,Food,13,portion,5.85,Waste
+16/10/2026,,Curry (end of night),Food,9,portion,18.90,Waste
+16/10/2026,,Naan dough,Food,18,portion,4.50,Waste
+16/10/2026,,Coriander & salad,Produce,6,bunch,3.60,Waste
+17/10/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+17/10/2026,,Cooked rice,Food,22,portion,9.90,Waste
+17/10/2026,,Curry (end of night),Food,10,portion,21.00,Waste
+18/10/2026,,Cooked rice,Food,19,portion,8.55,Waste
+18/10/2026,,Curry (end of night),Food,9,portion,18.90,Waste
+18/10/2026,,Coriander & salad,Produce,3,bunch,1.80,Waste
+19/10/2026,Bestway,Basmati rice,Dry goods,6,20kg sack,168.00,Purchase
+19/10/2026,Bestway,Spices (assorted),Dry goods,1,order,180.00,Purchase
+19/10/2026,Bestway,Ghee & oil,Dry goods,1,order,150.00,Purchase
+19/10/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+19/10/2026,,Cooked rice,Food,21,portion,9.45,Waste
+19/10/2026,,Curry (end of night),Food,10,portion,21.00,Waste
+19/10/2026,,Naan dough,Food,8,portion,2.00,Waste
+19/10/2026,,Coriander & salad,Produce,6,bunch,3.60,Waste
+20/10/2026,Rusholme Halal Butchers,Chicken thigh,Meat,148,kg,769.60,Purchase
+20/10/2026,Rusholme Halal Butchers,Lamb leg,Meat,54,kg,621.00,Purchase
+20/10/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+20/10/2026,,Cooked rice,Food,17,portion,7.65,Waste
+20/10/2026,,Curry (end of night),Food,9,portion,18.90,Waste
+20/10/2026,,Naan dough,Food,14,portion,3.50,Waste
+21/10/2026,Bestway,Soft drinks & lassi,Drinks,1,order,400.00,Purchase
+21/10/2026,Packaging Direct,Foil containers & bags,Packaging,7,case,350.00,Purchase
+21/10/2026,,Cooked rice,Food,21,portion,9.45,Waste
+21/10/2026,,Curry (end of night),Food,13,portion,27.30,Waste
+21/10/2026,,Naan dough,Food,20,portion,5.00,Waste
+22/10/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+22/10/2026,,Cooked rice,Food,16,portion,7.20,Waste
+22/10/2026,,Curry (end of night),Food,8,portion,16.80,Waste
+22/10/2026,,Naan dough,Food,7,portion,1.75,Waste
+22/10/2026,,Coriander & salad,Produce,4,bunch,2.40,Waste
+23/10/2026,Rusholme Halal Butchers,Chicken thigh,Meat,162,kg,842.40,Purchase
+23/10/2026,Rusholme Halal Butchers,Lamb leg,Meat,55,kg,632.50,Purchase
+23/10/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+23/10/2026,,Cooked rice,Food,10,portion,4.50,Waste
+23/10/2026,,Curry (end of night),Food,6,portion,12.60,Waste
+23/10/2026,,Naan dough,Food,18,portion,4.50,Waste
+24/10/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+24/10/2026,,Cooked rice,Food,13,portion,5.85,Waste
+24/10/2026,,Curry (end of night),Food,5,portion,10.50,Waste
+24/10/2026,,Naan dough,Food,14,portion,3.50,Waste
+24/10/2026,,Coriander & salad,Produce,4,bunch,2.40,Waste
+25/10/2026,,Cooked rice,Food,11,portion,4.95,Waste
+25/10/2026,,Curry (end of night),Food,6,portion,12.60,Waste
+25/10/2026,,Naan dough,Food,9,portion,2.25,Waste
+25/10/2026,,Coriander & salad,Produce,5,bunch,3.00,Waste
+26/10/2026,Bestway,Basmati rice,Dry goods,7,20kg sack,196.00,Purchase
+26/10/2026,Bestway,Spices (assorted),Dry goods,1,order,180.00,Purchase
+26/10/2026,Bestway,Ghee & oil,Dry goods,1,order,150.00,Purchase
+26/10/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+26/10/2026,,Cooked rice,Food,24,portion,10.80,Waste
+26/10/2026,,Curry (end of night),Food,6,portion,12.60,Waste
+26/10/2026,,Naan dough,Food,13,portion,3.25,Waste
+26/10/2026,,Coriander & salad,Produce,8,bunch,4.80,Waste
+27/10/2026,Rusholme Halal Butchers,Chicken thigh,Meat,140,kg,728.00,Purchase
+27/10/2026,Rusholme Halal Butchers,Lamb leg,Meat,57,kg,655.50,Purchase
+27/10/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+27/10/2026,,Cooked rice,Food,12,portion,5.40,Waste
+27/10/2026,,Curry (end of night),Food,5,portion,10.50,Waste
+27/10/2026,,Naan dough,Food,11,portion,2.75,Waste
+27/10/2026,,Coriander & salad,Produce,3,bunch,1.80,Waste
+28/10/2026,Bestway,Soft drinks & lassi,Drinks,1,order,400.00,Purchase
+28/10/2026,Packaging Direct,Foil containers & bags,Packaging,6,case,300.00,Purchase
+28/10/2026,,Cooked rice,Food,12,portion,5.40,Waste
+28/10/2026,,Curry (end of night),Food,6,portion,12.60,Waste
+28/10/2026,,Naan dough,Food,10,portion,2.50,Waste
+28/10/2026,,Coriander & salad,Produce,8,bunch,4.80,Waste
+29/10/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+29/10/2026,,Cooked rice,Food,19,portion,8.55,Waste
+29/10/2026,,Curry (end of night),Food,13,portion,27.30,Waste
+29/10/2026,,Coriander & salad,Produce,6,bunch,3.60,Waste
+30/10/2026,Rusholme Halal Butchers,Chicken thigh,Meat,176,kg,915.20,Purchase
+30/10/2026,Rusholme Halal Butchers,Lamb leg,Meat,63,kg,724.50,Purchase
+30/10/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+30/10/2026,,Cooked rice,Food,17,portion,7.65,Waste
+30/10/2026,,Curry (end of night),Food,13,portion,27.30,Waste
+30/10/2026,,Coriander & salad,Produce,3,bunch,1.80,Waste
+31/10/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+31/10/2026,,Cooked rice,Food,22,portion,9.90,Waste
+31/10/2026,,Curry (end of night),Food,5,portion,10.50,Waste
+31/10/2026,,Naan dough,Food,11,portion,2.75,Waste
+01/11/2026,,Cooked rice,Food,19,portion,8.55,Waste
+01/11/2026,,Curry (end of night),Food,6,portion,12.60,Waste
+01/11/2026,,Naan dough,Food,16,portion,4.00,Waste
+02/11/2026,Bestway,Basmati rice,Dry goods,5,20kg sack,140.00,Purchase
+02/11/2026,Bestway,Spices (assorted),Dry goods,1,order,180.00,Purchase
+02/11/2026,Bestway,Ghee & oil,Dry goods,1,order,150.00,Purchase
+02/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+02/11/2026,,Cooked rice,Food,23,portion,10.35,Waste
+02/11/2026,,Curry (end of night),Food,8,portion,16.80,Waste
+02/11/2026,,Naan dough,Food,15,portion,3.75,Waste
+03/11/2026,Rusholme Halal Butchers,Chicken thigh,Meat,168,kg,873.60,Purchase
+03/11/2026,Rusholme Halal Butchers,Lamb leg,Meat,51,kg,586.50,Purchase
+03/11/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+03/11/2026,,Cooked rice,Food,12,portion,5.40,Waste
+03/11/2026,,Curry (end of night),Food,13,portion,27.30,Waste
+03/11/2026,,Naan dough,Food,20,portion,5.00,Waste
+03/11/2026,,Coriander & salad,Produce,5,bunch,3.00,Waste
+04/11/2026,Bestway,Soft drinks & lassi,Drinks,1,order,400.00,Purchase
+04/11/2026,Packaging Direct,Foil containers & bags,Packaging,7,case,392.00,Purchase
+04/11/2026,,Cooked rice,Food,23,portion,10.35,Waste
+04/11/2026,,Curry (end of night),Food,8,portion,16.80,Waste
+04/11/2026,,Naan dough,Food,18,portion,4.50,Waste
+04/11/2026,,Coriander & salad,Produce,8,bunch,4.80,Waste
+05/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+05/11/2026,,Cooked rice,Food,22,portion,9.90,Waste
+06/11/2026,Rusholme Halal Butchers,Chicken thigh,Meat,173,kg,899.60,Purchase
+06/11/2026,Rusholme Halal Butchers,Lamb leg,Meat,60,kg,690.00,Purchase
+06/11/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+06/11/2026,,Cooked rice,Food,22,portion,9.90,Waste
+06/11/2026,,Curry (end of night),Food,9,portion,18.90,Waste
+06/11/2026,,Naan dough,Food,10,portion,2.50,Waste
+07/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+07/11/2026,,Cooked rice,Food,23,portion,10.35,Waste
+07/11/2026,,Curry (end of night),Food,9,portion,18.90,Waste
+07/11/2026,,Naan dough,Food,13,portion,3.25,Waste
+08/11/2026,,Cooked rice,Food,11,portion,4.95,Waste
+08/11/2026,,Curry (end of night),Food,11,portion,23.10,Waste
+08/11/2026,,Naan dough,Food,15,portion,3.75,Waste
+09/11/2026,Bestway,Basmati rice,Dry goods,5,20kg sack,140.00,Purchase
+09/11/2026,Bestway,Spices (assorted),Dry goods,1,order,180.00,Purchase
+09/11/2026,Bestway,Ghee & oil,Dry goods,1,order,150.00,Purchase
+09/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+09/11/2026,,Cooked rice,Food,23,portion,10.35,Waste
+09/11/2026,,Curry (end of night),Food,12,portion,25.20,Waste
+09/11/2026,,Coriander & salad,Produce,6,bunch,3.60,Waste
+10/11/2026,Rusholme Halal Butchers,Chicken thigh,Meat,170,kg,1003.00,Purchase
+10/11/2026,Rusholme Halal Butchers,Lamb leg,Meat,61,kg,701.50,Purchase
+10/11/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+10/11/2026,,Cooked rice,Food,24,portion,10.80,Waste
+10/11/2026,,Curry (end of night),Food,8,portion,16.80,Waste
+10/11/2026,,Naan dough,Food,12,portion,3.00,Waste
+10/11/2026,,Coriander & salad,Produce,4,bunch,2.40,Waste
+11/11/2026,Bestway,Soft drinks & lassi,Drinks,1,order,400.00,Purchase
+11/11/2026,Packaging Direct,Foil containers & bags,Packaging,6,case,336.00,Purchase
+11/11/2026,,Cooked rice,Food,22,portion,9.90,Waste
+11/11/2026,,Curry (end of night),Food,12,portion,25.20,Waste
+11/11/2026,,Naan dough,Food,17,portion,4.25,Waste
+12/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+12/11/2026,,Cooked rice,Food,18,portion,8.10,Waste
+13/11/2026,Rusholme Halal Butchers,Chicken thigh,Meat,160,kg,944.00,Purchase
+13/11/2026,Rusholme Halal Butchers,Lamb leg,Meat,48,kg,552.00,Purchase
+13/11/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+13/11/2026,,Cooked rice,Food,25,portion,11.25,Waste
+13/11/2026,,Naan dough,Food,12,portion,3.00,Waste
+13/11/2026,,Coriander & salad,Produce,3,bunch,1.80,Waste
+14/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+14/11/2026,,Cooked rice,Food,20,portion,9.00,Waste
+14/11/2026,,Curry (end of night),Food,13,portion,27.30,Waste
+14/11/2026,,Naan dough,Food,8,portion,2.00,Waste
+15/11/2026,,Cooked rice,Food,17,portion,7.65,Waste
+15/11/2026,,Curry (end of night),Food,6,portion,12.60,Waste
+16/11/2026,Bestway,Basmati rice,Dry goods,5,20kg sack,140.00,Purchase
+16/11/2026,Bestway,Spices (assorted),Dry goods,1,order,180.00,Purchase
+16/11/2026,Bestway,Ghee & oil,Dry goods,1,order,150.00,Purchase
+16/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+16/11/2026,,Cooked rice,Food,20,portion,9.00,Waste
+16/11/2026,,Curry (end of night),Food,7,portion,14.70,Waste
+16/11/2026,,Naan dough,Food,18,portion,4.50,Waste
+16/11/2026,,Coriander & salad,Produce,8,bunch,4.80,Waste
+17/11/2026,Rusholme Halal Butchers,Chicken thigh,Meat,145,kg,855.50,Purchase
+17/11/2026,Rusholme Halal Butchers,Lamb leg,Meat,56,kg,644.00,Purchase
+17/11/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+17/11/2026,,Cooked rice,Food,16,portion,7.20,Waste
+17/11/2026,,Curry (end of night),Food,5,portion,10.50,Waste
+17/11/2026,,Naan dough,Food,7,portion,1.75,Waste
+18/11/2026,Bestway,Soft drinks & lassi,Drinks,1,order,400.00,Purchase
+18/11/2026,Packaging Direct,Foil containers & bags,Packaging,7,case,392.00,Purchase
+18/11/2026,,Cooked rice,Food,15,portion,6.75,Waste
+18/11/2026,,Curry (end of night),Food,10,portion,21.00,Waste
+18/11/2026,,Naan dough,Food,20,portion,5.00,Waste
+19/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+19/11/2026,,Cooked rice,Food,9,portion,4.05,Waste
+19/11/2026,,Curry (end of night),Food,9,portion,18.90,Waste
+19/11/2026,,Naan dough,Food,18,portion,4.50,Waste
+19/11/2026,,Coriander & salad,Produce,6,bunch,3.60,Waste
+20/11/2026,Rusholme Halal Butchers,Chicken thigh,Meat,141,kg,831.90,Purchase
+20/11/2026,Rusholme Halal Butchers,Lamb leg,Meat,51,kg,586.50,Purchase
+20/11/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+20/11/2026,,Cooked rice,Food,22,portion,9.90,Waste
+20/11/2026,,Curry (end of night),Food,6,portion,12.60,Waste
+20/11/2026,,Naan dough,Food,17,portion,4.25,Waste
+20/11/2026,,Coriander & salad,Produce,8,bunch,4.80,Waste
+21/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+21/11/2026,,Cooked rice,Food,10,portion,4.50,Waste
+21/11/2026,,Curry (end of night),Food,5,portion,10.50,Waste
+21/11/2026,,Naan dough,Food,13,portion,3.25,Waste
+22/11/2026,,Cooked rice,Food,17,portion,7.65,Waste
+22/11/2026,,Curry (end of night),Food,7,portion,14.70,Waste
+22/11/2026,,Naan dough,Food,15,portion,3.75,Waste
+22/11/2026,,Coriander & salad,Produce,5,bunch,3.00,Waste
+23/11/2026,Bestway,Basmati rice,Dry goods,7,20kg sack,196.00,Purchase
+23/11/2026,Bestway,Spices (assorted),Dry goods,1,order,180.00,Purchase
+23/11/2026,Bestway,Ghee & oil,Dry goods,1,order,150.00,Purchase
+23/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+23/11/2026,,Cooked rice,Food,25,portion,11.25,Waste
+23/11/2026,,Curry (end of night),Food,13,portion,27.30,Waste
+23/11/2026,,Coriander & salad,Produce,5,bunch,3.00,Waste
+24/11/2026,Rusholme Halal Butchers,Chicken thigh,Meat,153,kg,902.70,Purchase
+24/11/2026,Rusholme Halal Butchers,Lamb leg,Meat,50,kg,575.00,Purchase
+24/11/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+24/11/2026,,Cooked rice,Food,23,portion,10.35,Waste
+24/11/2026,,Curry (end of night),Food,8,portion,16.80,Waste
+24/11/2026,,Naan dough,Food,13,portion,3.25,Waste
+24/11/2026,,Coriander & salad,Produce,9,bunch,5.40,Waste
+25/11/2026,Bestway,Soft drinks & lassi,Drinks,1,order,400.00,Purchase
+25/11/2026,Packaging Direct,Foil containers & bags,Packaging,7,case,392.00,Purchase
+25/11/2026,,Cooked rice,Food,21,portion,9.45,Waste
+25/11/2026,,Curry (end of night),Food,9,portion,18.90,Waste
+25/11/2026,,Naan dough,Food,14,portion,3.50,Waste
+25/11/2026,,Coriander & salad,Produce,6,bunch,3.60,Waste
+26/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+26/11/2026,,Cooked rice,Food,10,portion,4.50,Waste
+26/11/2026,,Curry (end of night),Food,10,portion,21.00,Waste
+26/11/2026,,Naan dough,Food,10,portion,2.50,Waste
+26/11/2026,,Coriander & salad,Produce,8,bunch,4.80,Waste
+27/11/2026,Rusholme Halal Butchers,Chicken thigh,Meat,153,kg,902.70,Purchase
+27/11/2026,Rusholme Halal Butchers,Lamb leg,Meat,47,kg,540.50,Purchase
+27/11/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+27/11/2026,,Cooked rice,Food,18,portion,8.10,Waste
+27/11/2026,,Curry (end of night),Food,5,portion,10.50,Waste
+27/11/2026,,Naan dough,Food,13,portion,3.25,Waste
+28/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+28/11/2026,,Cooked rice,Food,14,portion,6.30,Waste
+28/11/2026,,Curry (end of night),Food,13,portion,27.30,Waste
+28/11/2026,,Coriander & salad,Produce,6,bunch,3.60,Waste
+29/11/2026,,Cooked rice,Food,25,portion,11.25,Waste
+29/11/2026,,Curry (end of night),Food,8,portion,16.80,Waste
+29/11/2026,,Naan dough,Food,15,portion,3.75,Waste
+29/11/2026,,Coriander & salad,Produce,4,bunch,2.40,Waste
+30/11/2026,Bestway,Basmati rice,Dry goods,6,20kg sack,168.00,Purchase
+30/11/2026,Bestway,Spices (assorted),Dry goods,1,order,180.00,Purchase
+30/11/2026,Bestway,Ghee & oil,Dry goods,1,order,150.00,Purchase
+30/11/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+30/11/2026,,Cooked rice,Food,14,portion,6.30,Waste
+30/11/2026,,Curry (end of night),Food,6,portion,12.60,Waste
+30/11/2026,,Naan dough,Food,20,portion,5.00,Waste
+30/11/2026,,Coriander & salad,Produce,4,bunch,2.40,Waste
+01/12/2026,Rusholme Halal Butchers,Chicken thigh,Meat,177,kg,1044.30,Purchase
+01/12/2026,Rusholme Halal Butchers,Lamb leg,Meat,53,kg,609.50,Purchase
+01/12/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+01/12/2026,,Cooked rice,Food,11,portion,4.95,Waste
+01/12/2026,,Curry (end of night),Food,6,portion,12.60,Waste
+01/12/2026,,Naan dough,Food,19,portion,4.75,Waste
+01/12/2026,,Coriander & salad,Produce,6,bunch,3.60,Waste
+02/12/2026,Bestway,Soft drinks & lassi,Drinks,1,order,400.00,Purchase
+02/12/2026,Packaging Direct,Foil containers & bags,Packaging,7,case,392.00,Purchase
+02/12/2026,,Cooked rice,Food,18,portion,8.10,Waste
+02/12/2026,,Curry (end of night),Food,7,portion,14.70,Waste
+03/12/2026,Smithfield Veg,"Onions, tomatoes & herbs",Produce,1,order,210.00,Purchase
+03/12/2026,,Cooked rice,Food,15,portion,6.75,Waste
+03/12/2026,,Curry (end of night),Food,5,portion,10.50,Waste
+03/12/2026,,Naan dough,Food,16,portion,4.00,Waste
+04/12/2026,Rusholme Halal Butchers,Chicken thigh,Meat,163,kg,961.70,Purchase
+04/12/2026,Rusholme Halal Butchers,Lamb leg,Meat,60,kg,690.00,Purchase
+04/12/2026,Patel Dairy,"Yoghurt, cream & paneer",Dairy,1,order,225.00,Purchase
+04/12/2026,,Cooked rice,Food,21,portion,9.45,Waste
+04/12/2026,,Curry (end of night),Food,9,portion,18.90,Waste
+04/12/2026,,Naan dough,Food,16,portion,4.00,Waste

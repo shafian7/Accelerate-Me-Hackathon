@@ -1,0 +1,380 @@
+import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { computeInsights } from "@/lib/analytics";
+import { ENTITIES, ENTITY_IDS } from "@/lib/canonical";
+import { loadHistory, overridesFor, readWorkspace } from "@/lib/store";
+import type { SeriesInfo } from "@/lib/history";
+import { compareLatestWeek, freshness, progressSince, todayUk, weeklyFigures, type Freshness, type Progress, type Week, type WeekComparison } from "@/lib/status";
+import BenchmarksPanel from "@/components/BenchmarksPanel";
+import { DeleteDatasetButton, DemoButtons, SettingsForm } from "@/components/WorkspaceActions";
+
+const SAMPLES = [
+  ["square-item-sales.csv", "Till: Square item sales (2 sites, 6 weeks)"],
+  ["deputy-timesheets.csv", "Rota: Deputy timesheets"],
+  ["overheads.csv", "Overheads spreadsheet"],
+  ["marketing.csv", "Marketing spend"],
+  ["cafe-purchases.csv", "Supplier invoices + waste log (café)"],
+  ["curry-house-sales-by-hour.csv", "Curry house: 23 months of hourly sales by channel"],
+  ["curry-house-rota.csv", "Curry house rota (8 weeks)"],
+  ["curry-house-overheads.csv", "Curry house overheads"],
+  ["curry-house-purchases.csv", "Curry house supplier invoices + waste"],
+  ["messy-restaurant-till.csv", "Unknown restaurant till export (try the AI mapper)"],
+];
+
+const gbp = (n: number) => `${n < 0 ? "−" : ""}£${Math.abs(Math.round(n)).toLocaleString("en-GB")}`;
+const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%`);
+
+export default function Home(props: PageProps<"/">) {
+  return (
+    <div className="space-y-8">
+      <section>
+        <h1 className="text-3xl font-semibold tracking-tight">Where is your venue making — and losing — money?</h1>
+        <p className="mt-2 max-w-2xl text-stone-600">
+          Drop in the exports you already have — till, rota, overheads, marketing. ProfitLens maps any CSV layout onto one model and shows profit by hour, overstaffed shifts, delivery-app commission, menu margins and which campaigns pay.
+        </p>
+      </section>
+      <Suspense fallback={<div className="card text-stone-500">Loading workspace…</div>}>
+        <Workspace searchParams={props.searchParams} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function Workspace({ searchParams }: { searchParams: PageProps<"/">["searchParams"] }) {
+  await connection();
+  const sp = await searchParams;
+  const ws = await readWorkspace();
+  const { data, series } = await loadHistory(ws.datasets);
+  const insights = computeInsights(data, ws.settings.businessType, overridesFor(ws));
+  const counts = Object.fromEntries(ENTITY_IDS.map((e) => [e, data[e].length]));
+  const today = todayUk();
+  const fresh = freshness(series, today);
+  const weeks = insights.hasData ? weeklyFigures(data, insights) : [];
+  const cmp = compareLatestWeek(weeks);
+  const progress = insights.hasData ? progressSince(data, insights, ws.settings.businessType, overridesFor(ws)) : null;
+
+  return (
+    <>
+      <section className="card space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <SettingsForm businessType={ws.settings.businessType} businessName={ws.settings.businessName} />
+          <DemoButtons hasData={ws.datasets.length > 0} />
+        </div>
+        <p className="text-xs text-stone-500">
+          Judging against: wages ≈ {Math.round(insights.profile.targetLabourPct * 100)}% of sales, stock ≈ {Math.round(insights.profile.cogsPct * 100)}%, £{insights.profile.targetSplh} sales per staff hour. <a href="#benchmarks" className="underline">Where these come from / change them ↓</a>
+        </p>
+      </section>
+
+      <ImportedBanner sp={sp} />
+      {fresh.length > 0 && <StatusPanel fresh={fresh} cmp={cmp} today={today} />}
+
+      <section className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {ENTITY_IDS.map((e) => {
+          const t = tileFor(e, counts[e], insights);
+          return (
+            <div key={e} className="card">
+              <div className="label">{ENTITIES[e].plural}</div>
+              <div className={`mt-1 text-2xl font-semibold ${t.tone === "bad" ? "text-red-700" : t.tone === "good" ? "text-emerald-800" : ""}`}>{t.value}</div>
+              <div className="text-xs text-stone-500">{t.sub}</div>
+              {counts[e] > 0 && <div className="mt-1 text-[11px] text-stone-400">{counts[e].toLocaleString("en-GB")} rows imported</div>}
+            </div>
+          );
+        })}
+      </section>
+      {insights.hasData && (
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/insights" className="btn">See the full analysis →</Link>
+          <Link href="/forecast" className="btn-ghost">Forecast & rota</Link>
+          {insights.totalLeakMonthly > 0 && <span className="text-sm text-stone-600">Up to <span className="font-semibold text-red-700">{gbp(insights.totalLeakMonthly)}/month</span> leaking — the analysis shows where.</span>}
+        </div>
+      )}
+
+      {weeks.filter((w) => w.full).length >= 2 && <Trend weeks={weeks.filter((w) => w.full).slice(-12)} />}
+      {progress && <ProgressPanel p={progress} />}
+
+      <section className="grid gap-6 md:grid-cols-2">
+        <div className="card">
+          <div className="flex items-center justify-between">
+            <h2 className="font-semibold">Your data</h2>
+            <Link href="/upload" className="btn">Upload this week&apos;s files</Link>
+          </div>
+          {series.length === 0 ? (
+            <p className="mt-4 text-sm text-stone-500">Nothing yet. Import a file or load a demo.</p>
+          ) : (
+            <ul className="mt-3 divide-y divide-stone-100">
+              {series.map((sr) => <SeriesRow key={sr.key} sr={sr} />)}
+            </ul>
+          )}
+          <p className="mt-3 text-xs text-stone-500">Each weekly upload joins the history above. Where uploads cover the same day and site, the newest one counts, so nothing is double-counted.{ws.templates.length > 0 && ` Remembered layouts (import without review): ${ws.templates.map((t) => t.name).join(", ")}.`}</p>
+        </div>
+
+        <div className="card">
+          <h2 className="font-semibold">What you can see now</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {insights.detectors.map((d) => (
+              <li key={d.id} className="flex items-start gap-2">
+                <span className={`pill ${d.unlocked ? "bg-emerald-100 text-emerald-800" : "bg-stone-100 text-stone-500"}`}>{d.unlocked ? "On" : "Locked"}</span>
+                <span>
+                  {d.name}
+                  {!d.unlocked && <span className="block text-xs text-stone-500">Needs: {d.needs.map((n) => ENTITIES[n].plural.toLowerCase()).join(" + ")}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {insights.hasData && <Link href="/insights" className="btn mt-4">Open insights →</Link>}
+        </div>
+      </section>
+
+      <BenchmarksPanel key={ws.settings.businessType} businessType={ws.settings.businessType} overrides={overridesFor(ws) ?? {}} />
+
+      <section className="card">
+        <h2 className="font-semibold">Sample exports</h2>
+        <p className="mt-1 text-sm text-stone-600">Realistic, slightly messy files for a two-site Manchester café (6 weeks) and a Rusholme curry house (23 months — enough to train the demand model), plus a restaurant till export in an unknown layout. Download one and import it to see the mapping step.</p>
+        <ul className="mt-3 grid gap-2 text-sm md:grid-cols-2">
+          {SAMPLES.map(([f, label]) => (
+            <li key={f}><a className="text-emerald-800 underline" href={`/samples/${f}`} download>{f}</a> <span className="text-stone-500">— {label}</span></li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}
+
+type Ins = ReturnType<typeof computeInsights>;
+
+/** One headline figure per kind of data, so the workspace reads as a summary, not a file list. */
+function tileFor(e: (typeof ENTITY_IDS)[number], n: number, ins: Ins): { value: string; sub: string; tone?: "good" | "bad" } {
+  if (!n) return { value: "—", sub: "not imported yet" };
+  const k = ins.kpis;
+  switch (e) {
+    case "sale":
+      // Profit only means something once wages are in; before that it's just sales minus estimated stock.
+      if (!ins.kpis.labour) return { value: `${gbp(k.avgWeeklySales)}/wk`, sub: "sales · add your rota to see profit" };
+      return { value: `${gbp(k.avgWeeklySales)}/wk`, sub: `sales · profit ${gbp(ins.monthly.profit)}/month`, tone: ins.monthly.profit < 0 ? "bad" : undefined };
+    case "shift":
+      return { value: pct(k.labourPct), sub: `of sales on wages · target ${pct(ins.profile.targetLabourPct)}`, tone: k.labourPct !== null && k.labourPct > ins.profile.targetLabourPct + 0.03 ? "bad" : "good" };
+    case "cost":
+      return { value: `${gbp(ins.monthly.overheads)}/mo`, sub: `overheads · ${pct(ins.overheads.pctSales)} of sales` };
+    case "purchase":
+      return { value: pct(ins.stock.pctSales), sub: `of sales on stock · ${gbp(ins.stock.waste.monthly)}/mo wasted`, tone: ins.stock.pctSales !== null && ins.stock.pctSales > ins.profile.cogsPct + 0.03 ? "bad" : undefined };
+    case "marketing": {
+      const measured = ins.marketing.campaigns.filter((c) => c.netReturn !== null);
+      const ret = measured.reduce((a, c) => a + (c.netReturn ?? 0), 0);
+      return { value: `${gbp(ins.monthly.marketing)}/mo`, sub: measured.length ? `spend · campaigns returned ${gbp(ret)}` : "spend · no campaigns measurable yet", tone: measured.length ? (ret < 0 ? "bad" : "good") : undefined };
+    }
+  }
+}
+
+function ImportedBanner({ sp }: { sp: Record<string, string | string[] | undefined> }) {
+  const entity = typeof sp.imported === "string" && sp.imported in ENTITIES ? (sp.imported as keyof typeof ENTITIES) : null;
+  if (!entity) return null;
+  const n = Number(sp.n) || 0;
+  const skipped = Number(sp.skipped) || 0;
+  return (
+    <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">
+      ✓ Imported {n.toLocaleString("en-GB")} {ENTITIES[entity].plural.toLowerCase()} — the figures below now include them.
+      {skipped > 0 && <span className="text-amber-800"> {skipped} rows couldn&apos;t be read and were skipped.</span>}
+      {sp.saved === "1" && " Column matching remembered: next time a file with the same columns goes straight to your insights."}
+      {Number(sp.updated) > 0 && <span className="block">{sp.updated} day(s) were already in your history and now use this upload&apos;s figures — nothing is counted twice.</span>}
+      {" "}<Link href="/upload" className="underline">Import another file</Link>
+    </div>
+  );
+}
+
+const fmtDay = (d: string | null) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "—");
+
+function SeriesRow({ sr }: { sr: SeriesInfo }) {
+  const dated = sr.from && sr.to;
+  return (
+    <li className="py-3 text-sm">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span className="font-medium">{ENTITIES[sr.entity].plural}</span>
+          <span className="text-stone-500"> · {sr.label}{sr.site ? ` · ${sr.site}` : ""}</span>
+        </div>
+        <span className="text-xs text-stone-500">{sr.rows.toLocaleString("en-GB")} rows</span>
+      </div>
+      <div className="text-xs text-stone-600">
+        {dated ? `${fmtDay(sr.from)} → ${fmtDay(sr.to)}` : sr.entity === "cost" ? "Current list of bills" : "Campaign list"} · {sr.uploads.length} upload{sr.uploads.length > 1 ? "s" : ""}
+      </div>
+      {sr.gaps.length > 0 && (
+        <div className="mt-1 text-xs text-amber-800">Missing: {sr.gaps.map((g) => `${fmtDay(g.from)} – ${fmtDay(g.to)}`).join(", ")}. Upload those weeks if you have them.</div>
+      )}
+      <details className="mt-1">
+        <summary className="cursor-pointer text-xs text-stone-500">Uploads</summary>
+        <table className="data mt-1 text-xs">
+          <tbody>
+            {sr.uploads.map((u) => (
+              <tr key={u.datasetId}>
+                <td className="max-w-40 truncate" title={u.filename}>{u.filename}</td>
+                <td className="whitespace-nowrap">{u.from ? `${fmtDay(u.from)} → ${fmtDay(u.to)}` : new Date(u.importedAt).toLocaleDateString("en-GB")}</td>
+                <td className="whitespace-nowrap">
+                  {u.kept.toLocaleString("en-GB")} rows{u.kept < u.rows && <span className="text-stone-500" title="Newer uploads replaced some of these days"> (of {u.rows.toLocaleString("en-GB")})</span>}
+                  {u.errorCount > 0 && <span className="ml-1 text-amber-700">({u.errorCount} skipped)</span>}
+                </td>
+                <td><DeleteDatasetButton id={u.datasetId} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </li>
+  );
+}
+
+const signed = (n: number, fmt: (x: number) => string) => `${n >= 0 ? "+" : "−"}${fmt(Math.abs(n))}`;
+const pts = (n: number) => `${Math.abs(Math.round(n * 1000) / 10)} pts`;
+
+function StatusPanel({ fresh, cmp, today }: { fresh: Freshness[]; cmp: WeekComparison | null; today: string }) {
+  const due = fresh.filter((f) => f.due);
+  const sales = fresh.find((f) => f.entity === "sale");
+  return (
+    <section className={`card ${due.length ? "border-amber-200" : ""}`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-semibold">{due.length ? "Time for this week's upload" : "Up to date"}</h2>
+        <span className="text-xs text-stone-500">Today: {fmtDay(today)}</span>
+      </div>
+      <ul className="mt-2 space-y-1 text-sm">
+        {fresh.map((f) => (
+          <li key={f.entity} className={f.due ? "text-amber-900" : "text-stone-700"}>
+            {f.due ? "⚠" : "✓"} <span className="font-medium">{f.label}</span> up to {fmtDay(f.through)} ({f.daysAgo === 0 ? "today" : `${f.daysAgo} day${f.daysAgo > 1 ? "s" : ""} ago`})
+            {f.due && f.missingFrom && <> — missing {fmtDay(f.missingFrom)} → {fmtDay(f.missingTo)}</>}
+          </li>
+        ))}
+      </ul>
+      {due.length > 0 && <Link href="/upload" className="btn mt-3">Upload the missing week</Link>}
+      {cmp && sales && (
+        <div className="mt-4 border-t border-stone-100 pt-3">
+          <div className="label">Latest full week: {fmtDay(cmp.latest.start)} – {fmtDay(cmp.latest.end)}</div>
+          <div className="mt-2 grid gap-3 sm:grid-cols-3">
+            <Compare label="Sales" now={cmp.latest.sales} prev={cmp.previous?.sales ?? null} avg={cmp.average?.sales ?? null} fmt={gbp} />
+            <Compare label="Wages % of sales" now={cmp.latest.wagesPct} prev={cmp.previous?.wagesPct ?? null} avg={cmp.average?.wagesPct ?? null} fmt={(x) => pct(x)} diff={pts} lowerIsBetter />
+            <Compare label="Profit (est.)" now={cmp.latest.profit} prev={cmp.previous?.profit ?? null} avg={cmp.average?.profit ?? null} fmt={gbp} />
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Compare({ label, now, prev, avg, fmt, diff, lowerIsBetter }: { label: string; now: number | null; prev: number | null; avg: number | null; fmt: (x: number) => string; diff?: (x: number) => string; lowerIsBetter?: boolean }) {
+  if (now === null) return <div><div className="text-xs text-stone-500">{label}</div><div className="text-lg font-semibold text-stone-400">—</div><div className="text-xs text-stone-500">needs that week&apos;s rota</div></div>;
+  const show = (base: number | null, name: string) => {
+    if (base === null) return null;
+    const d = now - base;
+    const good = lowerIsBetter ? d < 0 : d > 0;
+    const txt = diff ? `${d >= 0 ? "+" : "−"}${diff(d)}` : base !== 0 && !diff && Math.abs(base) > 1 ? `${d >= 0 ? "+" : "−"}${Math.abs(Math.round((d / Math.abs(base)) * 100))}%` : signed(d, fmt);
+    return <span className={Math.abs(d) < 1e-9 ? "" : good ? "text-emerald-800" : "text-red-700"}>{txt} vs {name}</span>;
+  };
+  return (
+    <div>
+      <div className="text-xs text-stone-500">{label}</div>
+      <div className="text-lg font-semibold">{fmt(now)}</div>
+      <div className="flex flex-col text-xs">{show(prev, "previous week")}{show(avg, "4-week average")}</div>
+    </div>
+  );
+}
+
+function Bars({ title, weeks, value, fmt, target, targetLabel }: { title: string; weeks: Week[]; value: (w: Week) => number | null; fmt: (n: number) => string; target?: number; targetLabel?: string }) {
+  const W = 520, H = 150, padL = 8, padB = 22, padT = 10;
+  const vals = weeks.map(value);
+  const max = Math.max(target ?? 0, ...vals.map((v) => v ?? 0)) * 1.08 || 1;
+  const bw = (W - padL * 2) / weeks.length;
+  const y = (v: number) => padT + (H - padT - padB) * (1 - v / max);
+  const latest = vals.at(-1);
+  return (
+    <div>
+      <div className="flex items-baseline justify-between">
+        <h3 className="text-sm font-medium">{title}</h3>
+        {latest !== null && latest !== undefined && <span className="text-xs text-stone-500">latest {fmt(latest)}</span>}
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="mt-1 w-full" role="img" aria-label={title}>
+        <line x1={padL} x2={W - padL} y1={H - padB} y2={H - padB} stroke="#d6d3d1" strokeWidth={1} />
+        {target !== undefined && (
+          <g>
+            <line x1={padL} x2={W - padL} y1={y(target)} y2={y(target)} stroke="#a8a29e" strokeWidth={1} strokeDasharray="4 3" />
+            <text x={W - padL} y={y(target) - 3} textAnchor="end" fontSize={10} fill="#78716c">{targetLabel}</text>
+          </g>
+        )}
+        {weeks.map((w, i) => {
+          const v = vals[i];
+          const x = padL + i * bw;
+          const h = v === null ? 0 : H - padB - y(v);
+          return (
+            <g key={w.start}>
+              <title>{`Week of ${fmtDay(w.start)}: ${v === null ? "no data" : fmt(v)}`}</title>
+              <rect x={x} y={padT} width={bw} height={H - padT - padB} fill="transparent" />
+              {v !== null && <path d={roundTop(x + 1, y(v), Math.max(1, bw - 2), h)} fill={i === weeks.length - 1 ? "#065f46" : "#059669"} opacity={i === weeks.length - 1 ? 1 : 0.75} />}
+              {(i === 0 || i === weeks.length - 1 || weeks.length <= 8) && (
+                <text x={x + bw / 2} y={H - 7} textAnchor="middle" fontSize={10} fill="#78716c">{new Date(`${w.start}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/** Bar with 4px rounded top corners, anchored flat on the baseline. */
+function roundTop(x: number, y: number, w: number, h: number) {
+  const r = Math.min(4, w / 2, h);
+  return `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`;
+}
+
+function Trend({ weeks }: { weeks: Week[] }) {
+  const hasWages = weeks.some((w) => w.wagesPct !== null);
+  return (
+    <section className="card">
+      <h2 className="font-semibold">Week by week</h2>
+      <p className="mt-1 text-xs text-stone-500">Last {weeks.length} full weeks (Mon–Sun). Hover a bar for the figure. Each new upload adds a week.</p>
+      <div className={`mt-3 grid gap-6 ${hasWages ? "lg:grid-cols-2" : ""}`}>
+        <Bars title="Net sales per week" weeks={weeks} value={(w) => w.sales} fmt={gbp} />
+        {hasWages && <Bars title="Wages as % of sales" weeks={weeks} value={(w) => w.wagesPct} fmt={(x) => pct(x)} target={undefined} />}
+      </div>
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer text-xs text-stone-500">Show as a table</summary>
+        <table className="data mt-2 text-xs">
+          <thead><tr><th>Week of</th><th className="text-right">Sales</th><th className="text-right">Wages %</th><th className="text-right">Profit (est.)</th></tr></thead>
+          <tbody>
+            {weeks.map((w) => (
+              <tr key={w.start}><td>{fmtDay(w.start)}</td><td className="text-right tabular-nums">{gbp(w.sales)}</td><td className="text-right tabular-nums">{pct(w.wagesPct)}</td><td className="text-right tabular-nums">{w.profit === null ? "—" : gbp(w.profit)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </section>
+  );
+}
+
+function ProgressPanel({ p }: { p: Progress }) {
+  const saved = p.then.atStake - p.now.atStake;
+  const nothing = !p.fixed.length && !p.better.length && !p.worse.length && !p.added.length;
+  return (
+    <section className="card">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-semibold">Progress since {fmtDay(p.since)}</h2>
+        <span className="text-sm">
+          Money at stake: {gbp(p.then.atStake)} → <span className="font-semibold">{gbp(p.now.atStake)}</span>/month
+          {Math.abs(saved) >= 1 && <span className={saved > 0 ? "ml-1 text-emerald-800" : "ml-1 text-red-700"}>({saved > 0 ? `${gbp(saved)} less` : `${gbp(-saved)} more`})</span>}
+        </span>
+      </div>
+      <div className="mt-2 flex flex-wrap gap-6 text-sm text-stone-700">
+        {p.then.wagesPct !== null && p.now.wagesPct !== null && <span>Wages {pct(p.then.wagesPct)} → {pct(p.now.wagesPct)} of sales</span>}
+        {p.then.stockPct !== null && p.now.stockPct !== null && <span>Stock {pct(p.then.stockPct)} → {pct(p.now.stockPct)} of sales</span>}
+      </div>
+      {nothing ? (
+        <p className="mt-2 text-sm text-stone-600">Same issues as then. Pick one from the analysis and check back after next week&apos;s upload.</p>
+      ) : (
+        <ul className="mt-3 space-y-1 text-sm">
+          {p.fixed.map((x) => <li key={"f" + x.title}><span className="pill mr-2 bg-emerald-100 text-emerald-900">Fixed</span>{x.title} <span className="text-stone-500">(was {gbp(x.monthly)}/mo)</span></li>)}
+          {p.better.map((x) => <li key={"b" + x.title}><span className="pill mr-2 bg-emerald-50 text-emerald-800">Better</span>{x.title} <span className="text-stone-500">{gbp(x.from)} → {gbp(x.to)}/mo</span></li>)}
+          {p.worse.map((x) => <li key={"w" + x.title}><span className="pill mr-2 bg-red-100 text-red-800">Worse</span>{x.title} <span className="text-stone-500">{gbp(x.from)} → {gbp(x.to)}/mo</span></li>)}
+          {p.added.map((x) => <li key={"n" + x.title}><span className="pill mr-2 bg-amber-100 text-amber-900">New</span>{x.title} <span className="text-stone-500">{gbp(x.monthly)}/mo</span></li>)}
+        </ul>
+      )}
+      <p className="mt-2 text-xs text-stone-500">Same checks run on your data as it stood on {fmtDay(p.since)}, compared with today&apos;s.</p>
+    </section>
+  );
+}

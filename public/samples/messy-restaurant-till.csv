@@ -1,0 +1,830 @@
+Bill No.,Opened,Table / Type,Menu Item,Course,Qty,Line Total (inc VAT),Disc £,Paid By,Server
+#4101,20-10-26 9:05 PM,T6,Burrata,Starter,1,9.50,,Amex,Martina
+#4101,20-10-26 9:05 PM,T6,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4101,20-10-26 9:05 PM,T6,Seabass,Main,1,21.00,,Card,Martina
+#4101,20-10-26 9:05 PM,T6,Negroni,Drinks,1,10.50,,Cash,Sam
+#4102,20-10-26 5:57 PM,T2,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4102,20-10-26 5:57 PM,T2,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4102,20-10-26 5:57 PM,T2,Seabass,Main,1,21.00,,Card,Gio
+#4102,20-10-26 5:57 PM,T2,Seabass,Main,1,21.00,,Amex,Gio
+#4102,20-10-26 5:57 PM,T2,Peroni,Drinks,1,5.80,,Amex,Martina
+#4103,20-10-26 5:00 PM,T1,Calamari,Starter,1,8.75,,Card,Sam
+#4103,20-10-26 5:00 PM,T1,Calamari,Starter,1,8.75,,Card,Sam
+#4103,20-10-26 5:00 PM,T1,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4103,20-10-26 5:00 PM,T1,Calamari,Starter,1,8.75,,Card,Gio
+#4104,20-10-26 8:15 PM,T13,Margherita,Main,1,12.50,,Card,Sam
+#4104,20-10-26 8:15 PM,T13,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4105,20-10-26 8:33 PM,T9,Seabass,Main,1,21.00,,Card,Martina
+#4105,20-10-26 8:33 PM,T9,Margherita,Main,1,12.50,,Card,Gio
+#4105,20-10-26 8:33 PM,T9,Calamari,Starter,1,8.75,,Card,Martina
+#4106,20-10-26 5:17 PM,T2,Margherita,Main,1,12.50,3.13,Cash,Sam
+#4106,20-10-26 5:17 PM,T2,Seabass,Main,1,21.00,,Card,Sam
+#4107,20-10-26 5:45 PM,T7,Margherita,Main,1,12.50,,Card,Sam
+#4107,20-10-26 5:45 PM,T7,Calamari,Starter,1,8.75,2.19,Cash,Gio
+#4107,20-10-26 5:45 PM,T7,Peroni,Drinks,1,5.80,,Card,Gio
+#4107,20-10-26 5:45 PM,T7,Burrata,Starter,1,9.50,,Card,Martina
+#4108,20-10-26 7:19 PM,T3,Seabass,Main,1,21.00,5.25,Card,Gio
+#4108,20-10-26 7:19 PM,T3,Margherita,Main,1,12.50,,Cash,Martina
+#4108,20-10-26 7:19 PM,T3,Tiramisu,Dessert,1,7.50,,Amex,Gio
+#4108,20-10-26 7:19 PM,T3,Seabass,Main,1,21.00,,Card,Gio
+#4108,20-10-26 7:19 PM,T3,House Red 175ml,Drinks,1,7.20,,Amex,Martina
+#4109,20-10-26 8:23 PM,T9,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4109,20-10-26 8:23 PM,T9,Seabass,Main,1,21.00,,Card,Sam
+#4109,20-10-26 8:23 PM,T9,Peroni,Drinks,1,5.80,,Card,Martina
+#4109,20-10-26 8:23 PM,T9,Margherita,Main,1,12.50,,Card,Sam
+#4110,20-10-26 9:27 PM,T1,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4110,20-10-26 9:27 PM,T1,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4111,20-10-26 6:29 PM,T13,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4111,20-10-26 6:29 PM,T13,Margherita,Main,1,12.50,,Card,Martina
+#4111,20-10-26 6:29 PM,T13,Calamari,Starter,1,8.75,,Card,Martina
+#4111,20-10-26 6:29 PM,T13,Rigatoni Ragu,Main,1,16.50,,Cash,Martina
+#4111,20-10-26 6:29 PM,T13,Rigatoni Ragu,Main,1,16.50,4.13,Card,Gio
+#4112,20-10-26 9:03 PM,T13,Seabass,Main,1,21.00,,Amex,Sam
+#4112,20-10-26 9:03 PM,T13,Margherita,Main,1,12.50,,Amex,Sam
+#4112,20-10-26 9:03 PM,T13,Negroni,Drinks,1,10.50,,Card,Gio
+#4113,20-10-26 5:04 PM,T10,House Red 175ml,Drinks,1,7.20,,Amex,Sam
+#4113,20-10-26 5:04 PM,T10,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4113,20-10-26 5:04 PM,T10,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4114,21-10-26 7:55 PM,T2,Negroni,Drinks,1,10.50,,Card,Gio
+#4114,21-10-26 7:55 PM,T2,Rigatoni Ragu,Main,1,16.50,,Cash,Gio
+#4114,21-10-26 7:55 PM,T2,Burrata,Starter,1,9.50,,Cash,Martina
+#4115,21-10-26 6:12 PM,T10,Negroni,Drinks,1,10.50,2.63,Cash,Sam
+#4115,21-10-26 6:12 PM,T10,Burrata,Starter,1,9.50,,Amex,Martina
+#4115,21-10-26 6:12 PM,T10,Burrata,Starter,1,9.50,,Card,Martina
+#4116,21-10-26 9:12 PM,Deliveroo,House Red 175ml,Drinks,1,7.20,,Deliveroo,Gio
+#4116,21-10-26 9:12 PM,Deliveroo,Calamari,Starter,1,8.75,,Deliveroo,Sam
+#4116,21-10-26 9:12 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Sam
+#4116,21-10-26 9:12 PM,Deliveroo,Seabass,Main,1,21.00,,Deliveroo,Martina
+#4116,21-10-26 9:12 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Sam
+#4117,21-10-26 5:00 PM,T10,Calamari,Starter,1,8.75,,Amex,Gio
+#4117,21-10-26 5:00 PM,T10,House Red 175ml,Drinks,1,7.20,,Cash,Gio
+#4117,21-10-26 5:00 PM,T10,Peroni,Drinks,1,5.80,,Card,Martina
+#4117,21-10-26 5:00 PM,T10,Burrata,Starter,1,9.50,,Cash,Sam
+#4118,21-10-26 5:10 PM,Deliveroo,House Red 175ml,Drinks,1,7.20,,Deliveroo,Martina
+#4118,21-10-26 5:10 PM,Deliveroo,Rigatoni Ragu,Main,1,16.50,,Deliveroo,Gio
+#4118,21-10-26 5:10 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Martina
+#4119,21-10-26 5:28 PM,T10,Negroni,Drinks,1,10.50,,Card,Martina
+#4119,21-10-26 5:28 PM,T10,Calamari,Starter,1,8.75,,Amex,Gio
+#4119,21-10-26 5:28 PM,T10,Burrata,Starter,1,9.50,,Card,Sam
+#4120,21-10-26 9:59 PM,T12,Margherita,Main,1,12.50,,Card,Martina
+#4120,21-10-26 9:59 PM,T12,Seabass,Main,1,21.00,,Card,Sam
+#4121,21-10-26 5:29 PM,T3,Tiramisu,Dessert,1,7.50,,Amex,Sam
+#4121,21-10-26 5:29 PM,T3,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4121,21-10-26 5:29 PM,T3,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4122,21-10-26 6:13 PM,Takeaway,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4122,21-10-26 6:13 PM,Takeaway,Peroni,Drinks,1,5.80,,Card,Gio
+#4122,21-10-26 6:13 PM,Takeaway,Margherita,Main,1,12.50,,Amex,Sam
+#4122,21-10-26 6:13 PM,Takeaway,Margherita,Main,1,12.50,3.13,Card,Gio
+#4122,21-10-26 6:13 PM,Takeaway,Calamari,Starter,1,8.75,,Card,Martina
+#4123,21-10-26 6:30 PM,T6,Seabass,Main,1,21.00,,Cash,Gio
+#4123,21-10-26 6:30 PM,T6,Peroni,Drinks,1,5.80,,Card,Sam
+#4123,21-10-26 6:30 PM,T6,Peroni,Drinks,1,5.80,,Card,Gio
+#4123,21-10-26 6:30 PM,T6,Tiramisu,Dessert,1,7.50,,Cash,Gio
+#4123,21-10-26 6:30 PM,T6,Seabass,Main,1,21.00,,Cash,Gio
+#4124,21-10-26 6:38 PM,T3,Rigatoni Ragu,Main,1,16.50,,Cash,Gio
+#4124,21-10-26 6:38 PM,T3,Burrata,Starter,1,9.50,2.38,Card,Gio
+#4124,21-10-26 6:38 PM,T3,Margherita,Main,1,12.50,,Cash,Sam
+#4125,21-10-26 8:51 PM,T8,Calamari,Starter,1,8.75,,Card,Martina
+#4125,21-10-26 8:51 PM,T8,Seabass,Main,1,21.00,,Amex,Gio
+#4126,21-10-26 7:48 PM,T13,Seabass,Main,1,21.00,,Card,Martina
+#4126,21-10-26 7:48 PM,T13,Calamari,Starter,1,8.75,,Cash,Martina
+#4126,21-10-26 7:48 PM,T13,House Red 175ml,Drinks,1,7.20,,Cash,Gio
+#4127,22-10-26 9:36 PM,T8,Burrata,Starter,1,9.50,,Card,Gio
+#4127,22-10-26 9:36 PM,T8,House Red 175ml,Drinks,1,7.20,,Card,Sam
+#4128,22-10-26 9:08 PM,T3,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4128,22-10-26 9:08 PM,T3,Margherita,Main,1,12.50,,Card,Martina
+#4128,22-10-26 9:08 PM,T3,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4129,22-10-26 8:27 PM,T4,Peroni,Drinks,1,5.80,,Amex,Martina
+#4129,22-10-26 8:27 PM,T4,Negroni,Drinks,1,10.50,,Card,Martina
+#4129,22-10-26 8:27 PM,T4,Burrata,Starter,1,9.50,,Card,Gio
+#4130,22-10-26 5:24 PM,Takeaway,Rigatoni Ragu,Main,1,16.50,,Cash,Gio
+#4130,22-10-26 5:24 PM,Takeaway,Calamari,Starter,1,8.75,,Card,Gio
+#4130,22-10-26 5:24 PM,Takeaway,Negroni,Drinks,1,10.50,,Cash,Martina
+#4130,22-10-26 5:24 PM,Takeaway,Seabass,Main,1,21.00,,Card,Martina
+#4130,22-10-26 5:24 PM,Takeaway,Margherita,Main,1,12.50,,Cash,Martina
+#4131,22-10-26 5:51 PM,T11,Margherita,Main,1,12.50,,Card,Gio
+#4131,22-10-26 5:51 PM,T11,Tiramisu,Dessert,1,7.50,1.88,Card,Martina
+#4131,22-10-26 5:51 PM,T11,Rigatoni Ragu,Main,1,16.50,,Amex,Martina
+#4132,22-10-26 7:00 PM,T5,Burrata,Starter,1,9.50,,Amex,Martina
+#4132,22-10-26 7:00 PM,T5,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4132,22-10-26 7:00 PM,T5,Calamari,Starter,1,8.75,,Cash,Martina
+#4132,22-10-26 7:00 PM,T5,Margherita,Main,1,12.50,,Card,Martina
+#4132,22-10-26 7:00 PM,T5,Peroni,Drinks,1,5.80,,Amex,Martina
+#4133,22-10-26 9:14 PM,T14,Calamari,Starter,1,8.75,,Amex,Gio
+#4133,22-10-26 9:14 PM,T14,Margherita,Main,1,12.50,,Amex,Sam
+#4134,22-10-26 9:47 PM,T3,House Red 175ml,Drinks,1,7.20,,Amex,Martina
+#4134,22-10-26 9:47 PM,T3,Seabass,Main,1,21.00,,Amex,Martina
+#4135,22-10-26 8:02 PM,T7,Peroni,Drinks,1,5.80,,Card,Martina
+#4135,22-10-26 8:02 PM,T7,House Red 175ml,Drinks,1,7.20,,Amex,Gio
+#4135,22-10-26 8:02 PM,T7,Calamari,Starter,1,8.75,,Amex,Sam
+#4135,22-10-26 8:02 PM,T7,Seabass,Main,1,21.00,5.25,Card,Martina
+#4136,22-10-26 6:00 PM,T11,Negroni,Drinks,1,10.50,,Card,Sam
+#4136,22-10-26 6:00 PM,T11,House Red 175ml,Drinks,1,7.20,1.80,Card,Martina
+#4137,22-10-26 6:10 PM,Takeaway,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4137,22-10-26 6:10 PM,Takeaway,Margherita,Main,1,12.50,,Card,Martina
+#4138,22-10-26 7:03 PM,T4,House Red 175ml,Drinks,1,7.20,,Amex,Gio
+#4138,22-10-26 7:03 PM,T4,Negroni,Drinks,1,10.50,,Cash,Gio
+#4138,22-10-26 7:03 PM,T4,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4139,23-10-26 6:42 PM,T2,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4139,23-10-26 6:42 PM,T2,Calamari,Starter,1,8.75,,Amex,Martina
+#4139,23-10-26 6:42 PM,T2,Calamari,Starter,1,8.75,,Card,Martina
+#4139,23-10-26 6:42 PM,T2,Negroni,Drinks,1,10.50,,Card,Gio
+#4139,23-10-26 6:42 PM,T2,Seabass,Main,1,21.00,,Card,Martina
+#4140,23-10-26 9:57 PM,T6,Negroni,Drinks,1,10.50,,Cash,Martina
+#4140,23-10-26 9:57 PM,T6,Calamari,Starter,1,8.75,,Amex,Sam
+#4140,23-10-26 9:57 PM,T6,Calamari,Starter,1,8.75,,Amex,Sam
+#4140,23-10-26 9:57 PM,T6,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4141,23-10-26 8:30 PM,T2,Burrata,Starter,1,9.50,,Card,Martina
+#4141,23-10-26 8:30 PM,T2,Peroni,Drinks,1,5.80,,Card,Gio
+#4142,23-10-26 6:01 PM,T14,Burrata,Starter,1,9.50,,Card,Gio
+#4142,23-10-26 6:01 PM,T14,Margherita,Main,1,12.50,,Card,Sam
+#4142,23-10-26 6:01 PM,T14,Rigatoni Ragu,Main,1,16.50,,Amex,Sam
+#4142,23-10-26 6:01 PM,T14,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4142,23-10-26 6:01 PM,T14,Margherita,Main,1,12.50,,Cash,Gio
+#4143,23-10-26 9:44 PM,T5,Margherita,Main,1,12.50,,Cash,Sam
+#4143,23-10-26 9:44 PM,T5,Burrata,Starter,1,9.50,,Card,Sam
+#4143,23-10-26 9:44 PM,T5,Burrata,Starter,1,9.50,,Card,Sam
+#4144,23-10-26 9:40 PM,T14,Seabass,Main,1,21.00,,Card,Sam
+#4144,23-10-26 9:40 PM,T14,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4144,23-10-26 9:40 PM,T14,Seabass,Main,1,21.00,,Card,Sam
+#4144,23-10-26 9:40 PM,T14,Burrata,Starter,1,9.50,,Amex,Gio
+#4144,23-10-26 9:40 PM,T14,House Red 175ml,Drinks,1,7.20,,Cash,Sam
+#4145,23-10-26 8:14 PM,T11,Seabass,Main,1,21.00,,Card,Martina
+#4145,23-10-26 8:14 PM,T11,Negroni,Drinks,1,10.50,,Card,Martina
+#4145,23-10-26 8:14 PM,T11,Peroni,Drinks,1,5.80,,Card,Martina
+#4145,23-10-26 8:14 PM,T11,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4146,23-10-26 6:06 PM,T10,Negroni,Drinks,1,10.50,,Amex,Sam
+#4146,23-10-26 6:06 PM,T10,Calamari,Starter,1,8.75,,Amex,Sam
+#4146,23-10-26 6:06 PM,T10,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4146,23-10-26 6:06 PM,T10,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4147,23-10-26 7:16 PM,T14,Burrata,Starter,1,9.50,,Card,Gio
+#4147,23-10-26 7:16 PM,T14,House Red 175ml,Drinks,1,7.20,,Amex,Martina
+#4147,23-10-26 7:16 PM,T14,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4148,23-10-26 7:51 PM,T13,Calamari,Starter,1,8.75,,Cash,Gio
+#4148,23-10-26 7:51 PM,T13,Seabass,Main,1,21.00,,Amex,Gio
+#4148,23-10-26 7:51 PM,T13,House Red 175ml,Drinks,1,7.20,,Card,Sam
+#4148,23-10-26 7:51 PM,T13,Rigatoni Ragu,Main,1,16.50,,Amex,Martina
+#4149,23-10-26 8:33 PM,T5,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4149,23-10-26 8:33 PM,T5,Rigatoni Ragu,Main,1,16.50,,Amex,Gio
+#4150,23-10-26 9:15 PM,T9,Margherita,Main,1,12.50,,Card,Sam
+#4150,23-10-26 9:15 PM,T9,Burrata,Starter,1,9.50,,Amex,Martina
+#4150,23-10-26 9:15 PM,T9,Seabass,Main,1,21.00,,Amex,Sam
+#4150,23-10-26 9:15 PM,T9,Calamari,Starter,1,8.75,,Amex,Sam
+#4151,23-10-26 6:14 PM,T8,Margherita,Main,1,12.50,,Card,Gio
+#4151,23-10-26 6:14 PM,T8,House Red 175ml,Drinks,1,7.20,,Amex,Martina
+#4151,23-10-26 6:14 PM,T8,Seabass,Main,1,21.00,,Cash,Gio
+#4151,23-10-26 6:14 PM,T8,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4152,23-10-26 7:18 PM,T6,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4152,23-10-26 7:18 PM,T6,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4152,23-10-26 7:18 PM,T6,Seabass,Main,1,21.00,,Amex,Sam
+#4152,23-10-26 7:18 PM,T6,Seabass,Main,1,21.00,,Card,Sam
+#4152,23-10-26 7:18 PM,T6,Burrata,Starter,1,9.50,,Cash,Martina
+#4153,23-10-26 9:25 PM,T7,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4153,23-10-26 9:25 PM,T7,Calamari,Starter,1,8.75,,Cash,Sam
+#4153,23-10-26 9:25 PM,T7,Calamari,Starter,1,8.75,,Card,Gio
+#4153,23-10-26 9:25 PM,T7,Burrata,Starter,1,9.50,,Amex,Sam
+#4153,23-10-26 9:25 PM,T7,Margherita,Main,1,12.50,,Cash,Sam
+#4154,23-10-26 6:54 PM,T9,Seabass,Main,1,21.00,5.25,Cash,Martina
+#4154,23-10-26 6:54 PM,T9,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4155,23-10-26 5:38 PM,T11,Peroni,Drinks,1,5.80,,Card,Gio
+#4155,23-10-26 5:38 PM,T11,Negroni,Drinks,1,10.50,,Cash,Gio
+#4155,23-10-26 5:38 PM,T11,Rigatoni Ragu,Main,1,16.50,,Cash,Martina
+#4156,23-10-26 7:46 PM,T11,Peroni,Drinks,1,5.80,,Amex,Gio
+#4156,23-10-26 7:46 PM,T11,Calamari,Starter,1,8.75,,Card,Gio
+#4156,23-10-26 7:46 PM,T11,Calamari,Starter,1,8.75,,Cash,Martina
+#4156,23-10-26 7:46 PM,T11,Peroni,Drinks,1,5.80,,Card,Sam
+#4157,23-10-26 5:38 PM,T9,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4157,23-10-26 5:38 PM,T9,Calamari,Starter,1,8.75,,Card,Martina
+#4157,23-10-26 5:38 PM,T9,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4158,23-10-26 7:17 PM,T6,Rigatoni Ragu,Main,1,16.50,,Amex,Gio
+#4158,23-10-26 7:17 PM,T6,Negroni,Drinks,1,10.50,,Amex,Martina
+#4159,23-10-26 5:56 PM,T14,Margherita,Main,1,12.50,,Amex,Gio
+#4159,23-10-26 5:56 PM,T14,Calamari,Starter,1,8.75,,Card,Sam
+#4159,23-10-26 5:56 PM,T14,Peroni,Drinks,1,5.80,,Amex,Sam
+#4160,23-10-26 9:15 PM,T6,Burrata,Starter,1,9.50,,Card,Gio
+#4160,23-10-26 9:15 PM,T6,Tiramisu,Dessert,1,7.50,,Amex,Gio
+#4161,23-10-26 8:33 PM,T13,Seabass,Main,1,21.00,,Cash,Gio
+#4161,23-10-26 8:33 PM,T13,Calamari,Starter,1,8.75,,Card,Sam
+#4161,23-10-26 8:33 PM,T13,Rigatoni Ragu,Main,1,16.50,,Cash,Gio
+#4161,23-10-26 8:33 PM,T13,Margherita,Main,1,12.50,,Cash,Martina
+#4161,23-10-26 8:33 PM,T13,Peroni,Drinks,1,5.80,,Card,Martina
+#4162,23-10-26 5:07 PM,T6,Margherita,Main,1,12.50,,Cash,Sam
+#4162,23-10-26 5:07 PM,T6,Seabass,Main,1,21.00,,Cash,Gio
+#4162,23-10-26 5:07 PM,T6,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4163,23-10-26 6:56 PM,T8,Calamari,Starter,1,8.75,,Cash,Sam
+#4163,23-10-26 6:56 PM,T8,Peroni,Drinks,1,5.80,,Amex,Martina
+#4163,23-10-26 6:56 PM,T8,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4164,23-10-26 9:24 PM,T12,House Red 175ml,Drinks,1,7.20,,Amex,Gio
+#4164,23-10-26 9:24 PM,T12,Margherita,Main,1,12.50,,Amex,Gio
+#4164,23-10-26 9:24 PM,T12,Margherita,Main,1,12.50,,Card,Gio
+#4164,23-10-26 9:24 PM,T12,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4164,23-10-26 9:24 PM,T12,Seabass,Main,1,21.00,,Card,Gio
+#4165,23-10-26 7:21 PM,T6,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4165,23-10-26 7:21 PM,T6,House Red 175ml,Drinks,1,7.20,,Amex,Martina
+#4165,23-10-26 7:21 PM,T6,Margherita,Main,1,12.50,,Card,Sam
+#4165,23-10-26 7:21 PM,T6,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4165,23-10-26 7:21 PM,T6,Peroni,Drinks,1,5.80,,Card,Martina
+#4166,23-10-26 6:11 PM,Takeaway,Negroni,Drinks,1,10.50,,Cash,Gio
+#4166,23-10-26 6:11 PM,Takeaway,Tiramisu,Dessert,1,7.50,1.88,Cash,Martina
+#4167,23-10-26 7:47 PM,Takeaway,Peroni,Drinks,1,5.80,,Cash,Martina
+#4167,23-10-26 7:47 PM,Takeaway,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4167,23-10-26 7:47 PM,Takeaway,Margherita,Main,1,12.50,,Card,Sam
+#4167,23-10-26 7:47 PM,Takeaway,Calamari,Starter,1,8.75,,Card,Gio
+#4168,23-10-26 6:31 PM,T14,Burrata,Starter,1,9.50,,Card,Gio
+#4168,23-10-26 6:31 PM,T14,Peroni,Drinks,1,5.80,,Card,Sam
+#4169,23-10-26 5:20 PM,T9,Burrata,Starter,1,9.50,,Card,Gio
+#4169,23-10-26 5:20 PM,T9,Burrata,Starter,1,9.50,,Cash,Sam
+#4169,23-10-26 5:20 PM,T9,Calamari,Starter,1,8.75,,Amex,Gio
+#4169,23-10-26 5:20 PM,T9,Seabass,Main,1,21.00,,Card,Gio
+#4169,23-10-26 5:20 PM,T9,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4170,24-10-26 9:23 PM,T2,Calamari,Starter,1,8.75,,Cash,Martina
+#4170,24-10-26 9:23 PM,T2,Calamari,Starter,1,8.75,,Cash,Sam
+#4170,24-10-26 9:23 PM,T2,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4171,24-10-26 5:10 PM,T1,Tiramisu,Dessert,1,7.50,,Amex,Gio
+#4171,24-10-26 5:10 PM,T1,House Red 175ml,Drinks,1,7.20,,Cash,Martina
+#4171,24-10-26 5:10 PM,T1,Margherita,Main,1,12.50,,Card,Martina
+#4171,24-10-26 5:10 PM,T1,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4171,24-10-26 5:10 PM,T1,Negroni,Drinks,1,10.50,,Card,Martina
+#4172,24-10-26 5:34 PM,T4,Burrata,Starter,1,9.50,,Card,Sam
+#4172,24-10-26 5:34 PM,T4,House Red 175ml,Drinks,1,7.20,,Cash,Sam
+#4173,24-10-26 6:23 PM,T1,Burrata,Starter,1,9.50,,Cash,Martina
+#4173,24-10-26 6:23 PM,T1,House Red 175ml,Drinks,1,7.20,,Amex,Gio
+#4173,24-10-26 6:23 PM,T1,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4173,24-10-26 6:23 PM,T1,Peroni,Drinks,1,5.80,,Amex,Sam
+#4174,24-10-26 5:55 PM,T11,Burrata,Starter,1,9.50,,Card,Martina
+#4174,24-10-26 5:55 PM,T11,Tiramisu,Dessert,1,7.50,,Amex,Gio
+#4174,24-10-26 5:55 PM,T11,Calamari,Starter,1,8.75,,Amex,Gio
+#4174,24-10-26 5:55 PM,T11,Margherita,Main,1,12.50,,Cash,Gio
+#4174,24-10-26 5:55 PM,T11,Margherita,Main,1,12.50,,Card,Martina
+#4175,24-10-26 7:34 PM,T2,Peroni,Drinks,1,5.80,,Cash,Martina
+#4175,24-10-26 7:34 PM,T2,Peroni,Drinks,1,5.80,,Card,Sam
+#4175,24-10-26 7:34 PM,T2,Seabass,Main,1,21.00,,Card,Sam
+#4175,24-10-26 7:34 PM,T2,Calamari,Starter,1,8.75,,Card,Gio
+#4176,24-10-26 8:22 PM,T10,Calamari,Starter,1,8.75,,Card,Sam
+#4176,24-10-26 8:22 PM,T10,Burrata,Starter,1,9.50,,Amex,Martina
+#4177,24-10-26 9:59 PM,T2,Burrata,Starter,1,9.50,,Card,Martina
+#4177,24-10-26 9:59 PM,T2,Burrata,Starter,1,9.50,,Amex,Sam
+#4178,24-10-26 8:20 PM,T12,Burrata,Starter,1,9.50,,Cash,Sam
+#4178,24-10-26 8:20 PM,T12,House Red 175ml,Drinks,1,7.20,,Cash,Gio
+#4179,24-10-26 8:40 PM,T11,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4179,24-10-26 8:40 PM,T11,House Red 175ml,Drinks,1,7.20,,Amex,Sam
+#4179,24-10-26 8:40 PM,T11,Negroni,Drinks,1,10.50,,Card,Gio
+#4180,24-10-26 5:43 PM,Takeaway,Calamari,Starter,1,8.75,,Card,Martina
+#4180,24-10-26 5:43 PM,Takeaway,Rigatoni Ragu,Main,1,16.50,,Amex,Sam
+#4180,24-10-26 5:43 PM,Takeaway,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4180,24-10-26 5:43 PM,Takeaway,Burrata,Starter,1,9.50,,Card,Gio
+#4181,24-10-26 6:10 PM,Deliveroo,Calamari,Starter,1,8.75,,Deliveroo,Sam
+#4181,24-10-26 6:10 PM,Deliveroo,Tiramisu,Dessert,1,7.50,,Deliveroo,Sam
+#4181,24-10-26 6:10 PM,Deliveroo,Burrata,Starter,1,9.50,,Deliveroo,Gio
+#4181,24-10-26 6:10 PM,Deliveroo,Calamari,Starter,1,8.75,,Deliveroo,Gio
+#4182,24-10-26 9:58 PM,T7,Calamari,Starter,1,8.75,2.19,Amex,Sam
+#4182,24-10-26 9:58 PM,T7,Peroni,Drinks,1,5.80,,Amex,Martina
+#4182,24-10-26 9:58 PM,T7,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4182,24-10-26 9:58 PM,T7,Calamari,Starter,1,8.75,,Cash,Martina
+#4182,24-10-26 9:58 PM,T7,Margherita,Main,1,12.50,3.13,Card,Sam
+#4183,24-10-26 8:03 PM,T2,Margherita,Main,1,12.50,,Amex,Martina
+#4183,24-10-26 8:03 PM,T2,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4183,24-10-26 8:03 PM,T2,Seabass,Main,1,21.00,,Card,Martina
+#4184,24-10-26 5:44 PM,Deliveroo,Peroni,Drinks,1,5.80,,Deliveroo,Martina
+#4184,24-10-26 5:44 PM,Deliveroo,Calamari,Starter,1,8.75,,Deliveroo,Gio
+#4184,24-10-26 5:44 PM,Deliveroo,House Red 175ml,Drinks,1,7.20,,Deliveroo,Sam
+#4185,24-10-26 9:58 PM,T11,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4185,24-10-26 9:58 PM,T11,Seabass,Main,1,21.00,,Card,Sam
+#4185,24-10-26 9:58 PM,T11,Tiramisu,Dessert,1,7.50,1.88,Cash,Sam
+#4185,24-10-26 9:58 PM,T11,Burrata,Starter,1,9.50,,Card,Martina
+#4185,24-10-26 9:58 PM,T11,Negroni,Drinks,1,10.50,,Amex,Sam
+#4186,24-10-26 9:17 PM,T1,Peroni,Drinks,1,5.80,,Card,Sam
+#4186,24-10-26 9:17 PM,T1,Burrata,Starter,1,9.50,,Card,Gio
+#4186,24-10-26 9:17 PM,T1,Peroni,Drinks,1,5.80,,Card,Gio
+#4186,24-10-26 9:17 PM,T1,House Red 175ml,Drinks,1,7.20,,Card,Gio
+#4186,24-10-26 9:17 PM,T1,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4187,24-10-26 9:36 PM,T2,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4187,24-10-26 9:36 PM,T2,Margherita,Main,1,12.50,,Card,Martina
+#4188,24-10-26 6:21 PM,T6,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4188,24-10-26 6:21 PM,T6,Margherita,Main,1,12.50,3.13,Cash,Gio
+#4188,24-10-26 6:21 PM,T6,Tiramisu,Dessert,1,7.50,1.88,Cash,Gio
+#4189,24-10-26 9:47 PM,T13,Seabass,Main,1,21.00,,Amex,Martina
+#4189,24-10-26 9:47 PM,T13,Burrata,Starter,1,9.50,,Card,Gio
+#4189,24-10-26 9:47 PM,T13,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4189,24-10-26 9:47 PM,T13,Calamari,Starter,1,8.75,,Card,Martina
+#4189,24-10-26 9:47 PM,T13,Peroni,Drinks,1,5.80,,Card,Sam
+#4190,24-10-26 8:06 PM,T3,Seabass,Main,1,21.00,,Card,Gio
+#4190,24-10-26 8:06 PM,T3,Seabass,Main,1,21.00,,Amex,Martina
+#4190,24-10-26 8:06 PM,T3,Seabass,Main,1,21.00,5.25,Cash,Sam
+#4190,24-10-26 8:06 PM,T3,Rigatoni Ragu,Main,1,16.50,,Cash,Martina
+#4190,24-10-26 8:06 PM,T3,Peroni,Drinks,1,5.80,,Card,Sam
+#4191,24-10-26 7:40 PM,Takeaway,Peroni,Drinks,1,5.80,,Cash,Gio
+#4191,24-10-26 7:40 PM,Takeaway,Negroni,Drinks,1,10.50,,Card,Sam
+#4191,24-10-26 7:40 PM,Takeaway,House Red 175ml,Drinks,1,7.20,,Cash,Gio
+#4192,25-10-26 9:48 PM,T8,Margherita,Main,1,12.50,,Card,Martina
+#4192,25-10-26 9:48 PM,T8,House Red 175ml,Drinks,1,7.20,,Card,Sam
+#4192,25-10-26 9:48 PM,T8,Burrata,Starter,1,9.50,,Card,Martina
+#4192,25-10-26 9:48 PM,T8,Peroni,Drinks,1,5.80,,Card,Martina
+#4193,25-10-26 5:35 PM,T2,Calamari,Starter,1,8.75,,Card,Sam
+#4193,25-10-26 5:35 PM,T2,Peroni,Drinks,1,5.80,,Cash,Gio
+#4193,25-10-26 5:35 PM,T2,Tiramisu,Dessert,1,7.50,,Amex,Sam
+#4193,25-10-26 5:35 PM,T2,Rigatoni Ragu,Main,1,16.50,,Amex,Martina
+#4193,25-10-26 5:35 PM,T2,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4194,25-10-26 8:27 PM,T5,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4194,25-10-26 8:27 PM,T5,Burrata,Starter,1,9.50,,Card,Gio
+#4194,25-10-26 8:27 PM,T5,Margherita,Main,1,12.50,,Card,Sam
+#4195,25-10-26 7:07 PM,T7,Seabass,Main,1,21.00,,Cash,Martina
+#4195,25-10-26 7:07 PM,T7,Seabass,Main,1,21.00,,Card,Martina
+#4196,25-10-26 5:24 PM,Takeaway,Burrata,Starter,1,9.50,,Card,Sam
+#4196,25-10-26 5:24 PM,Takeaway,Seabass,Main,1,21.00,,Card,Martina
+#4196,25-10-26 5:24 PM,Takeaway,Calamari,Starter,1,8.75,2.19,Amex,Sam
+#4197,25-10-26 5:23 PM,T11,Tiramisu,Dessert,1,7.50,,Cash,Martina
+#4197,25-10-26 5:23 PM,T11,Seabass,Main,1,21.00,,Card,Sam
+#4197,25-10-26 5:23 PM,T11,Negroni,Drinks,1,10.50,,Card,Gio
+#4197,25-10-26 5:23 PM,T11,Tiramisu,Dessert,1,7.50,,Amex,Sam
+#4197,25-10-26 5:23 PM,T11,Burrata,Starter,1,9.50,,Card,Martina
+#4198,25-10-26 8:51 PM,Takeaway,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4198,25-10-26 8:51 PM,Takeaway,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4198,25-10-26 8:51 PM,Takeaway,Negroni,Drinks,1,10.50,,Card,Sam
+#4198,25-10-26 8:51 PM,Takeaway,House Red 175ml,Drinks,1,7.20,,Cash,Martina
+#4199,25-10-26 5:36 PM,T7,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4199,25-10-26 5:36 PM,T7,Burrata,Starter,1,9.50,,Amex,Gio
+#4199,25-10-26 5:36 PM,T7,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4199,25-10-26 5:36 PM,T7,Calamari,Starter,1,8.75,,Cash,Sam
+#4199,25-10-26 5:36 PM,T7,Margherita,Main,1,12.50,,Amex,Martina
+#4200,25-10-26 5:29 PM,Takeaway,Burrata,Starter,1,9.50,2.38,Card,Sam
+#4200,25-10-26 5:29 PM,Takeaway,Negroni,Drinks,1,10.50,,Cash,Gio
+#4200,25-10-26 5:29 PM,Takeaway,Negroni,Drinks,1,10.50,,Cash,Sam
+#4200,25-10-26 5:29 PM,Takeaway,Peroni,Drinks,1,5.80,,Card,Sam
+#4201,25-10-26 7:23 PM,T14,Burrata,Starter,1,9.50,,Card,Martina
+#4201,25-10-26 7:23 PM,T14,Margherita,Main,1,12.50,,Amex,Gio
+#4201,25-10-26 7:23 PM,T14,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4201,25-10-26 7:23 PM,T14,Negroni,Drinks,1,10.50,,Card,Martina
+#4201,25-10-26 7:23 PM,T14,Burrata,Starter,1,9.50,,Card,Sam
+#4202,25-10-26 8:44 PM,T14,Margherita,Main,1,12.50,,Amex,Martina
+#4202,25-10-26 8:44 PM,T14,Rigatoni Ragu,Main,1,16.50,,Cash,Sam
+#4202,25-10-26 8:44 PM,T14,Seabass,Main,1,21.00,,Amex,Gio
+#4203,25-10-26 8:45 PM,T8,Burrata,Starter,1,9.50,,Card,Gio
+#4203,25-10-26 8:45 PM,T8,Peroni,Drinks,1,5.80,,Card,Sam
+#4203,25-10-26 8:45 PM,T8,Calamari,Starter,1,8.75,,Card,Gio
+#4203,25-10-26 8:45 PM,T8,Peroni,Drinks,1,5.80,,Cash,Sam
+#4203,25-10-26 8:45 PM,T8,Peroni,Drinks,1,5.80,,Card,Gio
+#4204,25-10-26 8:02 PM,T1,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4204,25-10-26 8:02 PM,T1,Seabass,Main,1,21.00,,Card,Sam
+#4204,25-10-26 8:02 PM,T1,Peroni,Drinks,1,5.80,,Card,Sam
+#4204,25-10-26 8:02 PM,T1,Peroni,Drinks,1,5.80,,Card,Sam
+#4204,25-10-26 8:02 PM,T1,Peroni,Drinks,1,5.80,,Amex,Martina
+#4205,25-10-26 8:45 PM,T7,Margherita,Main,1,12.50,,Card,Gio
+#4205,25-10-26 8:45 PM,T7,Seabass,Main,1,21.00,,Cash,Sam
+#4205,25-10-26 8:45 PM,T7,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4205,25-10-26 8:45 PM,T7,Calamari,Starter,1,8.75,,Card,Martina
+#4205,25-10-26 8:45 PM,T7,Tiramisu,Dessert,1,7.50,1.88,Amex,Sam
+#4206,25-10-26 6:01 PM,T13,Margherita,Main,1,12.50,,Card,Gio
+#4206,25-10-26 6:01 PM,T13,House Red 175ml,Drinks,1,7.20,,Card,Gio
+#4206,25-10-26 6:01 PM,T13,Calamari,Starter,1,8.75,,Card,Gio
+#4207,25-10-26 5:40 PM,T1,Burrata,Starter,1,9.50,,Card,Gio
+#4207,25-10-26 5:40 PM,T1,Negroni,Drinks,1,10.50,,Card,Sam
+#4207,25-10-26 5:40 PM,T1,Peroni,Drinks,1,5.80,,Amex,Gio
+#4208,25-10-26 7:16 PM,T7,Burrata,Starter,1,9.50,,Amex,Gio
+#4208,25-10-26 7:16 PM,T7,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4208,25-10-26 7:16 PM,T7,Negroni,Drinks,1,10.50,,Card,Gio
+#4209,25-10-26 5:20 PM,T7,Seabass,Main,1,21.00,5.25,Cash,Gio
+#4209,25-10-26 5:20 PM,T7,Calamari,Starter,1,8.75,,Cash,Sam
+#4209,25-10-26 5:20 PM,T7,Calamari,Starter,1,8.75,,Card,Gio
+#4209,25-10-26 5:20 PM,T7,Peroni,Drinks,1,5.80,,Card,Martina
+#4209,25-10-26 5:20 PM,T7,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4210,25-10-26 7:01 PM,T14,Burrata,Starter,1,9.50,,Amex,Martina
+#4210,25-10-26 7:01 PM,T14,Margherita,Main,1,12.50,,Card,Martina
+#4210,25-10-26 7:01 PM,T14,Calamari,Starter,1,8.75,,Amex,Martina
+#4210,25-10-26 7:01 PM,T14,Burrata,Starter,1,9.50,,Card,Martina
+#4210,25-10-26 7:01 PM,T14,Peroni,Drinks,1,5.80,,Cash,Gio
+#4211,25-10-26 5:45 PM,T14,Calamari,Starter,1,8.75,,Cash,Martina
+#4211,25-10-26 5:45 PM,T14,Calamari,Starter,1,8.75,,Cash,Martina
+#4212,25-10-26 8:49 PM,T1,Tiramisu,Dessert,1,7.50,,Amex,Gio
+#4212,25-10-26 8:49 PM,T1,Burrata,Starter,1,9.50,,Card,Sam
+#4213,25-10-26 9:04 PM,T3,Seabass,Main,1,21.00,,Card,Martina
+#4213,25-10-26 9:04 PM,T3,Negroni,Drinks,1,10.50,,Card,Gio
+#4214,25-10-26 7:13 PM,T2,House Red 175ml,Drinks,1,7.20,,Card,Sam
+#4214,25-10-26 7:13 PM,T2,Margherita,Main,1,12.50,,Card,Gio
+#4215,25-10-26 6:04 PM,T11,Rigatoni Ragu,Main,1,16.50,,Cash,Sam
+#4215,25-10-26 6:04 PM,T11,Negroni,Drinks,1,10.50,,Cash,Sam
+#4215,25-10-26 6:04 PM,T11,Rigatoni Ragu,Main,1,16.50,4.13,Cash,Sam
+#4216,25-10-26 5:15 PM,T8,Seabass,Main,1,21.00,,Cash,Gio
+#4216,25-10-26 5:15 PM,T8,Margherita,Main,1,12.50,,Card,Martina
+#4216,25-10-26 5:15 PM,T8,Burrata,Starter,1,9.50,,Card,Martina
+#4217,25-10-26 7:05 PM,T6,Margherita,Main,1,12.50,,Amex,Martina
+#4217,25-10-26 7:05 PM,T6,Negroni,Drinks,1,10.50,,Card,Sam
+#4217,25-10-26 7:05 PM,T6,Calamari,Starter,1,8.75,,Card,Martina
+#4217,25-10-26 7:05 PM,T6,Burrata,Starter,1,9.50,,Cash,Martina
+#4218,25-10-26 6:25 PM,T4,Rigatoni Ragu,Main,1,16.50,,Amex,Gio
+#4218,25-10-26 6:25 PM,T4,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4218,25-10-26 6:25 PM,T4,Rigatoni Ragu,Main,1,16.50,,Amex,Sam
+#4219,25-10-26 6:54 PM,T6,Margherita,Main,1,12.50,,Amex,Gio
+#4219,25-10-26 6:54 PM,T6,Negroni,Drinks,1,10.50,,Card,Gio
+#4220,25-10-26 7:12 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Sam
+#4220,25-10-26 7:12 PM,Deliveroo,Tiramisu,Dessert,1,7.50,,Deliveroo,Sam
+#4220,25-10-26 7:12 PM,Deliveroo,Margherita,Main,1,12.50,,Deliveroo,Martina
+#4221,25-10-26 5:53 PM,T11,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4221,25-10-26 5:53 PM,T11,Rigatoni Ragu,Main,1,16.50,,Cash,Sam
+#4222,27-10-26 8:04 PM,T1,Rigatoni Ragu,Main,1,16.50,,Cash,Sam
+#4222,27-10-26 8:04 PM,T1,Peroni,Drinks,1,5.80,,Card,Sam
+#4222,27-10-26 8:04 PM,T1,Calamari,Starter,1,8.75,,Card,Gio
+#4222,27-10-26 8:04 PM,T1,Burrata,Starter,1,9.50,,Amex,Martina
+#4223,27-10-26 8:52 PM,T13,House Red 175ml,Drinks,1,7.20,,Card,Gio
+#4223,27-10-26 8:52 PM,T13,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4223,27-10-26 8:52 PM,T13,Margherita,Main,1,12.50,,Amex,Martina
+#4223,27-10-26 8:52 PM,T13,Rigatoni Ragu,Main,1,16.50,,Cash,Sam
+#4224,27-10-26 8:41 PM,T10,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4224,27-10-26 8:41 PM,T10,Burrata,Starter,1,9.50,,Amex,Martina
+#4224,27-10-26 8:41 PM,T10,Tiramisu,Dessert,1,7.50,1.88,Amex,Gio
+#4224,27-10-26 8:41 PM,T10,House Red 175ml,Drinks,1,7.20,,Card,Sam
+#4224,27-10-26 8:41 PM,T10,Calamari,Starter,1,8.75,,Card,Gio
+#4225,27-10-26 9:43 PM,T5,Tiramisu,Dessert,1,7.50,1.88,Cash,Sam
+#4225,27-10-26 9:43 PM,T5,Burrata,Starter,1,9.50,,Card,Martina
+#4225,27-10-26 9:43 PM,T5,Negroni,Drinks,1,10.50,,Card,Gio
+#4226,27-10-26 6:42 PM,T2,Seabass,Main,1,21.00,,Cash,Gio
+#4226,27-10-26 6:42 PM,T2,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4226,27-10-26 6:42 PM,T2,Burrata,Starter,1,9.50,,Amex,Gio
+#4226,27-10-26 6:42 PM,T2,Negroni,Drinks,1,10.50,,Card,Sam
+#4227,27-10-26 5:24 PM,T5,Rigatoni Ragu,Main,1,16.50,,Cash,Sam
+#4227,27-10-26 5:24 PM,T5,Negroni,Drinks,1,10.50,,Amex,Martina
+#4227,27-10-26 5:24 PM,T5,Calamari,Starter,1,8.75,,Card,Sam
+#4227,27-10-26 5:24 PM,T5,Negroni,Drinks,1,10.50,,Cash,Gio
+#4228,27-10-26 9:14 PM,T9,Negroni,Drinks,1,10.50,,Amex,Martina
+#4228,27-10-26 9:14 PM,T9,Negroni,Drinks,1,10.50,,Cash,Gio
+#4228,27-10-26 9:14 PM,T9,Burrata,Starter,1,9.50,,Card,Martina
+#4229,27-10-26 7:07 PM,T7,Peroni,Drinks,1,5.80,,Cash,Martina
+#4229,27-10-26 7:07 PM,T7,Negroni,Drinks,1,10.50,,Cash,Gio
+#4230,27-10-26 7:39 PM,T5,Negroni,Drinks,1,10.50,,Card,Gio
+#4230,27-10-26 7:39 PM,T5,Rigatoni Ragu,Main,1,16.50,,Amex,Sam
+#4230,27-10-26 7:39 PM,T5,House Red 175ml,Drinks,1,7.20,,Card,Gio
+#4231,27-10-26 9:52 PM,T6,Calamari,Starter,1,8.75,,Card,Martina
+#4231,27-10-26 9:52 PM,T6,House Red 175ml,Drinks,1,7.20,,Card,Gio
+#4231,27-10-26 9:52 PM,T6,Burrata,Starter,1,9.50,,Amex,Martina
+#4231,27-10-26 9:52 PM,T6,Seabass,Main,1,21.00,,Amex,Sam
+#4232,27-10-26 9:53 PM,T2,House Red 175ml,Drinks,1,7.20,,Amex,Gio
+#4232,27-10-26 9:53 PM,T2,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4232,27-10-26 9:53 PM,T2,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4233,27-10-26 9:42 PM,Deliveroo,Calamari,Starter,1,8.75,,Deliveroo,Martina
+#4233,27-10-26 9:42 PM,Deliveroo,Rigatoni Ragu,Main,1,16.50,,Deliveroo,Gio
+#4233,27-10-26 9:42 PM,Deliveroo,House Red 175ml,Drinks,1,7.20,,Deliveroo,Sam
+#4233,27-10-26 9:42 PM,Deliveroo,Burrata,Starter,1,9.50,,Deliveroo,Gio
+#4234,28-10-26 5:03 PM,T12,Negroni,Drinks,1,10.50,,Card,Sam
+#4234,28-10-26 5:03 PM,T12,House Red 175ml,Drinks,1,7.20,,Amex,Sam
+#4235,28-10-26 5:47 PM,T3,Burrata,Starter,1,9.50,,Amex,Sam
+#4235,28-10-26 5:47 PM,T3,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4235,28-10-26 5:47 PM,T3,Negroni,Drinks,1,10.50,,Card,Sam
+#4235,28-10-26 5:47 PM,T3,House Red 175ml,Drinks,1,7.20,,Cash,Gio
+#4236,28-10-26 7:02 PM,Deliveroo,House Red 175ml,Drinks,1,7.20,,Deliveroo,Gio
+#4236,28-10-26 7:02 PM,Deliveroo,House Red 175ml,Drinks,1,7.20,,Deliveroo,Sam
+#4236,28-10-26 7:02 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Gio
+#4236,28-10-26 7:02 PM,Deliveroo,Tiramisu,Dessert,1,7.50,,Deliveroo,Gio
+#4236,28-10-26 7:02 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Martina
+#4237,28-10-26 9:09 PM,T6,Negroni,Drinks,1,10.50,,Amex,Martina
+#4237,28-10-26 9:09 PM,T6,House Red 175ml,Drinks,1,7.20,,Amex,Sam
+#4237,28-10-26 9:09 PM,T6,Burrata,Starter,1,9.50,,Card,Gio
+#4237,28-10-26 9:09 PM,T6,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4238,28-10-26 8:43 PM,Deliveroo,Margherita,Main,1,12.50,,Deliveroo,Sam
+#4238,28-10-26 8:43 PM,Deliveroo,Seabass,Main,1,21.00,,Deliveroo,Sam
+#4239,28-10-26 5:07 PM,T5,Negroni,Drinks,1,10.50,,Cash,Gio
+#4239,28-10-26 5:07 PM,T5,Calamari,Starter,1,8.75,,Cash,Sam
+#4239,28-10-26 5:07 PM,T5,Calamari,Starter,1,8.75,,Card,Gio
+#4239,28-10-26 5:07 PM,T5,House Red 175ml,Drinks,1,7.20,,Card,Gio
+#4239,28-10-26 5:07 PM,T5,Calamari,Starter,1,8.75,,Card,Martina
+#4240,28-10-26 6:21 PM,T2,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4240,28-10-26 6:21 PM,T2,Negroni,Drinks,1,10.50,,Amex,Sam
+#4240,28-10-26 6:21 PM,T2,Margherita,Main,1,12.50,,Amex,Sam
+#4240,28-10-26 6:21 PM,T2,Seabass,Main,1,21.00,,Amex,Gio
+#4240,28-10-26 6:21 PM,T2,Rigatoni Ragu,Main,1,16.50,,Amex,Martina
+#4241,28-10-26 7:26 PM,Takeaway,Peroni,Drinks,1,5.80,,Amex,Sam
+#4241,28-10-26 7:26 PM,Takeaway,House Red 175ml,Drinks,1,7.20,,Amex,Gio
+#4241,28-10-26 7:26 PM,Takeaway,House Red 175ml,Drinks,1,7.20,,Card,Gio
+#4241,28-10-26 7:26 PM,Takeaway,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4241,28-10-26 7:26 PM,Takeaway,Negroni,Drinks,1,10.50,,Amex,Sam
+#4242,28-10-26 9:13 PM,T13,Peroni,Drinks,1,5.80,,Amex,Sam
+#4242,28-10-26 9:13 PM,T13,Calamari,Starter,1,8.75,,Card,Gio
+#4242,28-10-26 9:13 PM,T13,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4243,28-10-26 8:20 PM,T9,House Red 175ml,Drinks,1,7.20,,Amex,Sam
+#4243,28-10-26 8:20 PM,T9,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4243,28-10-26 8:20 PM,T9,Seabass,Main,1,21.00,,Amex,Gio
+#4243,28-10-26 8:20 PM,T9,Margherita,Main,1,12.50,,Cash,Sam
+#4244,28-10-26 8:16 PM,T13,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4244,28-10-26 8:16 PM,T13,Peroni,Drinks,1,5.80,,Amex,Martina
+#4244,28-10-26 8:16 PM,T13,Seabass,Main,1,21.00,,Amex,Sam
+#4244,28-10-26 8:16 PM,T13,Tiramisu,Dessert,1,7.50,,Amex,Gio
+#4245,29-10-26 5:31 PM,T7,Calamari,Starter,1,8.75,,Amex,Sam
+#4245,29-10-26 5:31 PM,T7,Tiramisu,Dessert,1,7.50,,Cash,Martina
+#4246,29-10-26 9:23 PM,T5,Calamari,Starter,1,8.75,,Amex,Martina
+#4246,29-10-26 9:23 PM,T5,Burrata,Starter,1,9.50,,Cash,Sam
+#4246,29-10-26 9:23 PM,T5,Burrata,Starter,1,9.50,,Card,Sam
+#4247,29-10-26 9:33 PM,T7,Seabass,Main,1,21.00,,Card,Gio
+#4247,29-10-26 9:33 PM,T7,House Red 175ml,Drinks,1,7.20,,Card,Gio
+#4247,29-10-26 9:33 PM,T7,Tiramisu,Dessert,1,7.50,1.88,Cash,Gio
+#4247,29-10-26 9:33 PM,T7,Rigatoni Ragu,Main,1,16.50,4.13,Cash,Martina
+#4248,29-10-26 8:33 PM,Deliveroo,Rigatoni Ragu,Main,1,16.50,,Deliveroo,Gio
+#4248,29-10-26 8:33 PM,Deliveroo,Tiramisu,Dessert,1,7.50,,Deliveroo,Sam
+#4249,29-10-26 5:58 PM,T10,Peroni,Drinks,1,5.80,,Amex,Gio
+#4249,29-10-26 5:58 PM,T10,Burrata,Starter,1,9.50,,Card,Gio
+#4249,29-10-26 5:58 PM,T10,Margherita,Main,1,12.50,,Cash,Sam
+#4249,29-10-26 5:58 PM,T10,Seabass,Main,1,21.00,,Card,Gio
+#4249,29-10-26 5:58 PM,T10,House Red 175ml,Drinks,1,7.20,,Amex,Gio
+#4250,29-10-26 9:55 PM,Takeaway,Margherita,Main,1,12.50,,Card,Gio
+#4250,29-10-26 9:55 PM,Takeaway,Peroni,Drinks,1,5.80,,Card,Gio
+#4250,29-10-26 9:55 PM,Takeaway,Negroni,Drinks,1,10.50,,Amex,Martina
+#4251,29-10-26 8:12 PM,T5,House Red 175ml,Drinks,1,7.20,,Card,Sam
+#4251,29-10-26 8:12 PM,T5,Peroni,Drinks,1,5.80,,Card,Martina
+#4252,29-10-26 7:09 PM,T8,Negroni,Drinks,1,10.50,,Amex,Gio
+#4252,29-10-26 7:09 PM,T8,Tiramisu,Dessert,1,7.50,,Amex,Gio
+#4252,29-10-26 7:09 PM,T8,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4253,29-10-26 6:31 PM,Takeaway,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4253,29-10-26 6:31 PM,Takeaway,Peroni,Drinks,1,5.80,,Amex,Sam
+#4253,29-10-26 6:31 PM,Takeaway,Peroni,Drinks,1,5.80,,Cash,Sam
+#4253,29-10-26 6:31 PM,Takeaway,Seabass,Main,1,21.00,,Card,Gio
+#4254,29-10-26 6:50 PM,T13,Calamari,Starter,1,8.75,,Amex,Gio
+#4254,29-10-26 6:50 PM,T13,Peroni,Drinks,1,5.80,,Amex,Gio
+#4255,29-10-26 5:25 PM,T13,Seabass,Main,1,21.00,,Card,Sam
+#4255,29-10-26 5:25 PM,T13,Burrata,Starter,1,9.50,,Card,Gio
+#4256,29-10-26 6:17 PM,T8,Negroni,Drinks,1,10.50,,Amex,Sam
+#4256,29-10-26 6:17 PM,T8,Seabass,Main,1,21.00,,Card,Gio
+#4256,29-10-26 6:17 PM,T8,Margherita,Main,1,12.50,,Card,Martina
+#4256,29-10-26 6:17 PM,T8,Burrata,Starter,1,9.50,,Amex,Gio
+#4257,30-10-26 8:42 PM,T4,Negroni,Drinks,1,10.50,,Card,Sam
+#4257,30-10-26 8:42 PM,T4,Negroni,Drinks,1,10.50,,Card,Sam
+#4257,30-10-26 8:42 PM,T4,Peroni,Drinks,1,5.80,,Cash,Martina
+#4257,30-10-26 8:42 PM,T4,Margherita,Main,1,12.50,,Amex,Gio
+#4258,30-10-26 7:14 PM,T1,Tiramisu,Dessert,1,7.50,,Cash,Gio
+#4258,30-10-26 7:14 PM,T1,Margherita,Main,1,12.50,3.13,Amex,Martina
+#4258,30-10-26 7:14 PM,T1,Peroni,Drinks,1,5.80,,Cash,Martina
+#4258,30-10-26 7:14 PM,T1,Negroni,Drinks,1,10.50,,Card,Martina
+#4258,30-10-26 7:14 PM,T1,House Red 175ml,Drinks,1,7.20,,Cash,Martina
+#4259,30-10-26 8:11 PM,T6,Tiramisu,Dessert,1,7.50,1.88,Card,Martina
+#4259,30-10-26 8:11 PM,T6,Burrata,Starter,1,9.50,,Card,Sam
+#4259,30-10-26 8:11 PM,T6,Burrata,Starter,1,9.50,,Cash,Gio
+#4259,30-10-26 8:11 PM,T6,Negroni,Drinks,1,10.50,,Amex,Gio
+#4260,30-10-26 6:56 PM,T9,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4260,30-10-26 6:56 PM,T9,Seabass,Main,1,21.00,,Cash,Martina
+#4260,30-10-26 6:56 PM,T9,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4260,30-10-26 6:56 PM,T9,Burrata,Starter,1,9.50,,Card,Gio
+#4260,30-10-26 6:56 PM,T9,Rigatoni Ragu,Main,1,16.50,,Amex,Martina
+#4261,30-10-26 6:12 PM,T9,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4261,30-10-26 6:12 PM,T9,Burrata,Starter,1,9.50,,Card,Gio
+#4262,30-10-26 8:55 PM,T4,House Red 175ml,Drinks,1,7.20,,Cash,Sam
+#4262,30-10-26 8:55 PM,T4,Peroni,Drinks,1,5.80,,Cash,Martina
+#4262,30-10-26 8:55 PM,T4,Margherita,Main,1,12.50,,Card,Gio
+#4262,30-10-26 8:55 PM,T4,Seabass,Main,1,21.00,,Card,Martina
+#4262,30-10-26 8:55 PM,T4,Burrata,Starter,1,9.50,,Cash,Sam
+#4263,30-10-26 7:57 PM,T1,Margherita,Main,1,12.50,,Cash,Sam
+#4263,30-10-26 7:57 PM,T1,Calamari,Starter,1,8.75,,Card,Sam
+#4263,30-10-26 7:57 PM,T1,Margherita,Main,1,12.50,3.13,Cash,Sam
+#4263,30-10-26 7:57 PM,T1,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4263,30-10-26 7:57 PM,T1,House Red 175ml,Drinks,1,7.20,,Card,Gio
+#4264,30-10-26 7:23 PM,T3,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4264,30-10-26 7:23 PM,T3,Seabass,Main,1,21.00,,Amex,Martina
+#4264,30-10-26 7:23 PM,T3,Burrata,Starter,1,9.50,,Card,Sam
+#4264,30-10-26 7:23 PM,T3,Negroni,Drinks,1,10.50,,Card,Gio
+#4264,30-10-26 7:23 PM,T3,House Red 175ml,Drinks,1,7.20,,Cash,Sam
+#4265,30-10-26 8:39 PM,T2,Burrata,Starter,1,9.50,,Cash,Sam
+#4265,30-10-26 8:39 PM,T2,Burrata,Starter,1,9.50,,Card,Gio
+#4265,30-10-26 8:39 PM,T2,Rigatoni Ragu,Main,1,16.50,,Cash,Martina
+#4266,30-10-26 7:59 PM,T12,House Red 175ml,Drinks,1,7.20,,Cash,Gio
+#4266,30-10-26 7:59 PM,T12,Seabass,Main,1,21.00,,Card,Sam
+#4266,30-10-26 7:59 PM,T12,Burrata,Starter,1,9.50,,Card,Gio
+#4266,30-10-26 7:59 PM,T12,Seabass,Main,1,21.00,,Card,Martina
+#4267,30-10-26 8:57 PM,T12,Burrata,Starter,1,9.50,2.38,Card,Gio
+#4267,30-10-26 8:57 PM,T12,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4267,30-10-26 8:57 PM,T12,Seabass,Main,1,21.00,,Cash,Sam
+#4267,30-10-26 8:57 PM,T12,Calamari,Starter,1,8.75,,Cash,Martina
+#4267,30-10-26 8:57 PM,T12,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4268,30-10-26 6:47 PM,T11,Calamari,Starter,1,8.75,,Cash,Martina
+#4268,30-10-26 6:47 PM,T11,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4268,30-10-26 6:47 PM,T11,Negroni,Drinks,1,10.50,,Amex,Gio
+#4269,30-10-26 7:37 PM,Takeaway,Burrata,Starter,1,9.50,,Cash,Sam
+#4269,30-10-26 7:37 PM,Takeaway,Seabass,Main,1,21.00,,Cash,Sam
+#4270,30-10-26 6:01 PM,Takeaway,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4270,30-10-26 6:01 PM,Takeaway,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4270,30-10-26 6:01 PM,Takeaway,Rigatoni Ragu,Main,1,16.50,,Amex,Gio
+#4271,30-10-26 5:28 PM,T11,Peroni,Drinks,1,5.80,,Cash,Martina
+#4271,30-10-26 5:28 PM,T11,Calamari,Starter,1,8.75,,Cash,Sam
+#4271,30-10-26 5:28 PM,T11,Calamari,Starter,1,8.75,,Amex,Martina
+#4271,30-10-26 5:28 PM,T11,Negroni,Drinks,1,10.50,,Amex,Martina
+#4271,30-10-26 5:28 PM,T11,Peroni,Drinks,1,5.80,,Cash,Sam
+#4272,30-10-26 6:36 PM,T8,Negroni,Drinks,1,10.50,,Amex,Sam
+#4272,30-10-26 6:36 PM,T8,Margherita,Main,1,12.50,,Card,Sam
+#4272,30-10-26 6:36 PM,T8,Seabass,Main,1,21.00,,Card,Sam
+#4273,30-10-26 7:33 PM,T10,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4273,30-10-26 7:33 PM,T10,Margherita,Main,1,12.50,,Amex,Gio
+#4273,30-10-26 7:33 PM,T10,Burrata,Starter,1,9.50,,Cash,Martina
+#4273,30-10-26 7:33 PM,T10,Peroni,Drinks,1,5.80,,Card,Gio
+#4274,30-10-26 8:23 PM,T1,Peroni,Drinks,1,5.80,,Card,Gio
+#4274,30-10-26 8:23 PM,T1,Seabass,Main,1,21.00,,Card,Martina
+#4275,30-10-26 9:24 PM,Deliveroo,Rigatoni Ragu,Main,1,16.50,,Deliveroo,Gio
+#4275,30-10-26 9:24 PM,Deliveroo,Margherita,Main,1,12.50,,Deliveroo,Gio
+#4275,30-10-26 9:24 PM,Deliveroo,Rigatoni Ragu,Main,1,16.50,,Deliveroo,Sam
+#4276,30-10-26 9:08 PM,Deliveroo,Seabass,Main,1,21.00,,Deliveroo,Gio
+#4276,30-10-26 9:08 PM,Deliveroo,Burrata,Starter,1,9.50,,Deliveroo,Gio
+#4277,30-10-26 5:53 PM,T6,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4277,30-10-26 5:53 PM,T6,Negroni,Drinks,1,10.50,,Amex,Martina
+#4277,30-10-26 5:53 PM,T6,House Red 175ml,Drinks,1,7.20,,Cash,Gio
+#4277,30-10-26 5:53 PM,T6,Negroni,Drinks,1,10.50,,Cash,Martina
+#4277,30-10-26 5:53 PM,T6,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4278,30-10-26 9:25 PM,T6,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4278,30-10-26 9:25 PM,T6,Calamari,Starter,1,8.75,,Amex,Sam
+#4279,30-10-26 6:52 PM,T2,Negroni,Drinks,1,10.50,,Amex,Sam
+#4279,30-10-26 6:52 PM,T2,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4279,30-10-26 6:52 PM,T2,Seabass,Main,1,21.00,,Amex,Sam
+#4280,30-10-26 5:20 PM,T11,Burrata,Starter,1,9.50,,Card,Martina
+#4280,30-10-26 5:20 PM,T11,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4281,30-10-26 7:12 PM,Deliveroo,House Red 175ml,Drinks,1,7.20,,Deliveroo,Martina
+#4281,30-10-26 7:12 PM,Deliveroo,Margherita,Main,1,12.50,,Deliveroo,Gio
+#4282,31-10-26 5:36 PM,Deliveroo,Peroni,Drinks,1,5.80,,Deliveroo,Martina
+#4282,31-10-26 5:36 PM,Deliveroo,Peroni,Drinks,1,5.80,,Deliveroo,Martina
+#4282,31-10-26 5:36 PM,Deliveroo,Tiramisu,Dessert,1,7.50,,Deliveroo,Gio
+#4282,31-10-26 5:36 PM,Deliveroo,Negroni,Drinks,1,10.50,2.63,Deliveroo,Sam
+#4282,31-10-26 5:36 PM,Deliveroo,Margherita,Main,1,12.50,,Deliveroo,Sam
+#4283,31-10-26 8:48 PM,T10,Rigatoni Ragu,Main,1,16.50,,Amex,Sam
+#4283,31-10-26 8:48 PM,T10,Margherita,Main,1,12.50,,Amex,Gio
+#4283,31-10-26 8:48 PM,T10,Rigatoni Ragu,Main,1,16.50,,Amex,Martina
+#4283,31-10-26 8:48 PM,T10,Peroni,Drinks,1,5.80,,Card,Martina
+#4283,31-10-26 8:48 PM,T10,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4284,31-10-26 6:30 PM,Deliveroo,Margherita,Main,1,12.50,,Deliveroo,Martina
+#4284,31-10-26 6:30 PM,Deliveroo,Rigatoni Ragu,Main,1,16.50,,Deliveroo,Sam
+#4284,31-10-26 6:30 PM,Deliveroo,House Red 175ml,Drinks,1,7.20,,Deliveroo,Gio
+#4284,31-10-26 6:30 PM,Deliveroo,Peroni,Drinks,1,5.80,,Deliveroo,Gio
+#4285,31-10-26 9:33 PM,T9,Burrata,Starter,1,9.50,,Card,Sam
+#4285,31-10-26 9:33 PM,T9,Calamari,Starter,1,8.75,,Cash,Gio
+#4286,31-10-26 8:20 PM,T8,Seabass,Main,1,21.00,,Cash,Gio
+#4286,31-10-26 8:20 PM,T8,Calamari,Starter,1,8.75,2.19,Cash,Gio
+#4286,31-10-26 8:20 PM,T8,Negroni,Drinks,1,10.50,,Amex,Gio
+#4286,31-10-26 8:20 PM,T8,Seabass,Main,1,21.00,,Card,Gio
+#4287,31-10-26 5:47 PM,Takeaway,Tiramisu,Dessert,1,7.50,,Cash,Martina
+#4287,31-10-26 5:47 PM,Takeaway,Burrata,Starter,1,9.50,,Card,Gio
+#4287,31-10-26 5:47 PM,Takeaway,Peroni,Drinks,1,5.80,1.45,Card,Gio
+#4287,31-10-26 5:47 PM,Takeaway,Burrata,Starter,1,9.50,,Cash,Martina
+#4288,31-10-26 6:42 PM,T14,Negroni,Drinks,1,10.50,,Card,Gio
+#4288,31-10-26 6:42 PM,T14,Calamari,Starter,1,8.75,,Cash,Sam
+#4288,31-10-26 6:42 PM,T14,Calamari,Starter,1,8.75,,Cash,Martina
+#4288,31-10-26 6:42 PM,T14,House Red 175ml,Drinks,1,7.20,,Amex,Sam
+#4288,31-10-26 6:42 PM,T14,House Red 175ml,Drinks,1,7.20,,Amex,Gio
+#4289,31-10-26 6:53 PM,T14,Burrata,Starter,1,9.50,,Cash,Sam
+#4289,31-10-26 6:53 PM,T14,Calamari,Starter,1,8.75,,Cash,Martina
+#4289,31-10-26 6:53 PM,T14,Burrata,Starter,1,9.50,,Amex,Gio
+#4289,31-10-26 6:53 PM,T14,Margherita,Main,1,12.50,,Card,Gio
+#4289,31-10-26 6:53 PM,T14,House Red 175ml,Drinks,1,7.20,1.80,Amex,Martina
+#4290,31-10-26 6:31 PM,T4,Peroni,Drinks,1,5.80,,Amex,Gio
+#4290,31-10-26 6:31 PM,T4,Seabass,Main,1,21.00,,Amex,Martina
+#4290,31-10-26 6:31 PM,T4,Calamari,Starter,1,8.75,2.19,Card,Gio
+#4291,31-10-26 6:38 PM,T14,Rigatoni Ragu,Main,1,16.50,,Cash,Sam
+#4291,31-10-26 6:38 PM,T14,Burrata,Starter,1,9.50,,Card,Gio
+#4291,31-10-26 6:38 PM,T14,Calamari,Starter,1,8.75,,Card,Martina
+#4291,31-10-26 6:38 PM,T14,Burrata,Starter,1,9.50,,Card,Martina
+#4291,31-10-26 6:38 PM,T14,Margherita,Main,1,12.50,,Cash,Sam
+#4292,31-10-26 5:52 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Sam
+#4292,31-10-26 5:52 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Gio
+#4292,31-10-26 5:52 PM,Deliveroo,Tiramisu,Dessert,1,7.50,,Deliveroo,Sam
+#4293,31-10-26 8:26 PM,T11,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4293,31-10-26 8:26 PM,T11,Calamari,Starter,1,8.75,2.19,Card,Gio
+#4293,31-10-26 8:26 PM,T11,Rigatoni Ragu,Main,1,16.50,,Card,Sam
+#4293,31-10-26 8:26 PM,T11,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4294,31-10-26 9:19 PM,T8,Peroni,Drinks,1,5.80,,Card,Gio
+#4294,31-10-26 9:19 PM,T8,House Red 175ml,Drinks,1,7.20,,Amex,Sam
+#4294,31-10-26 9:19 PM,T8,House Red 175ml,Drinks,1,7.20,,Cash,Martina
+#4295,31-10-26 7:41 PM,T11,Burrata,Starter,1,9.50,,Card,Martina
+#4295,31-10-26 7:41 PM,T11,Peroni,Drinks,1,5.80,,Cash,Gio
+#4295,31-10-26 7:41 PM,T11,House Red 175ml,Drinks,1,7.20,,Amex,Sam
+#4295,31-10-26 7:41 PM,T11,Negroni,Drinks,1,10.50,,Amex,Sam
+#4296,31-10-26 9:11 PM,T7,Margherita,Main,1,12.50,,Cash,Martina
+#4296,31-10-26 9:11 PM,T7,Seabass,Main,1,21.00,,Amex,Gio
+#4297,31-10-26 8:45 PM,T6,Rigatoni Ragu,Main,1,16.50,,Cash,Martina
+#4297,31-10-26 8:45 PM,T6,Negroni,Drinks,1,10.50,,Card,Gio
+#4297,31-10-26 8:45 PM,T6,Seabass,Main,1,21.00,,Card,Martina
+#4297,31-10-26 8:45 PM,T6,Margherita,Main,1,12.50,,Cash,Martina
+#4298,31-10-26 8:35 PM,Takeaway,House Red 175ml,Drinks,1,7.20,,Cash,Sam
+#4298,31-10-26 8:35 PM,Takeaway,Seabass,Main,1,21.00,,Amex,Sam
+#4298,31-10-26 8:35 PM,Takeaway,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4298,31-10-26 8:35 PM,Takeaway,Burrata,Starter,1,9.50,,Amex,Martina
+#4298,31-10-26 8:35 PM,Takeaway,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4299,31-10-26 6:14 PM,T9,Margherita,Main,1,12.50,,Amex,Gio
+#4299,31-10-26 6:14 PM,T9,House Red 175ml,Drinks,1,7.20,,Card,Martina
+#4300,31-10-26 6:12 PM,Deliveroo,Seabass,Main,1,21.00,,Deliveroo,Martina
+#4300,31-10-26 6:12 PM,Deliveroo,Seabass,Main,1,21.00,,Deliveroo,Martina
+#4300,31-10-26 6:12 PM,Deliveroo,Margherita,Main,1,12.50,,Deliveroo,Martina
+#4300,31-10-26 6:12 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Martina
+#4300,31-10-26 6:12 PM,Deliveroo,Margherita,Main,1,12.50,,Deliveroo,Sam
+#4301,31-10-26 5:52 PM,T7,Calamari,Starter,1,8.75,,Card,Martina
+#4301,31-10-26 5:52 PM,T7,Seabass,Main,1,21.00,,Card,Sam
+#4301,31-10-26 5:52 PM,T7,Burrata,Starter,1,9.50,2.38,Card,Sam
+#4302,31-10-26 9:54 PM,T5,Calamari,Starter,1,8.75,,Amex,Martina
+#4302,31-10-26 9:54 PM,T5,Seabass,Main,1,21.00,,Card,Martina
+#4302,31-10-26 9:54 PM,T5,Margherita,Main,1,12.50,,Card,Gio
+#4303,31-10-26 9:33 PM,T6,Negroni,Drinks,1,10.50,,Card,Gio
+#4303,31-10-26 9:33 PM,T6,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4303,31-10-26 9:33 PM,T6,Seabass,Main,1,21.00,,Amex,Sam
+#4304,31-10-26 8:14 PM,T12,Burrata,Starter,1,9.50,,Cash,Sam
+#4304,31-10-26 8:14 PM,T12,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4304,31-10-26 8:14 PM,T12,Burrata,Starter,1,9.50,,Cash,Sam
+#4305,31-10-26 9:20 PM,T11,Calamari,Starter,1,8.75,,Card,Gio
+#4305,31-10-26 9:20 PM,T11,Tiramisu,Dessert,1,7.50,,Amex,Sam
+#4305,31-10-26 9:20 PM,T11,Calamari,Starter,1,8.75,,Cash,Gio
+#4305,31-10-26 9:20 PM,T11,Seabass,Main,1,21.00,,Card,Sam
+#4305,31-10-26 9:20 PM,T11,Tiramisu,Dessert,1,7.50,,Amex,Gio
+#4306,31-10-26 6:49 PM,Deliveroo,Peroni,Drinks,1,5.80,,Deliveroo,Gio
+#4306,31-10-26 6:49 PM,Deliveroo,Margherita,Main,1,12.50,,Deliveroo,Gio
+#4307,31-10-26 7:14 PM,T1,Calamari,Starter,1,8.75,,Card,Sam
+#4307,31-10-26 7:14 PM,T1,Tiramisu,Dessert,1,7.50,1.88,Cash,Martina
+#4307,31-10-26 7:14 PM,T1,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4308,31-10-26 9:42 PM,T9,House Red 175ml,Drinks,1,7.20,1.80,Cash,Martina
+#4308,31-10-26 9:42 PM,T9,Peroni,Drinks,1,5.80,1.45,Cash,Gio
+#4309,31-10-26 9:36 PM,T5,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4309,31-10-26 9:36 PM,T5,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4309,31-10-26 9:36 PM,T5,Burrata,Starter,1,9.50,,Card,Sam
+#4310,31-10-26 8:44 PM,T11,Peroni,Drinks,1,5.80,,Amex,Martina
+#4310,31-10-26 8:44 PM,T11,House Red 175ml,Drinks,1,7.20,,Amex,Sam
+#4311,01-11-26 6:38 PM,T6,Peroni,Drinks,1,5.80,,Card,Martina
+#4311,01-11-26 6:38 PM,T6,Seabass,Main,1,21.00,,Amex,Sam
+#4312,01-11-26 7:27 PM,Takeaway,Tiramisu,Dessert,1,7.50,,Amex,Martina
+#4312,01-11-26 7:27 PM,Takeaway,Margherita,Main,1,12.50,,Cash,Gio
+#4312,01-11-26 7:27 PM,Takeaway,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4312,01-11-26 7:27 PM,Takeaway,Burrata,Starter,1,9.50,,Card,Sam
+#4313,01-11-26 6:02 PM,T13,Negroni,Drinks,1,10.50,,Cash,Sam
+#4313,01-11-26 6:02 PM,T13,Margherita,Main,1,12.50,,Amex,Martina
+#4313,01-11-26 6:02 PM,T13,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4313,01-11-26 6:02 PM,T13,Negroni,Drinks,1,10.50,,Cash,Martina
+#4314,01-11-26 6:06 PM,T13,Margherita,Main,1,12.50,,Card,Gio
+#4314,01-11-26 6:06 PM,T13,Burrata,Starter,1,9.50,,Card,Sam
+#4314,01-11-26 6:06 PM,T13,Calamari,Starter,1,8.75,,Cash,Sam
+#4314,01-11-26 6:06 PM,T13,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4314,01-11-26 6:06 PM,T13,Tiramisu,Dessert,1,7.50,,Amex,Sam
+#4315,01-11-26 5:07 PM,T1,Negroni,Drinks,1,10.50,,Card,Sam
+#4315,01-11-26 5:07 PM,T1,Peroni,Drinks,1,5.80,,Card,Sam
+#4316,01-11-26 7:44 PM,T7,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4316,01-11-26 7:44 PM,T7,Margherita,Main,1,12.50,,Card,Sam
+#4317,01-11-26 7:39 PM,T13,Calamari,Starter,1,8.75,2.19,Cash,Gio
+#4317,01-11-26 7:39 PM,T13,Calamari,Starter,1,8.75,,Cash,Sam
+#4317,01-11-26 7:39 PM,T13,Burrata,Starter,1,9.50,,Amex,Gio
+#4317,01-11-26 7:39 PM,T13,House Red 175ml,Drinks,1,7.20,,Cash,Gio
+#4318,01-11-26 6:14 PM,Takeaway,Calamari,Starter,1,8.75,,Card,Gio
+#4318,01-11-26 6:14 PM,Takeaway,Rigatoni Ragu,Main,1,16.50,,Cash,Martina
+#4318,01-11-26 6:14 PM,Takeaway,Calamari,Starter,1,8.75,,Cash,Sam
+#4318,01-11-26 6:14 PM,Takeaway,Rigatoni Ragu,Main,1,16.50,,Amex,Sam
+#4319,01-11-26 9:17 PM,T5,Negroni,Drinks,1,10.50,,Card,Gio
+#4319,01-11-26 9:17 PM,T5,Peroni,Drinks,1,5.80,,Cash,Gio
+#4319,01-11-26 9:17 PM,T5,Tiramisu,Dessert,1,7.50,,Cash,Sam
+#4319,01-11-26 9:17 PM,T5,House Red 175ml,Drinks,1,7.20,,Cash,Sam
+#4319,01-11-26 9:17 PM,T5,Burrata,Starter,1,9.50,,Cash,Sam
+#4320,01-11-26 7:37 PM,T1,Burrata,Starter,1,9.50,,Card,Sam
+#4320,01-11-26 7:37 PM,T1,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4320,01-11-26 7:37 PM,T1,Seabass,Main,1,21.00,,Amex,Gio
+#4321,01-11-26 5:19 PM,T12,Rigatoni Ragu,Main,1,16.50,,Cash,Gio
+#4321,01-11-26 5:19 PM,T12,Margherita,Main,1,12.50,,Amex,Sam
+#4321,01-11-26 5:19 PM,T12,Burrata,Starter,1,9.50,,Cash,Sam
+#4322,01-11-26 7:33 PM,T9,Burrata,Starter,1,9.50,,Card,Gio
+#4322,01-11-26 7:33 PM,T9,Burrata,Starter,1,9.50,,Amex,Sam
+#4322,01-11-26 7:33 PM,T9,Calamari,Starter,1,8.75,2.19,Card,Martina
+#4322,01-11-26 7:33 PM,T9,Calamari,Starter,1,8.75,,Card,Sam
+#4322,01-11-26 7:33 PM,T9,Peroni,Drinks,1,5.80,,Card,Sam
+#4323,01-11-26 9:04 PM,T8,Margherita,Main,1,12.50,,Amex,Sam
+#4323,01-11-26 9:04 PM,T8,Peroni,Drinks,1,5.80,,Card,Martina
+#4324,01-11-26 7:20 PM,Takeaway,Seabass,Main,1,21.00,,Amex,Gio
+#4324,01-11-26 7:20 PM,Takeaway,Burrata,Starter,1,9.50,,Amex,Gio
+#4324,01-11-26 7:20 PM,Takeaway,Burrata,Starter,1,9.50,,Card,Gio
+#4324,01-11-26 7:20 PM,Takeaway,Tiramisu,Dessert,1,7.50,,Card,Martina
+#4324,01-11-26 7:20 PM,Takeaway,Negroni,Drinks,1,10.50,,Amex,Gio
+#4325,01-11-26 7:05 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Gio
+#4325,01-11-26 7:05 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Martina
+#4325,01-11-26 7:05 PM,Deliveroo,Peroni,Drinks,1,5.80,,Deliveroo,Sam
+#4325,01-11-26 7:05 PM,Deliveroo,Burrata,Starter,1,9.50,2.38,Deliveroo,Sam
+#4326,01-11-26 9:01 PM,T1,Burrata,Starter,1,9.50,2.38,Amex,Martina
+#4326,01-11-26 9:01 PM,T1,Negroni,Drinks,1,10.50,,Cash,Gio
+#4326,01-11-26 9:01 PM,T1,Calamari,Starter,1,8.75,,Amex,Martina
+#4326,01-11-26 9:01 PM,T1,Margherita,Main,1,12.50,,Card,Martina
+#4327,01-11-26 7:10 PM,T9,Calamari,Starter,1,8.75,,Card,Sam
+#4327,01-11-26 7:10 PM,T9,Tiramisu,Dessert,1,7.50,,Amex,Sam
+#4328,01-11-26 7:56 PM,T13,Negroni,Drinks,1,10.50,2.63,Card,Sam
+#4328,01-11-26 7:56 PM,T13,Peroni,Drinks,1,5.80,,Amex,Martina
+#4328,01-11-26 7:56 PM,T13,Negroni,Drinks,1,10.50,,Card,Martina
+#4328,01-11-26 7:56 PM,T13,Rigatoni Ragu,Main,1,16.50,,Cash,Sam
+#4329,01-11-26 9:27 PM,Deliveroo,Negroni,Drinks,1,10.50,,Deliveroo,Gio
+#4329,01-11-26 9:27 PM,Deliveroo,Margherita,Main,1,12.50,,Deliveroo,Gio
+#4329,01-11-26 9:27 PM,Deliveroo,House Red 175ml,Drinks,1,7.20,,Deliveroo,Gio
+#4330,01-11-26 7:28 PM,T4,Calamari,Starter,1,8.75,,Amex,Sam
+#4330,01-11-26 7:28 PM,T4,House Red 175ml,Drinks,1,7.20,,Amex,Martina
+#4330,01-11-26 7:28 PM,T4,Burrata,Starter,1,9.50,,Cash,Sam
+#4330,01-11-26 7:28 PM,T4,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4331,01-11-26 9:15 PM,T6,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4331,01-11-26 9:15 PM,T6,Tiramisu,Dessert,1,7.50,,Cash,Martina
+#4331,01-11-26 9:15 PM,T6,Rigatoni Ragu,Main,1,16.50,,Card,Gio
+#4331,01-11-26 9:15 PM,T6,Rigatoni Ragu,Main,1,16.50,,Cash,Martina
+#4331,01-11-26 9:15 PM,T6,Rigatoni Ragu,Main,1,16.50,,Card,Martina
+#4332,01-11-26 7:28 PM,T13,Seabass,Main,1,21.00,,Cash,Martina
+#4332,01-11-26 7:28 PM,T13,Seabass,Main,1,21.00,,Cash,Gio
+#4333,01-11-26 8:46 PM,Deliveroo,Rigatoni Ragu,Main,1,16.50,4.13,Deliveroo,Martina
+#4333,01-11-26 8:46 PM,Deliveroo,Tiramisu,Dessert,1,7.50,1.88,Deliveroo,Gio
+#4333,01-11-26 8:46 PM,Deliveroo,Tiramisu,Dessert,1,7.50,,Deliveroo,Martina
+#4334,01-11-26 9:18 PM,T8,Burrata,Starter,1,9.50,,Card,Gio
+#4334,01-11-26 9:18 PM,T8,Calamari,Starter,1,8.75,,Card,Sam
+#4334,01-11-26 9:18 PM,T8,Tiramisu,Dessert,1,7.50,,Card,Gio
+#4334,01-11-26 9:18 PM,T8,Peroni,Drinks,1,5.80,,Amex,Martina
+#4334,01-11-26 9:18 PM,T8,Peroni,Drinks,1,5.80,,Card,Gio
+#4335,01-11-26 5:54 PM,T6,Tiramisu,Dessert,1,7.50,,Card,Sam
+#4335,01-11-26 5:54 PM,T6,House Red 175ml,Drinks,1,7.20,,Cash,Gio
+#4335,01-11-26 5:54 PM,T6,Margherita,Main,1,12.50,,Card,Sam
+#4336,01-11-26 6:11 PM,T12,Burrata,Starter,1,9.50,,Card,Martina
+#4336,01-11-26 6:11 PM,T12,Margherita,Main,1,12.50,,Card,Gio
+#4337,01-11-26 5:59 PM,T9,Calamari,Starter,1,8.75,,Card,Gio
+#4337,01-11-26 5:59 PM,T9,Burrata,Starter,1,9.50,2.38,Card,Gio
+#4337,01-11-26 5:59 PM,T9,Peroni,Drinks,1,5.80,,Card,Gio

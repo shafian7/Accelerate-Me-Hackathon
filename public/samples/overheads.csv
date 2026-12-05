@@ -1,0 +1,15 @@
+Expense,Supplier,Amount,Billing,Site,Date paid
+Rent,Bruntwood,"£3,450.00",Monthly,Northern Quarter,01/11/2026
+Rent,Ancoats Dev Ltd,"£2,150.00",Monthly,Ancoats,01/11/2026
+Business rates,Manchester City Council,"£4,200.00",Annual,,01/04/2026
+Energy,British Gas Business,"£1,240.00",Monthly,,15/11/2026
+Insurance,Hiscox,"£1,980.00",Annual,,12/03/2026
+Software - POS,Square,£79.00,Monthly,,03/11/2026
+Software - rota,Deputy,£64.00,Monthly,,03/11/2026
+Software - accounting,Xero,£47.00,Monthly,,03/11/2026
+Music licence,PPL PRS,£620.00,Annual,,20/01/2026
+Accountant,Smith & Co,£900.00,Quarterly,,30/09/2026
+Waste collection,Biffa,£48.00,Weekly,,06/11/2026
+Coffee machine lease,La Marzocco Finance,£185.00,Monthly,Northern Quarter,01/11/2026
+Broadband,BT Business,£42.00,Monthly,,08/11/2026
+Card fees,Square,1.75%,Monthly,,
