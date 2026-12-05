@@ -8,7 +8,7 @@ export const metadata = { title: "Sign in — ProfitLens" };
 export default function LoginPage() {
   if (!cloudMode()) {
     return (
-      <div className="card mx-auto max-w-md space-y-3">
+      <div className="card mx-auto my-16 max-w-md space-y-3">
         <h1 className="text-xl font-semibold">Accounts aren&apos;t switched on</h1>
         <p className="text-sm text-stone-600">This copy is running in local mode: one workspace, stored on this computer. Add the Supabase settings to <code>.env.local</code> to turn on accounts.</p>
         <Link href="/" className="btn">Go to the workspace</Link>
@@ -16,12 +16,8 @@ export default function LoginPage() {
     );
   }
   return (
-    <div className="grid gap-10 md:grid-cols-2 md:items-start">
+    <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:items-start">
       <section className="space-y-4 pt-2">
-        <div className="flex items-center gap-2.5 pb-4">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-800 text-sm font-bold text-white">P</span>
-          <span className="font-semibold text-stone-900">ProfitLens <span className="font-normal text-stone-500">for hospitality</span></span>
-        </div>
         <h1 className="text-3xl font-semibold tracking-tight">Know which hours, dishes and shifts make you money.</h1>
         <p className="text-stone-600">ProfitLens reads the exports your café, restaurant or bar already has — till, rota, supplier invoices, bills and marketing — in whatever layout they come in.</p>
         <ul className="space-y-2 text-sm text-stone-700">

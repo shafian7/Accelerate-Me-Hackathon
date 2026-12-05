@@ -181,7 +181,7 @@ export default function UploadFlow() {
           <div className="label mb-2">This file contains</div>
           <div className="flex flex-wrap gap-2">
             {ENTITY_IDS.map((e) => (
-              <button key={e} onClick={() => { setEntity(e); setPreview(null); if (specs && !missingRequired(specs[e]).length) runPreview(specs[e]); }} className={`rounded-lg border px-3 py-2 text-left text-sm ${e === entity ? "border-emerald-700 bg-emerald-50" : "border-stone-200 bg-white hover:bg-stone-50"}`}>
+              <button key={e} onClick={() => { setEntity(e); setPreview(null); if (specs && !missingRequired(specs[e]).length) runPreview(specs[e]); }} className={`rounded-lg border px-3 py-2 text-left text-sm ${e === entity ? "border-ink bg-brand-soft" : "border-stone-200 bg-white hover:bg-stone-50"}`}>
                 <div className="font-medium">{ENTITIES[e].plural}</div>
                 <div className="text-xs text-stone-500">{upload.suggestions[e].method !== "rules" ? METHOD_LABEL[upload.suggestions[e].method] : `fit ${Math.round(upload.suggestions[e].fit * 100)}%`}</div>
               </button>

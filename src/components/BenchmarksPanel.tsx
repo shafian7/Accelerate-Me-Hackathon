@@ -110,7 +110,7 @@ export default function BenchmarksPanel({ businessType, overrides }: { businessT
                       {d.sources.length > 0 ? (
                         <ul className="mt-2 space-y-1">
                           {d.sources.map((s) => (
-                            <li key={s.url}><a className="text-emerald-800 underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
+                            <li key={s.url}><a className="link" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
                           ))}
                         </ul>
                       ) : (

@@ -5,6 +5,7 @@ import { cache as perRequest } from "react";
 import { gunzipSync, gzipSync } from "zlib";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { BUCKET, cloudMode } from "./supabase/config";
+import type { Billing } from "./billing";
 import { createClient } from "./supabase/server";
 import { mergeHistory } from "./history";
 import type { AnyRecord, EntityId, RecordsByEntity } from "./canonical";
@@ -74,6 +75,8 @@ export interface Workspace {
   templates: Template[];
   /** Forecasts as they were shown, so later weeks can be checked against what actually happened. */
   forecastLog?: ForecastSnapshot[];
+  /** What the owner pays for (confirmed with Stripe after checkout). */
+  billing?: Billing | null;
 }
 
 export interface ForecastSnapshot {
@@ -106,13 +109,14 @@ const context = perRequest(async (): Promise<Ctx> => {
 });
 
 /** The signed-in user's email (cloud mode), for the header. */
-export async function currentUser(): Promise<{ email: string } | null> {
+export async function currentUser(): Promise<{ id: string; email: string } | null> {
   if (!cloudMode()) return null;
   try {
     const c = await context();
     if (!c.cloud) return null;
     const { data } = await c.db.auth.getClaims();
-    return { email: String(data?.claims?.email ?? "") };
+    if (!data?.claims?.sub) return null;
+    return { id: String(data.claims.sub), email: String(data.claims.email ?? "") };
   } catch {
     return null;
   }

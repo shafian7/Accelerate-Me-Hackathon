@@ -163,7 +163,7 @@ async function Workspace({ searchParams }: { searchParams: PageProps<"/">["searc
         <p className="mt-1 text-sm text-stone-600">Realistic, slightly messy files for a two-site Manchester café (6 weeks) and a Rusholme curry house (23 months — enough to train the demand model), plus a restaurant till export in an unknown layout. Download one and import it to see the mapping step.</p>
         <ul className="mt-3 grid gap-2 text-sm md:grid-cols-2">
           {SAMPLES.map(([f, label]) => (
-            <li key={f}><a className="text-emerald-800 underline" href={`/samples/${f}`} download>{f}</a> <span className="text-stone-500">— {label}</span></li>
+            <li key={f}><a className="link" href={`/samples/${f}`} download>{f}</a> <span className="text-stone-500">— {label}</span></li>
           ))}
         </ul>
       </section>

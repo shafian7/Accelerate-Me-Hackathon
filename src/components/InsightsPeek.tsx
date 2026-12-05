@@ -49,7 +49,7 @@ function Panel({ s }: { s: Summary | null | "error" }) {
   if (!s.hasData)
     return (
       <p className="text-sm text-stone-600">
-        No data yet. <Link href="/upload" className="font-medium text-emerald-800 underline">Import a file</Link> or load a demo to see your numbers here.
+        No data yet. <Link href="/upload" className="link">Import a file</Link> or load a demo to see your numbers here.
       </p>
     );
   return (
@@ -95,7 +95,7 @@ export function InsightsPeek({ children }: { children: React.ReactNode }) {
         <div className="w-80 rounded-xl border border-stone-200 bg-white p-4 shadow-lg" role="region" aria-label="Your headline figures">
           <div className="mb-2 flex items-baseline justify-between">
             <span className="text-sm font-semibold text-stone-900">Your numbers at a glance</span>
-            <Link href="/insights" className="text-xs font-medium text-emerald-800 hover:underline">Open Insights →</Link>
+            <Link href="/insights" className="text-xs link">Open Insights →</Link>
           </div>
           <Panel s={summary} />
         </div>

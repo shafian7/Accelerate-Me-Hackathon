@@ -178,7 +178,7 @@ async function ForecastView({ searchParams }: { searchParams: PageProps<"/foreca
                 {f.drivers.slice(0, 8).map((d) => (
                   <li key={d.label} className="flex items-center gap-2">
                     <span className="w-40 shrink-0 text-stone-700">{d.label}</span>
-                    <span className="h-2 rounded bg-emerald-700" style={{ width: `${Math.max(2, d.share * 220)}px` }} />
+                    <span className="h-2 rounded bg-ink" style={{ width: `${Math.max(2, d.share * 220)}px` }} />
                     <span className="text-xs text-stone-500">{Math.round(d.share * 100)}%</span>
                   </li>
                 ))}

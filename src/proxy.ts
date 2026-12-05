@@ -2,9 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { cloudMode, SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
-const PUBLIC = [/^\/login$/, /^\/auth\//, /^\/samples\//];
+// The marketing site, demos and pricing are open to everyone; checkout needs an account so the plan is linked to it.
+const PUBLIC = [/^\/login$/, /^\/auth\//, /^\/samples\//, /^\/welcome$/, /^\/demo(\/.*)?$/, /^\/pricing$/];
 
-/** Keeps the Supabase session fresh and sends signed-out visitors to /login (cloud mode only). */
+/** Keeps the Supabase session fresh and sends signed-out visitors to the public site or /login (cloud mode only). */
 export async function proxy(request: NextRequest) {
   if (!cloudMode()) return NextResponse.next();
 
@@ -27,7 +28,8 @@ export async function proxy(request: NextRequest) {
   if (!signedIn && !PUBLIC.some((re) => re.test(pathname))) {
     if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Please sign in again." }, { status: 401 });
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    // Visitors landing on the app's front door see the public site; deep links go to sign-in and back.
+    url.pathname = pathname === "/" ? "/welcome" : "/login";
     url.search = pathname === "/" ? "" : `?next=${encodeURIComponent(pathname + search)}`;
     return NextResponse.redirect(url);
   }

@@ -64,7 +64,7 @@ export async function uploadAndMaybeImport(filename: string, text: string, opts:
   return { upload, dataset, reviewReason: null };
 }
 
-function fromTemplate(t: Template, dateOrder?: MappingSpec["dateOrder"]): Suggestion {
+export function fromTemplate(t: Template, dateOrder?: MappingSpec["dateOrder"]): Suggestion {
   const fields: FieldSuggestion[] = t.spec.fields.map((f) => ({ ...f, confidence: f.source ? 1 : 0, reason: f.source ? `Saved template “${t.name}”` : "Not used by this template" }));
   return {
     entity: t.entity,
